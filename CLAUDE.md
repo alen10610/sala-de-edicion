@@ -1,0 +1,64 @@
+# Sala de Edición — instrucciones para Claude
+
+App local para ordenar las ediciones de video: cargás un guion, elegís estilo y marca, y Claude edita.
+Se abre con `Abrir Sala de Edicion.bat` (o `npm start`) → http://localhost:4321
+
+Todo lo de esta instalación (marcas, cola, guiones, reglas propias, configuración) vive en `datos/` y no se comparte.
+Las carpetas de esta PC están en `datos/config.json` → `carpetas` (`trabajo`, `musica`, `clientes`…).
+
+## Lo que manda en cada edición
+
+1. Las **indicaciones** del pedido y las **respuestas** a preguntas.
+2. Las **reglas** (`GET /api/reglas`), de la que más manda a la que menos: marca > estilo > tipo > general.
+3. La **ficha del estilo** (`GET /api/estilos` → `ficha`; archivo en `estilos/<id>/ficha.md`).
+4. El **brand book** de la marca (`GET /api/marcas` → `ficha`: colores, letras, tono, qué no decir).
+
+## Estilos y motor
+
+- Cada estilo tiene su ficha en `estilos/<id>/ficha.md`: qué es, cómo se arma, receta de recursos y reglas propias.
+- El código de los estilos está en `motor/` (proyecto de Remotion). La primera vez: `cd motor && npm install`.
+- Cada pieza se arma en `motor/src/piezas/<pieza>.tsx` usando el motor del estilo (p. ej. `AnuncioBase` de `motor/src/lote/base.tsx`, `ReelSobrio` de `motor/src/sobrio/ReelSobrio.tsx`) y se registra en `motor/src/Root.tsx`. Los archivos `muestra*` y `motor/src/lote/j.tsx`… son ejemplos de cómo se armó cada muestra (sus videos no vienen en el paquete).
+- El material de la pieza (toma base, voz, recortes, recursos) va en `motor/public/piezas/<pieza>/`.
+- Scripts de apoyo (Python, desde la carpeta de la Sala):
+  - `python motor/scripts/transcribir.py audio.wav palabras.json` (tiempos por palabra; el audio en wav mono 16 kHz).
+  - `python motor/scripts/recortar_persona.py base.mp4 persona.webm` (persona sin fondo, para textos detrás).
+  - `python motor/scripts/seguir_cara.py base.mp4 base.cara.json` (zoom centrado en la cara).
+  - `python motor/scripts/recortar_objeto.py <imagen o carpeta> <salida>` (objetos sin fondo).
+  - `python motor/scripts/mezcla_sfx.py` (prepara efectos y música para que no tapen la voz).
+  - `python motor/scripts/revisar_video.py <video>` (revisión antes de entregar: textos fuera de zona, sobre la boca, volumen).
+  - Dependencias: `pip install -r motor/scripts/requisitos.txt`.
+- Render: `cd motor && npx remotion render <Composicion> out/<nombre>.mp4`. Los estilos con 3D necesitan `--gl=angle --concurrency=2 --timeout=180000`.
+- **Efectos y música:** el paquete no trae sonidos. Se usan los de `motor/public/anuncios/comun/sfx/` y la carpeta de música de la instalación (`carpetas.musica`). Si faltan, avisar en una pregunta del pedido.
+- **Recursos visuales por guion:** el estilo pone la línea (composición, movimiento, tratamiento, colores de la marca); el guion pone el contenido. Cada pieza arma su propio kit: primero material real de la marca (sus carpetas de stock), si falta se genera con IA siguiendo la «Receta de recursos» de la ficha. Anotar cada recurso en `recursos.json` de la pieza (`{frase, concepto, tipo, prompt, archivo, origen}`).
+
+## Herramientas externas (conectores de Claude, con la cuenta de cada uno)
+
+Voz (ElevenLabs), avatar (HeyGen) e imágenes (Magnific, Meshy) se usan con los conectores de Claude. Ver `docs/conectores.md`.
+- HeyGen: mandar siempre el motor de voz explícito (`voiceSettings.engine_settings`), nunca dejarlo sin indicar.
+- ElevenLabs: modelo `eleven_v4`.
+- Todo texto visible en imágenes o videos generados: en español real y legible; si no hace falta texto, pedir que no haya ninguno.
+- Antes de gastar créditos en varias piezas, hacer una primero y dejarla en «Para revisar».
+
+## Cola («procesá la cola»)
+
+`datos/cola.json` → pedidos con `estado: "pendiente"`. El botón «Procesar cola» abre Claude Code en la carpeta de trabajo con esta instrucción.
+
+Para cada pedido: ponerlo en `"en proceso"`, leer lo que manda (arriba), editar, exportar y dejar la pieza en «Para revisar»; al terminar, `"hecho"`.
+
+- **Nombre de los videos:** cada versión se guarda como `<nombre de la pieza> vN.mp4` en `<carpeta del proyecto>/piezas/<id>/versiones/`, con `pieza.json` (`{"nombre", "serie", "estilo"}`) y `revision.json` en «Para revisar» con una nota de qué se hizo.
+- **`modo: "guion"`** (pantalla Editar): `marca`, `guion`, `estilo` (`"proponer"` = elegilo y explicá por qué), `voz` y `avatar` (`"proponer"` = elegí según la marca y el estilo), `crudos` + `usoCrudo` (`continua`: se edita sobre esa toma; `partes`: tomas que se intercalan), `stock.carpetas` (carpetas de la PC o links de Google Drive: bajar ese material con el conector de Drive), `musica` (`{ archivo }` = usarlo sí o sí; `{ nota }` = preferencia), `tema` (colores y letras de la marca para los estilos adaptables), `estilosMotion` e `indicaciones` (mandan sobre lo elegido en los pasos; si hay `audio` sin texto, transcribirlo).
+- **`tipo: "variante"`** (Revisar → «Probar con…»): misma pieza cambiando solo lo pedido (`cambios`: estilo, avatar, voz, música). Exportar como versión siguiente y anotar en `pieza.json` → `usado.<N>` = `{ estilo, voz, avatar, musica }`.
+- **`tipo: "rehacer"`**: leer los comentarios ✗ de la versión (y los ✓ como cosas a conservar), corregir y exportar la versión siguiente.
+- **`modo: "manual"`** (Marcas → «Armar brand book»): leer el manual, el brief, el logo y las fotos de la marca y completar su `marca.json` (colores, letras, tono, cliente ideal, qué no decir). Lo que no se sepa, marcarlo «para confirmar».
+- **Preguntas:** si aparece una duda que solo la persona puede resolver, `POST /api/cola/<id>/preguntas` `{ "preguntas": [{ "texto", "contexto"?, "opciones"?: ["A", "B"] }] }` y seguir con otro pedido. Al retomar, leer siempre `preguntas[].respuesta`.
+- **Entrega:** el botón «Aprobar y entregar» de la app copia la versión a la carpeta de entrega sola; no hace falta Claude.
+
+## Catálogos de avatares y voces
+
+`datos/catalogos/avatares.json` y `voces.json`. Cuando digan **«actualizá avatares y voces»**: traer los avatares propios de HeyGen (`list_avatar_looks`, ownership private) y las voces de ElevenLabs (`creative_list_voices`) y reescribir los dos archivos, conservando los grupos `uso` y `favoritos`.
+
+## Cambios en la app
+
+- Tocar solo lo que se pidió, un commit por cambio, revisar el diff antes de cerrar.
+- `datos/` nunca va al repositorio.
+- Las actualizaciones del programa llegan con `git pull` (ver `docs/instalacion.md` → Actualizar); no pisan `datos/`. Si editaste un estilo del paquete desde la app, queda tu copia en `datos/` y esa manda.

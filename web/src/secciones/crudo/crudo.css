@@ -1,0 +1,62 @@
+/* Nueva pieza desde crudo y nuevo proyecto (etapa 3). Usa las variables de estilos.css. */
+.nueva-pieza { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.nueva-cabecera { display: flex; align-items: center; gap: 16px; }
+.nueva-cabecera h1 { font-size: 18px; margin: 0; }
+.nueva-grilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.nueva-pieza .ficha { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.nueva-pieza .ficha h2 { font-size: 15px; margin: 0; display: flex; gap: 8px; align-items: baseline; }
+.nueva-pieza label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--texto-suave); }
+.nueva-pieza label.check { flex-direction: row; align-items: center; gap: 8px; font-size: 13px; color: var(--texto); }
+.nueva-pieza input:not([type="checkbox"]):not([type="radio"]) { background: var(--superficie-2); border: 1px solid var(--borde); border-radius: 6px; padding: 6px 8px; color: var(--texto); font-size: 14px; }
+.nueva-pieza textarea { min-height: 64px; resize: vertical; font-size: 14px; }
+.nueva-pieza .bloque { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--superficie-2); border-radius: var(--radio); }
+.nueva-pieza .bloque h3 { font-size: 13px; margin: 0; }
+.nueva-pieza .bloque select, .nueva-pieza .bloque input:not([type="checkbox"]):not([type="radio"]), .nueva-pieza .bloque textarea { background: var(--fondo); }
+.nueva-pieza .ayuda { color: var(--texto-suave); font-size: 13px; margin: 0; line-height: 1.45; }
+.nueva-pieza .ayuda code { background: var(--superficie-2); padding: 1px 5px; border-radius: 4px; }
+.nueva-pieza .contador { color: var(--texto-suave); font-weight: 500; font-size: 13px; }
+.nueva-pieza .pie-ficha { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+.nueva-pieza .mensaje-corto.error { color: var(--mal); font-size: 13px; }
+.nueva-pieza .boton-guardar:disabled { opacity: 0.6; cursor: wait; }
+
+.modos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+.modo { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 10px 12px; border-radius: var(--radio); background: var(--superficie-2); border: 1px solid var(--borde); }
+.modo span { color: var(--texto-suave); font-size: 12.5px; line-height: 1.4; }
+.modo.activo { border-color: var(--acento); }
+.modo.activo b { color: var(--acento); }
+.numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.opciones { display: flex; flex-direction: column; gap: 6px; }
+
+.explorador { display: flex; flex-direction: column; gap: 6px; background: var(--fondo); border: 1px solid var(--borde); border-radius: var(--radio); padding: 8px; }
+.cargando-chico, .vacio-chico { color: var(--texto-suave); font-size: 13px; padding: 6px; }
+.explorador-ruta { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--texto-suave); }
+.explorador-ruta span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.explorador-ruta button { border: 1px solid var(--borde); background: var(--superficie-2); border-radius: 6px; padding: 3px 10px; }
+.explorador-ruta button:disabled { opacity: 0.4; }
+.explorador-ruta .usar.activo { border-color: var(--bien); color: var(--bien); }
+.explorador-lista { list-style: none; margin: 0; padding: 0; max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; }
+.explorador-lista li { display: flex; align-items: center; gap: 6px; border-radius: 4px; }
+.explorador-lista li:hover { background: var(--superficie-2); }
+.explorador-lista li.elegido { background: rgba(245, 165, 36, 0.12); }
+.explorador-lista .carpeta { flex: 1; text-align: left; border: 0; background: transparent; padding: 6px 8px; }
+.explorador-lista .archivo { flex: 1; flex-direction: row !important; align-items: center; gap: 8px !important; padding: 6px 8px; color: var(--texto) !important; font-size: 13.5px !important; cursor: pointer; min-width: 0; }
+.explorador-lista .archivo span:first-of-type { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.explorador-lista .peso { color: var(--texto-suave); font-size: 12px; flex-shrink: 0; }
+.explorador-lista .ver { border: 1px solid var(--borde); background: transparent; border-radius: 6px; padding: 2px 8px; font-size: 12px; margin-right: 4px; }
+.explorador-previa { width: 100%; max-height: 300px; background: #000; border-radius: 6px; }
+.elegidos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.elegidos li { display: flex; align-items: center; gap: 6px; background: var(--superficie-2); border: 1px solid var(--borde); padding: 3px 4px 3px 10px; border-radius: 999px; font-size: 12.5px; }
+.elegidos button { border: 0; background: transparent; color: var(--texto-suave); font-size: 15px; line-height: 1; }
+
+/* Tablero: botón de nueva pieza y tarjetas de pedidos */
+.boton-nueva { border: 1px solid var(--acento); background: transparent; color: var(--acento); padding: 6px 14px; border-radius: 6px; font-weight: 600; }
+.boton-proyecto { border: 1px dashed var(--borde); background: transparent; color: var(--texto-suave); padding: 5px 10px; border-radius: 6px; }
+.tarjeta-pedido { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: 6px; background: var(--superficie-2); border: 1px dashed var(--acento); }
+.tarjeta-pedido .etiqueta { color: var(--acento); font-size: 11px; font-weight: 600; }
+.tarjeta-pedido .fila-pedido { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; color: var(--texto-suave); }
+.tarjeta-pedido .fila-pedido button { border: 0; background: transparent; color: var(--texto-suave); font-size: 12px; }
+.tarjeta-pedido .fila-pedido button:hover { color: var(--mal); }
+
+@media (max-width: 900px) {
+  .nueva-grilla { grid-template-columns: 1fr; }
+}

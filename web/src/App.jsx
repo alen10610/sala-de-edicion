@@ -1,0 +1,65 @@
+import React, { useEffect, useState } from 'react';
+import { api } from './api.js';
+import Navegacion from './secciones/Navegacion.jsx';
+import Editar from './secciones/editar/Editar.jsx';
+import Revisar from './secciones/Revisar.jsx';
+import Marcas from './secciones/marcas/Marcas.jsx';
+import Estilos from './secciones/estilos/Estilos.jsx';
+import Reglas from './secciones/reglas/Reglas.jsx';
+import Motion from './secciones/motion/Motion.jsx';
+import { fijarCarpetas } from './carpetas.js';
+import PrimerArranque from './secciones/arranque/PrimerArranque.jsx';
+import './secciones/biblioteca/biblioteca.css';
+
+const VISTAS = ['editar', 'revisar', 'marcas', 'estilos', 'motion', 'reglas'];
+const TITULOS = {
+  marcas: ['Marcas', 'Onboarding de cada cliente: brand book, archivos, reglas propias y preferencias.'],
+  estilos: ['Estilos', 'Todos los estilos de edición en un solo lugar: entrá a uno para ver y cambiar su ficha, configuración, herramientas, reglas y muestras.'],
+  motion: ['Motion', 'Recursos de motion para elegir en cada guion: gráficos 3D, transiciones y textos animados, con su muestra y su estado.'],
+  reglas: ['Reglas', 'Lo que vale en toda edición: voz, volúmenes, imagen, textos y errores a evitar. Las de cada marca y cada estilo mandan sobre estas.'],
+};
+
+export default function App() {
+  const [config, setConfig] = useState(null);
+  const [error, setError] = useState('');
+  const parametros = new URLSearchParams(location.search);
+  const [vista, setVista] = useState(() => (VISTAS.includes(parametros.get('vista')) ? parametros.get('vista') : 'editar'));
+  const [proyectoId, setProyectoId] = useState(() => parametros.get('proyecto'));
+
+  const cargarConfig = () => api.config().then((c) => { fijarCarpetas(c.carpetas); setConfig(c); }).catch((e) => setError(e.message));
+  useEffect(() => { cargarConfig(); }, []);
+
+  // La vista y el proyecto quedan en la dirección: al recargar se vuelve al mismo lugar.
+  useEffect(() => {
+    const p = new URLSearchParams(location.search);
+    p.set('vista', vista);
+    if (vista === 'revisar' && proyectoId) p.set('proyecto', proyectoId); else p.delete('proyecto');
+    if (vista !== 'marcas') p.delete('marca'); // la marca abierta la maneja la pantalla de Marcas
+    if (vista !== 'estilos') p.delete('estilo'); // y el estilo abierto, la de Estilos
+    if (vista !== 'motion') p.delete('recurso'); // y el recurso abierto, la de Motion
+    history.replaceState(null, '', `?${p}`);
+  }, [vista, proyectoId]);
+
+  if (error) return <div className="aviso-error">{error}</div>;
+  if (!config) return <div className="cargando">Cargando…</div>;
+  if (config.primerArranque) return <PrimerArranque onListo={cargarConfig} />;
+
+  return (
+    <div className="app-panel">
+      <Navegacion vista={vista} onVista={setVista} />
+      <main className="contenido">
+        {vista === 'editar' && <Editar onVerTablero={(id) => { if (id) setProyectoId(id); setVista('revisar'); }} />}
+        {vista === 'revisar' && <Revisar config={config} proyectoId={proyectoId} onProyecto={setProyectoId} onConfig={cargarConfig} />}
+        {TITULOS[vista] && (
+          <div className="pagina-titulo entrada">
+            <div><h1>{TITULOS[vista][0]}</h1><p>{TITULOS[vista][1]}</p></div>
+          </div>
+        )}
+        {vista === 'marcas' && <Marcas config={config} />}
+        {vista === 'estilos' && <Estilos />}
+        {vista === 'motion' && <Motion />}
+        {vista === 'reglas' && <Reglas />}
+      </main>
+    </div>
+  );
+}

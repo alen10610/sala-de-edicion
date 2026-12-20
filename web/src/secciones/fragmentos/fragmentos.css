@@ -1,0 +1,45 @@
+/* Fragmentos de la semana y entrega (etapa 5). Usa las variables de estilos.css. */
+.fragmentos { padding: 20px 20px 96px; display: flex; flex-direction: column; gap: 14px; max-width: 1200px; }
+.fragmentos .nueva-cabecera { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.fragmentos .nueva-cabecera h1 { font-size: 18px; margin: 0; }
+.fragmentos .nueva-cabecera select { max-width: 520px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.filtros .series span { color: var(--texto-suave); margin-left: 4px; }
+.filtros .enlace { border: 0; background: transparent; color: var(--acento); font-size: 13px; }
+.fuentes { white-space: pre-wrap; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 12px 14px; font: 13px/1.5 'Inter', system-ui, sans-serif; color: var(--texto-suave); margin: 0; }
+
+.pilar h2 { font-size: 14px; margin: 6px 0 8px; }
+.pilar ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.fragmento { display: grid; grid-template-columns: 20px 150px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 12px; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); cursor: pointer; }
+.fragmento:hover { border-color: var(--texto-suave); }
+.fragmento.elegido { border-color: var(--acento); background: rgba(245, 165, 36, 0.07); }
+.fragmento.pedido { opacity: 0.55; cursor: default; }
+.fragmento input { margin-top: 3px; pointer-events: none; }
+.fragmento-id { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+.fragmento-id b { color: var(--texto); font-size: 14px; }
+.fragmento-id .tramo { color: var(--acento); }
+.estrellas { color: var(--acento); letter-spacing: 1px; }
+.fragmento-texto { font-size: 13.5px; line-height: 1.5; }
+.fragmento-texto .extra { font-size: 12.5px; color: var(--texto-suave); margin-top: 4px; }
+.fragmento-texto .extra span { color: var(--texto); }
+.ya-pedido { margin-top: 6px; font-size: 12px; color: var(--bien); }
+
+.barra-pedido { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; align-items: center; padding: 12px 20px; background: var(--superficie); border-top: 1px solid var(--borde); z-index: 4; flex-wrap: wrap; }
+.barra-pedido input { flex: 1; min-width: 200px; background: var(--superficie-2); border: 1px solid var(--borde); border-radius: 6px; padding: 7px 10px; color: var(--texto); }
+.barra-pedido .boton-guardar:disabled { opacity: 0.45; cursor: not-allowed; }
+.barra-pedido .error { color: var(--mal); font-size: 13px; }
+
+/* Visor: aviso de entrega */
+.entrega-info { font-size: 12.5px; color: var(--bien); background: var(--superficie-2); padding: 6px 10px; border-radius: 4px; word-break: break-all; }
+
+@media (max-width: 760px) {
+  .fragmento { grid-template-columns: 20px minmax(0, 1fr); }
+  .fragmento-texto { grid-column: 2; }
+}
+
+/* Destino reel / carrusel */
+.fragmentos .destino { display: flex; gap: 4px; background: var(--fondo); padding: 3px; border-radius: 8px; }
+.fragmentos .destino button { border: 0; background: transparent; padding: 6px 14px; border-radius: 6px; color: var(--texto-suave); }
+.fragmentos .destino button.activo { background: var(--superficie-2); color: var(--acento); }
+.ya-pedido.otro { color: var(--texto-suave); }
+.barra-pedido .unir { display: flex; align-items: center; gap: 6px; font-size: 13px; }

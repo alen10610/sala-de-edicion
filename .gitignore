@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.impeccable/
+# Datos de cada instalación (marcas, cola, guiones, config): nunca van al repositorio.
+# Una instalación nueva arranca con plantilla/.
+datos/

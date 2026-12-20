@@ -1,0 +1,6 @@
+faster-whisper
+opencv-python
+numpy
+pillow
+rembg[cpu]
+rapidocr-onnxruntime

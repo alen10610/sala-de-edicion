@@ -1,0 +1,7 @@
+node_modules/
+out/
+.temp-renders/
+# Material de cada pieza (videos, voces, recortes): no va al repositorio.
+public/piezas/
+public/anuncios/comun/sfx/*.wav
+public/anuncios/comun/musicas/

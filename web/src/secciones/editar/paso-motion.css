@@ -1,0 +1,27 @@
+/* Editar → Motion (opcional): asignar recursos de motion a las frases del guion. */
+.paso-motion { display: flex; flex-direction: column; gap: 14px; padding: 20px; transition: border-color 0.3s, box-shadow 0.3s; }
+.paso-motion.hecho { border-color: color-mix(in srgb, var(--acento) 35%, transparent); }
+.paso-motion.hecho .paso-numero { background: var(--acento); border-color: var(--acento); color: #fff; }
+.paso-motion .paso-cabecera { margin-bottom: 0; flex-wrap: wrap; gap: 10px; }
+.paso-motion .paso-cabecera .segmentos { margin-left: auto; }
+
+.frases-motion { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.frase-motion { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px;
+  background: var(--pozo); border: 1px solid var(--velo-3); transition: border-color 0.2s; }
+.frase-motion.con-recurso { border-color: color-mix(in srgb, var(--acento) 40%, transparent); }
+.frase-numero { font-size: 12px; color: var(--texto-suave); text-align: center; }
+.frase-texto { font-size: 14px; line-height: 1.45; color: var(--texto-2); }
+.frase-boton { cursor: pointer; font: inherit; font-size: 12px; }
+.frase-motion .motion-elegir { grid-column: 1 / -1; }
+
+.motion-elegir { display: flex; flex-direction: column; gap: 10px; padding: 10px; border-radius: 14px; margin-top: 4px; }
+.motion-elegir-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+.motion-opcion { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; padding: 8px; border-radius: 12px; text-align: left;
+  font: inherit; color: var(--texto); background: var(--velo-1); border: 1px solid var(--velo-3); cursor: pointer; transition: border-color 0.2s; }
+.motion-opcion:hover { border-color: color-mix(in srgb, var(--acento) 45%, transparent); }
+.motion-opcion.elegida { border-color: var(--acento); }
+.motion-opcion-vista { display: block; width: 54px; aspect-ratio: 9 / 16; border-radius: 8px; overflow: hidden; background: #000; }
+.motion-opcion-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.motion-opcion-texto strong { font-size: 13px; font-weight: 500; }
+.motion-opcion-texto .fila-sub { font-size: 12px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.motion-elegir-pie { display: flex; justify-content: flex-end; gap: 8px; }

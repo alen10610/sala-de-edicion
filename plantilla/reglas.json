@@ -1,0 +1,164 @@
+{
+  "reglas": [
+    {
+      "id": "g1",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "texto": "Sin corrección de color: nada de curvas, LUT, saturación, viñeta ni filtros. La imagen se usa tal cual llega.",
+      "tema": "imagen"
+    },
+    {
+      "id": "g2",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "texto": "Animaciones suaves: textos que entran y salen con fundidos; zooms graduales con entradas y salidas de distinto ritmo, sin saltos bruscos de encuadre.",
+      "tema": "animacion"
+    },
+    {
+      "id": "g3",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "texto": "Los subtítulos nunca tapan la boca (debajo del mentón, considerando el zoom máximo) y ningún texto o dibujo se pisa con otro: cada uno en su franja.",
+      "tema": "textos"
+    },
+    {
+      "id": "g4",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "texto": "Lo que se dice se escribe una sola vez: si una frase sale como texto animado, tarjeta o placa, no va además en el subtítulo. En placas a pantalla completa no va subtítulo chico.",
+      "tema": "textos"
+    },
+    {
+      "id": "g5",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "texto": "En videos o imágenes generados con IA, todo texto visible en español real y legible (sin inglés, letras inventadas ni garabatos); si no hace falta texto, pedir que no aparezca. Descartar tomas con texto raro.",
+      "tema": "imagen"
+    },
+    {
+      "id": "g6",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "texto": "Mezcla: voz al frente (~-14 LUFS, picos entre 0 y -10 dB); música y efectos 14–20 dB abajo con los medios recortados (EQ -6/-8 dB entre 1 y 2,5 kHz), con mezcla_sfx.py.",
+      "tema": "audio"
+    },
+    {
+      "id": "g7",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "texto": "Prohibido \"Y acá viene...\" en cualquiera de sus variantes.",
+      "tema": "contenido"
+    },
+    {
+      "id": "g8",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "texto": "Efectos de sonido y música: los de las carpetas propias de esta instalación (Sala → config.json → carpetas.musica), según el uso que indica el nombre de cada archivo. Solo material con licencia para usarlo.",
+      "tema": "audio"
+    },
+    {
+      "id": "g9",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "texto": "REGLA ABSOLUTA, sin excepciones en ninguna edición: zooms con acabado profesional. Cada entrada y salida de zoom es suave y uniforme (acelera y frena con curva, misma calidad en todo el video). Nada de cortes de escala, saltos de encuadre ni zooms que se noten hechos por IA: entre tomas el zoom sigue de forma continua desde donde quedó.",
+      "tema": "animacion"
+    },
+    {
+      "id": "g10",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "texto": "Si en Editar se eligen estilos de motion, la edición se arma con los recursos de esos estilos del catálogo de Motion: se usan sí o sí y mandan sobre el estilo de edición. Si un recurso todavía no está construido (estado «idea»), se construye siguiendo su ficha antes de editar; nunca se reemplaza por otro estilo sin avisar.",
+      "tema": "animacion"
+    },
+    {
+      "id": "g11",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "texto": "Imágenes y videos de apoyo: primero se buscan en las carpetas de stock de la marca (Marcas → Archivos). Si no hay, se generan con IA sin texto visible y lo que sirva se guarda en esa carpeta con el prefijo «ia - ». Nunca se usan fotos de clientes salvo las de «5 Aprobado por clientes» y según el permiso que dio cada uno.",
+      "tema": "imagen"
+    },
+    {
+      "id": "g12",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "tema": "animacion",
+      "texto": "Transición FAVORITA de Alen, «vuelta a la persona» (segundo 13 de Pruebas IA/estilo 8-2): al volver de una placa o fondo a la cámara, primero SUBE desde abajo la persona recortada sin fondo por encima de la placa (~0,5 s) y después la placa se desvanece y se completa el fondo real (~0,4 s). Usarla al volver a la persona, pero SIN ABUSAR (Alen, 08/12): como máximo en la mitad de las vueltas a cámara de un video; en las demás, fundido suave. Nunca hacerla con objetos (queda mal). Código: remotion-collage/src/lote/base.tsx, `vueltaPersona: true` + persona.webm (scripts/recortar_persona.py)."
+    },
+    {
+      "id": "g13",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "tema": "texto",
+      "texto": "Nunca dejar una letra o palabra colgada: ningún titular o texto en pantalla se corta dejando una letra o una palabra sola abajo (p. ej. «5 ANUNCIO / S»). Si no entra, se achica para que entre en una línea o se parte a mano en renglones con sentido. Código: tamanoQueEntra() en remotion-collage/src/lote/comun.tsx + whiteSpace nowrap."
+    },
+    {
+      "id": "g14",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "tema": "animacion",
+      "texto": "Mockups siempre bien encajados: cuando una imagen o video va dentro de un mockup (celular, laptop, monitor), verificar con un fotograma que quede dentro de la pantalla, con el mismo ángulo y perspectiva, sin salirse de los bordes. Si el mockup es un recorte (PNG), recortar la imagen con una máscara exacta de la pantalla (ej.: public/anuncios/n/obj/mano_pantalla.png)."
+    },
+    {
+      "id": "05f2491d",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "texto": "Recursos visuales generados según el guion (todos los estilos): el estilo pone la línea (composición, movimiento, transiciones, tratamiento, letra y colores de la marca) y el guion pone el contenido. Cada edición arma su propio kit de recursos: objetos recortados, escenas, íconos, fotos y fondos se generan con IA a partir de lo que dice cada frase y del rubro de la marca (si se habla de vidrio, vidrio: láminas, ventanas, caballetes, la planta), con la receta de recursos de la ficha del estilo para que mantengan la misma línea (mismo fondo, luz, ángulo y tratamiento). Los recursos de las muestras del estilo (p. ej. el reloj o la casa en obra del N) NO se reutilizan en piezas de clientes salvo que el guion diga exactamente eso, y nunca se repite el mismo recurso en dos piezas seguidas de la misma marca. Cada recurso queda anotado en recursos.json de la pieza (frase, concepto, prompt, archivo) y se guarda en el banco de la marca para reusarlo solo cuando el guion hable de lo mismo. Proceso completo: EDICION CLOUDE/CLAUDE.md → «Recursos visuales por guion».",
+      "tema": "animacion"
+    },
+    {
+      "id": "b63272cc",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "texto": "Zona segura de anuncios (todas las ediciones, porque el 90 % del contenido va a anuncios): subtítulos, listas, títulos y cualquier texto siempre entre y=270 e y=1250 en 1080x1920 (14 % de arriba y 35 % de abajo libres, ahí van el perfil, el texto del anuncio y el botón). Nada importante a la derecha de x=960. Se controla con scripts/revisar_video.py antes de entregar."
+    }
+  ],
+  "descartadas": []
+}

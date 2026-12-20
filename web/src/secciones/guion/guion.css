@@ -1,0 +1,54 @@
+/* Nueva pieza desde guion (etapa 4). Usa las variables de estilos.css y las clases base de crudo.css. */
+.pieza-guion .fila { display: flex; gap: 6px; align-items: center; }
+.pieza-guion .fila input { flex: 1; min-width: 0; }
+.nueva-pieza .agregar, .nueva-pieza .quitar { border: 1px dashed var(--borde); background: transparent; border-radius: 6px; padding: 5px 10px; color: var(--texto-suave); align-self: flex-start; }
+.nueva-pieza .quitar { border-style: solid; }
+.nueva-pieza .enlace { border: 0; background: transparent; color: var(--acento); font-size: 12.5px; }
+.ayuda.alerta { color: var(--acento); }
+
+.favoritas { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.favorita { border: 1px solid var(--acento); background: transparent; color: var(--acento); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; }
+
+.lista-voces { display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow-y: auto; }
+.voz { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; padding: 7px 10px; border-radius: 6px; background: var(--fondo); border: 1px solid transparent; cursor: pointer; }
+.voz.activo { border-color: var(--acento); }
+.voz > div { display: flex; flex-direction: column; min-width: 0; }
+.voz-nombre { font-size: 13.5px; }
+.voz.activo .voz-nombre { color: var(--acento); }
+.voz-desc { font-size: 12px; color: var(--texto-suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.escuchar { border: 1px solid var(--borde); background: var(--superficie-2); border-radius: 50%; width: 30px; height: 30px; flex-shrink: 0; font-size: 11px; }
+
+.grilla-avatares { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; max-height: 360px; overflow-y: auto; }
+.avatar { display: flex; flex-direction: column; gap: 4px; padding: 4px; text-align: left; border-radius: 6px; background: var(--fondo); border: 1px solid transparent; font-size: 11.5px; line-height: 1.3; }
+.avatar.activo { border-color: var(--acento); color: var(--acento); }
+.avatar-previa { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 4px; background: var(--superficie-2); }
+.avatar-previa.vacia { display: grid; place-items: center; color: var(--texto-suave); font-size: 12px; text-align: center; }
+.avatar-uso { color: var(--texto-suave); font-size: 10.5px; }
+
+.grilla-stock { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; max-height: 380px; overflow-y: auto; }
+.toma { position: relative; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: var(--fondo); }
+.toma img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.toma.usar { border-color: var(--bien); }
+.toma.no { border-color: var(--mal); }
+.toma.no img { opacity: 0.3; }
+.es-video { position: absolute; left: 4px; bottom: 3px; font-size: 10px; color: #fff; text-shadow: 0 1px 2px #000; }
+.marca-toma { position: absolute; right: 4px; top: 2px; font-size: 14px; color: #fff; text-shadow: 0 1px 3px #000; }
+.txt-usar { color: var(--bien); }
+.txt-no { color: var(--mal); }
+
+/* Catálogo por grupos (En uso → Favoritos → Míos) */
+.titulo-grupo { grid-column: 1 / -1; font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-suave); padding: 8px 2px 2px; }
+.titulo-grupo span { color: var(--acento); margin-left: 4px; }
+.vacio-grupo { grid-column: 1 / -1; font-size: 12.5px !important; }
+.buscador { width: 100%; background: var(--fondo) !important; }
+.fila-buscador { display: flex; gap: 8px; align-items: center; }
+.fila-buscador .buscador { flex: 1; }
+.agregar-avatar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.agregar-avatar input { flex: 1; min-width: 180px; background: var(--fondo) !important; }
+.avatar { position: relative; }
+.quitar-fav { font-size: 10.5px; color: var(--texto-suave); text-decoration: underline; cursor: pointer; }
+.quitar-fav:hover { color: var(--mal); }
+
+/* Avatar por link (por pedido) */
+.avatar-por-link { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px dashed var(--borde); border-radius: var(--radio); }
+.avatar-por-link input, .avatar-por-link textarea { background: var(--fondo) !important; }

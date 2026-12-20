@@ -1,0 +1,70 @@
+/* Estilos: catálogo único + Editar estilo. Usa las piezas del panel (card, pozo, chip, segmentos) y las de marcas.css. */
+.catalogo-estilos { display: flex; flex-direction: column; gap: 20px; }
+.filtros-estilos { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.filtros-estilos .segmentos { flex-wrap: wrap; }
+.segmentos .cuenta { margin-left: 4px; font-size: 11px; opacity: 0.6; font-variant-numeric: tabular-nums; }
+.buscar-estilo { display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 999px; background: var(--pozo); border: 1px solid var(--velo-3); color: var(--texto-suave); }
+.buscar-estilo input { background: transparent !important; border: 0 !important; padding: 9px 0 !important; color: var(--texto); font: inherit; font-size: 14px; outline: none; width: 200px; }
+
+.grilla-estilos-panel { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 18px; }
+.tarjeta-estilo-panel {
+  display: grid; grid-template-columns: 112px 1fr; gap: 18px; padding: 16px; text-align: left; color: var(--texto); font: inherit; cursor: pointer;
+  border-radius: 24px !important; transition: border-color 0.25s, transform 0.25s var(--ease-salida);
+}
+.tarjeta-estilo-panel:hover { border-color: color-mix(in srgb, var(--acento) 45%, transparent); transform: translateY(-2px); }
+.marco-miniatura { display: grid; place-items: center; width: 112px; height: 160px; border-radius: 14px; overflow: hidden; background: var(--pozo); border: 1px solid var(--velo-3); }
+.marco-miniatura img { width: 100%; height: 100%; object-fit: cover; }
+.marco-miniatura.horizontal img { height: auto; aspect-ratio: 16 / 9; }
+.marco-miniatura.carrusel img, .marco-miniatura.cuadrado img { height: auto; aspect-ratio: 4 / 5; }
+.tarjeta-estilo-cuerpo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tarjeta-estilo-cuerpo strong { font-size: 1.08rem; font-weight: 500; letter-spacing: -0.02em; }
+.tarjeta-estilo-cuerpo .sub { font-size: 13px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tile-codigo { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acento); }
+.tarjeta-estilo-herramientas, .estilo-cabecera-herramientas { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+.etiqueta-herramienta { font-size: 11.5px; padding: 3px 9px; border-radius: 999px; background: var(--velo-2); border: 1px solid var(--velo-3); color: var(--texto-2); }
+
+/* Editar estilo */
+.estilo-cabecera { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; padding: 18px 24px; }
+.estilo-cabecera > img { width: 72px; height: 96px; object-fit: cover; border-radius: 12px; border: 1px solid var(--velo-3); background: var(--pozo); }
+.estilo-cabecera-herramientas { grid-column: 1 / -1; margin-top: 0; padding-top: 0; }
+.pestana-estilo { display: flex; flex-direction: column; gap: 18px; }
+.pestana-estilo code { font-size: 12px; color: var(--texto-2); word-break: break-all; }
+.texto-codigo { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 13px; line-height: 1.55; resize: vertical; }
+.texto-codigo.alta { min-height: 460px; }
+.ok-chico { font-size: 13px; color: var(--ok); }
+
+/* Configuración */
+.grilla-config { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px 18px; }
+.grilla-config .nota-marca { grid-column: 1 / -1; }
+.campo-config { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--texto-2); }
+div.campo-config { flex-direction: row; align-items: center; justify-content: space-between; }
+.campo-con-color { display: flex; gap: 8px; align-items: center; }
+.campo-con-color input[type="color"] { width: 38px; height: 34px; padding: 2px; border-radius: 8px; background: transparent; border: 1px solid var(--velo-4); flex-shrink: 0; }
+.campo-con-color input[type="text"] { flex: 1; min-width: 0; }
+.boton-json { margin-left: auto; font-size: 12px !important; }
+.boton-json.activo { color: var(--acento); }
+
+/* Herramientas */
+.grilla-herramientas { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.herramienta { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 16px !important; transition: border-color 0.2s, background 0.2s; }
+.herramienta.elegida { border-color: color-mix(in srgb, var(--acento) 70%, transparent); background: color-mix(in srgb, var(--acento) 9%, var(--pozo)); }
+.herramienta-cabeza { display: flex; gap: 10px; align-items: flex-start; background: none; border: 0; padding: 0; color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
+.herramienta-check { display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 6px; border: 1px solid var(--velo-5); flex-shrink: 0; transition: background 0.2s, border-color 0.2s; }
+.herramienta-check.activa { background: var(--acento); border-color: var(--acento); color: #fff; }
+.herramienta-tipo { margin-left: 6px; font-size: 11px; color: var(--texto-suave); font-weight: 400; }
+.herramienta .fila-sub { white-space: normal; }
+.herramienta input { font-size: 13px; }
+
+/* Muestras */
+.muestras-estilo { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr); align-items: start; }
+.visor-muestra { align-items: center; }
+.visor-muestra video, .visor-muestra img { max-width: 100%; max-height: 70vh; border-radius: 14px; background: #000; }
+.fila-muestra .fila-texto { flex: 1; min-width: 0; background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; }
+.agregar-muestra { align-self: flex-start; }
+
+@media (max-width: 900px) {
+  .grilla-estilos-panel { grid-template-columns: 1fr; }
+  .estilo-cabecera { grid-template-columns: auto 1fr; }
+  .estilo-cabecera .marca-cabecera-chips { grid-column: 1 / -1; justify-content: flex-start; }
+  .muestras-estilo { grid-template-columns: 1fr; }
+}

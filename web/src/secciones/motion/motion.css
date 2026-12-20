@@ -1,0 +1,42 @@
+/* Sección Motion: catálogo de recursos de motion. Usa las piezas del panel (.card, .chip, .segmentos, .btn). */
+.catalogo-motion { display: flex; flex-direction: column; gap: 18px; }
+.grilla-motion { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 18px; }
+
+.tarjeta-motion {
+  display: grid; grid-template-columns: 132px 1fr; gap: 18px; padding: 16px; text-align: left; color: var(--texto); font: inherit; cursor: pointer;
+  border-radius: 24px !important; transition: border-color 0.25s, transform 0.25s var(--ease-salida);
+}
+.tarjeta-motion:hover { border-color: color-mix(in srgb, var(--acento) 45%, transparent); transform: translateY(-2px); }
+.tarjeta-motion.descartado { opacity: 0.55; }
+.marco-motion { display: block; width: 132px; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: var(--pozo); border: 1px solid var(--velo-3); }
+.tarjeta-motion-cuerpo { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-width: 0; }
+.tarjeta-motion-cuerpo strong { font-size: 1.08rem; font-weight: 500; letter-spacing: -0.02em; }
+.tarjeta-motion-cuerpo .sub { font-size: 13px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.tarjeta-motion-cuerpo .chip { margin-top: auto; }
+
+.vista-motion { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+img.vista-motion { object-position: 50% 30%; }
+.catalogo-motion .filtros-estilos .segmentos { flex-wrap: wrap; }
+.vista-motion.sin-vista { display: grid; place-content: center; justify-items: center; gap: 8px; color: var(--texto-suave); font-size: 12px; text-align: center; padding: 10px; }
+
+.motion-detalle { display: flex; flex-direction: column; gap: 16px; }
+.motion-detalle-grilla { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: 18px; align-items: start; }
+.motion-detalle-video { padding: 10px; border-radius: 24px !important; }
+.motion-detalle-video .vista-motion { aspect-ratio: 9 / 16; height: auto; border-radius: 16px; }
+.motion-detalle-info { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.motion-detalle-info header { padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.motion-detalle-info h2 { margin: 0; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; }
+.estados-motion { align-self: flex-start; margin-top: 6px; }
+.motion-campos { padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.motion-campos p, .motion-campos div { margin: 0; line-height: 1.5; font-size: 14px; color: var(--texto-2); }
+.motion-campos .etiqueta, .motion-notas .etiqueta { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--texto-suave); margin-bottom: 3px; }
+.motion-campos ul { margin: 2px 0 0; padding-left: 18px; }
+.motion-campos code { font-size: 12px; background: var(--pozo); border: 1px solid var(--velo-3); border-radius: 6px; padding: 1px 6px; }
+.motion-notas { padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.motion-notas textarea { width: 100%; resize: vertical; }
+.motion-notas .pie-paso { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+
+@media (max-width: 900px) {
+  .grilla-motion { grid-template-columns: 1fr; }
+  .motion-detalle-grilla { grid-template-columns: 1fr; }
+}

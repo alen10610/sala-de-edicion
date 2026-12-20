@@ -1,0 +1,35 @@
+/* Revisar → «Probar con…» y «Comparar versiones». */
+.probar-con { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--borde); border-radius: 14px; padding: 12px; background: var(--superficie-2); }
+.probar-abrir { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; width: 100%; background: none; border: 0; padding: 0; color: var(--texto); font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
+.probar-abrir:hover span:first-child { color: var(--acento); }
+.probar-con .sub { font-size: 12px; color: var(--texto-suave); font-weight: 400; }
+.probar-cuerpo { display: flex; flex-direction: column; gap: 10px; }
+.probar-cuerpo p { margin: 0; }
+.probar-cuerpo label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--texto-suave); }
+.probar-cuerpo select, .probar-cuerpo input, .probar-cuerpo textarea { width: 100%; }
+.probar-musica { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--texto-suave); }
+.probar-musica .sub { flex: 1; min-width: 120px; color: var(--texto); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chico-link { background: none; border: 0; padding: 0; color: var(--acento); font: inherit; font-size: 12px; cursor: pointer; }
+.probar-explorador { display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto; }
+.probar-costo { font-size: 12px; color: var(--texto-suave); padding: 8px 10px; border-radius: 10px; border: 1px solid var(--borde); }
+.probar-costo.gasta { color: var(--alerta, #f5b544); border-color: color-mix(in srgb, var(--alerta, #f5b544) 45%, transparent); }
+.en-camino { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--texto-2, var(--texto-suave)); }
+.en-camino li { display: flex; align-items: baseline; gap: 8px; }
+.en-camino .punto { width: 7px; height: 7px; border-radius: 999px; background: var(--texto-suave); flex-shrink: 0; transform: translateY(-1px); }
+.en-camino .punto.vivo { background: var(--acento); box-shadow: 0 0 8px var(--acento); }
+.boton-comparar { width: 100%; border: 1px solid var(--borde); background: transparent; color: var(--texto); padding: 8px 12px; border-radius: 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.boton-comparar:hover { border-color: var(--acento); color: var(--acento); }
+
+/* Comparar */
+.comparar { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 20px; min-width: 0; }
+.comparar-barra { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.comparar-barra .sub, .comparar-controles .sub { font-size: 12px; color: var(--texto-suave); }
+.comparar-videos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; min-height: 0; }
+.comparar-lado { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+.comparar-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; max-width: 420px; }
+.comparar-lado video { max-height: calc(100vh - 360px); max-width: 100%; border-radius: var(--radio); background: #000; cursor: pointer; }
+.comparar-audio { white-space: nowrap; border: 1px solid var(--borde); background: transparent; color: var(--texto-suave); padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 12px; cursor: pointer; }
+.comparar-audio.activo { color: var(--texto); border-color: var(--acento); }
+.comparar-controles { display: flex; align-items: center; gap: 14px; max-width: 900px; width: 100%; align-self: center; }
+.comparar-controles input[type='range'] { flex: 1; accent-color: var(--acento); }
+@media (max-width: 900px) { .comparar-videos { grid-template-columns: 1fr; } }

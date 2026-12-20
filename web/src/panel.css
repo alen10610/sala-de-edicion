@@ -1,0 +1,135 @@
+/* Sistema visual del Panel Digitalia (panel-alumnos/src/app/globals.css) llevado a la Sala de Edición:
+   riel lateral en una tarjeta, widgets negros mate con degradé, la marca #549EFF aparece como luz,
+   botones píldora (principal blanco), chips y "pozos" hundidos. Geist. */
+:root {
+  --velo-1: #ffffff05;
+  --velo-2: #ffffff08;
+  --velo-3: #ffffff0d;
+  --velo-4: #ffffff14;
+  --velo-5: #ffffff24;
+  --texto-2: #c9c9d1;
+  --sup-a: #1b1b1f;
+  --sup-b: #111114;
+  --reflejo: #ffffff12;
+  --sombra: #000000b3;
+  --ok: #3ddc97;
+  --alerta: #f5b544;
+  --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
+  --acento-suave: #549eff24;
+}
+body { background-attachment: fixed; color: var(--texto); font-feature-settings: 'tnum' 1; }
+::selection { background: color-mix(in srgb, var(--acento) 35%, transparent); }
+* { scrollbar-width: thin; scrollbar-color: var(--velo-5) transparent; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+
+/* ---------- Estructura: riel + contenido ---------- */
+.app-panel { display: flex; min-height: 100vh; }
+.app-panel > main.contenido { flex: 1; min-width: 0; padding: 32px 40px 64px; max-width: 1680px; }
+@media (max-width: 1100px) { .app-panel > main.contenido { padding: 24px 20px 48px; } }
+
+.riel { width: 256px; flex-shrink: 0; height: 100vh; position: sticky; top: 0; padding: 20px; }
+.riel > .card { display: flex; flex-direction: column; height: 100%; padding: 16px; }
+.riel-marca { display: flex; align-items: center; gap: 12px; padding: 4px 4px 24px; }
+.riel-marca .nombre { font-size: 1.45rem; font-weight: 300; letter-spacing: -0.035em; line-height: 1; }
+.riel-marca .sub { font-size: 12px; color: var(--texto-suave); margin-top: 6px; }
+.riel nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.riel nav button {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  border: 0; background: transparent; color: var(--texto-suave); font: inherit; font-size: 14px;
+  padding: 10px 12px; border-radius: 16px !important; cursor: pointer; transition: color 0.2s, background 0.2s;
+}
+.riel nav button:hover { color: var(--texto); background: var(--velo-2); }
+.riel nav button[aria-current='page'] { color: var(--texto); background: var(--velo-3); box-shadow: inset 0 1px 0 var(--velo-4); }
+.riel nav button[aria-current='page'] svg { color: var(--acento); filter: drop-shadow(0 0 6px var(--acento)); }
+.riel nav .ayuda-riel { font-size: 11px; color: var(--texto-suave); padding: 2px 12px 10px 44px; margin-top: -4px; line-height: 1.35; }
+.insignia {
+  margin-left: auto; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center;
+  font-size: 12px; font-weight: 600; color: #fff; background: var(--acento); box-shadow: 0 0 10px var(--acento);
+}
+.riel-pie { border-top: 1px solid var(--borde); padding-top: 14px; font-size: 13px; color: var(--texto-suave); display: flex; gap: 10px; align-items: flex-start; }
+.riel-pie strong { color: var(--texto); font-weight: 500; }
+.riel-pie .punto { width: 8px; height: 8px; border-radius: 999px; background: var(--velo-5); margin-top: 6px; flex-shrink: 0; }
+.riel-pie .punto.vivo { background: var(--acento); box-shadow: 0 0 10px var(--acento); }
+
+/* Marca animada: curva luminosa con un punto de luz que la recorre */
+.marca-animada {
+  position: relative; display: block; width: 60px; height: 44px; flex-shrink: 0; border-radius: 14px; overflow: hidden; border: 1px solid #ffffff12;
+  background: radial-gradient(60% 70% at 60% 30%, #549eff2e, transparent 70%), linear-gradient(#ffffff08 1px, transparent 1px) 0 0 / 10px 10px,
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px) 0 0 / 10px 10px, #0b0b0e;
+}
+.marca-animada svg { position: absolute; inset: 0; }
+@keyframes recorrer { 0% { offset-distance: 0%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes latido { 0%, 100% { box-shadow: 0 0 6px 2px #549effcc, 0 0 14px 4px #549eff66; } 50% { box-shadow: 0 0 9px 3px #549effee, 0 0 22px 7px #549eff80; } }
+.marca-punto {
+  position: absolute; left: 0; top: 0; width: 7px; height: 7px; border-radius: 999px; background: #eaf3ff; offset-rotate: 0deg;
+  animation: recorrer 3.6s cubic-bezier(0.45, 0, 0.25, 1) infinite, latido 1.8s ease-in-out infinite;
+}
+
+/* ---------- Piezas del sistema ---------- */
+.card {
+  position: relative; min-width: 0; border-radius: 28px;
+  background: radial-gradient(120% 80% at 0% 0%, var(--velo-3), transparent 55%), linear-gradient(160deg, var(--sup-a), var(--sup-b) 70%);
+  border: 1px solid var(--borde);
+  box-shadow: inset 0 1px 0 var(--reflejo), 0 24px 48px -24px var(--sombra);
+}
+.pozo { border-radius: 18px; background: var(--pozo); border: 1px solid var(--velo-3); }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; background: var(--pozo); border: 1px solid var(--velo-4);
+  padding: 5px 12px; font-size: 12px; font-weight: 500; color: var(--texto); white-space: nowrap;
+}
+.chip .punto { width: 6px; height: 6px; border-radius: 999px; background: var(--texto-suave); }
+.chip.azul .punto { background: var(--acento); box-shadow: 0 0 8px var(--acento); }
+.chip.verde .punto { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.chip.ambar .punto { background: var(--alerta); box-shadow: 0 0 8px var(--alerta); }
+
+.btn, .btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 14px; cursor: pointer;
+  border-radius: 999px !important; transition: transform 0.2s var(--ease-salida), box-shadow 0.3s var(--ease-salida), background 0.2s, border-color 0.2s, opacity 0.2s;
+}
+.btn { background: var(--texto); color: var(--fondo); font-weight: 600; padding: 12px 22px; border: 0; box-shadow: 0 10px 24px -12px var(--velo-5); }
+.btn:hover { opacity: 0.92; box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--acento) 50%, transparent); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+.btn-ghost { background: transparent; color: var(--texto); font-weight: 500; padding: 10px 18px; border: 1px solid var(--velo-5); }
+.btn-ghost:hover { border-color: color-mix(in srgb, var(--acento) 50%, transparent); background: color-mix(in srgb, var(--acento) 8%, transparent); }
+.btn-ghost.chico, .btn.chico { padding: 7px 14px; font-size: 13px; }
+
+/* Selector segmentado (píldora dentro de un pozo) */
+.segmentos { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--pozo); border: 1px solid var(--velo-3); }
+.segmentos button {
+  border: 0; background: transparent; color: var(--texto-suave); font: inherit; font-size: 13px; padding: 6px 14px; cursor: pointer; border-radius: 999px !important;
+}
+.segmentos button.activo { background: var(--texto); color: var(--fondo); font-weight: 600; }
+
+/* Encabezado de página */
+.pagina-titulo { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+.pagina-titulo h1 { margin: 0; font-size: 2.3rem; font-weight: 300; letter-spacing: -0.035em; line-height: 1.05; }
+.pagina-titulo p { margin: 8px 0 0; color: var(--texto-suave); font-size: 15px; max-width: 640px; }
+
+/* Campos como en el panel */
+.app-panel input[type='text'], .app-panel input:not([type]), .app-panel textarea, .app-panel select {
+  background: var(--pozo) !important; border: 1px solid var(--velo-4) !important; border-radius: 14px !important;
+  padding: 12px 15px; color: var(--texto); font: inherit; font-size: 14px; width: 100%; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.app-panel input:focus, .app-panel textarea:focus, .app-panel select:focus {
+  outline: none; border-color: color-mix(in srgb, var(--acento) 60%, transparent) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento) 12%, transparent);
+}
+.app-panel ::placeholder { color: #8a8a93; }
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.entrada { animation: aparecer 0.7s var(--ease-salida) both; animation-delay: var(--retraso, 0ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .marca-punto { animation: none; offset-distance: 58%; }
+  .entrada { animation: none; }
+}
+
+/* Revisar: selector de proyecto y acciones en el encabezado */
+.revisar-acciones { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.revisar-acciones select { width: auto; min-width: 240px; padding: 10px 14px; }
+.btn-ghost.activo { border-color: color-mix(in srgb, var(--acento) 60%, transparent); background: color-mix(in srgb, var(--acento) 10%, transparent); }
+
+/* Páginas que vienen de la biblioteca vieja: sin el padding propio (ya lo da el contenido) */
+.app-panel .biblioteca { padding: 0; }
+.app-panel .tablero { padding: 0; }

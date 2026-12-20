@@ -1,4 +1,5 @@
-# K · Documental neón (APROBADO por Alen el 08/12/2026, versión 2)
+# Relato con palabras de neón
+
 
 Es un relato de negocios: la historia de McDonald's.
 

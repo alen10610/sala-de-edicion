@@ -6,7 +6,7 @@ import { AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color
 import { Marca } from "../marca";
 import { clamp, frena, suave, useT } from "../piezas";
 
-// RECURSO "particulas-forma" (referencia: Antony 1:02-1:06, cerebro de partículas que "se instala").
+// RECURSO "particulas-forma" (referencia: 1:02-1:06, cerebro de partículas que "se instala").
 // Una nube de partículas que se ordena en una forma (por ahora: "cerebro"), gira lento, suelta chorros hacia abajo
 // (hacia una ventana o lo que haya debajo), puede pasar al color de error y al final se deshace hacia arriba.
 

@@ -1,4 +1,5 @@
-# H · Padilla (en prueba desde el 08/12/2026)
+# Pizarra dibujada a mano
+
 
 Duran entre 55 y 70 s.
 

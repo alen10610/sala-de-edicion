@@ -1,4 +1,4 @@
-// Motor de anuncios con el estilo H «Padilla»: persona a cámara a pantalla completa con zoom suave y continuo,
+// Motor de anuncios con el estilo «Pizarra dibujada a mano»: persona a cámara a pantalla completa con zoom suave y continuo,
 // subtítulos de 1 a 3 palabras en mayúsculas a la altura del pecho y, cada pocos segundos, una de estas piezas:
 //   gigante   palabra o número enorme arriba de la cabeza (sobre la cámara)
 //   pizarra   tablet blanca con un esquema que se dibuja a mano (pantalla completa)

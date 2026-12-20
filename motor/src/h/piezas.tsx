@@ -1,4 +1,4 @@
-// Piezas del estilo H «Padilla» (base: 4 anuncios de Santi Padilla, low ticket ads, 08/12/2026).
+// Piezas del estilo «Pizarra dibujada a mano» (08/12/2026).
 // Igual que el G, no trae colores ni letras propios: todo sale del `tema` de la marca (src/g/tema.ts).
 // Lo único fijo es la letra «a mano» de la pizarra (Gochi Hand), porque imita un dibujo con marcador.
 import React from "react";

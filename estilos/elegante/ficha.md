@@ -1,4 +1,5 @@
-# I · Elegante (en prueba desde el 08/12/2026)
+# Tipografía cinética elegante
+
 
 Es una entrevista sentada, con luz cálida y un plano cinematográfico.
 

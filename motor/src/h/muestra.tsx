@@ -1,4 +1,4 @@
-// Muestra del estilo H «Padilla»: los primeros 24 s del anuncio «Cinco anuncios» (avatar de remera blanca)
+// Muestra del estilo «Pizarra dibujada a mano»: los primeros 24 s del anuncio «Cinco anuncios» (avatar de remera blanca)
 // con todas las piezas del estilo. Mismo guion con dos marcas = dos paletas.
 import React from "react";
 import p from "../anuncios/cinco-anuncios-v2.palabras.json";

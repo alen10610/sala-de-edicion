@@ -3,7 +3,7 @@ import { Easing, interpolate } from "remotion";
 import { Marca } from "../marca";
 import { Vidrio, clamp, degradeTexto, frena, fuenteDe, pop, suave, useT } from "../piezas";
 
-// RECURSO "instalando" (referencia: Antony 1:03-1:06, "Installing 0% → 100% ✓ Installed").
+// RECURSO "instalando" (referencia: 1:03-1:06, "Installing 0% → 100% ✓ Installed").
 // Ventana de app de vidrio con título, porcentaje grande, estado y barra. Sirve para "instalar" cualquier cosa del
 // guion (un método, un modo, una etapa) o, con color de error, para mostrar algo que se instala mal.
 

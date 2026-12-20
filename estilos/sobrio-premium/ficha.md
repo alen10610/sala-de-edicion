@@ -1,4 +1,5 @@
-# Q · Sobrio premium (EN PRUEBA desde el 12/12/2026, primera versión)
+# Vocero con tarjetas flotantes
+
 
 Una persona habla a cámara en su empresa y **todo lo que se agrega ilustra la palabra que dice en ese momento**. Nada es decorativo.
 

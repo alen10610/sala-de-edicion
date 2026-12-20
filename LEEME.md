@@ -2,7 +2,7 @@
 
 App para editar videos con Claude: cargás un guion, elegís un estilo de edición y la marca, y Claude arma el video. Después lo revisás, comentás en el tiempo y lo aprobás.
 
-Trae **11 estilos de edición** listos (Placas premium, Padilla, Elegante, Pasos neón, Documental neón, Titular detrás, Motion editorial, Historia, Número 3D, Antony y Sobrio premium), que se adaptan a los colores y letras de cada marca.
+Trae **11 estilos de edición** listos (Placas con partículas, Pizarra dibujada a mano, Tipografía cinética elegante, Tutorial por pasos con neón, Relato con palabras de neón, Titular gigante detrás, Motion editorial sin persona, Documental en blanco y negro, Números 3D detrás, Cámara con motions intercalados y Vocero con tarjetas flotantes), que se adaptan a los colores y letras de cada marca.
 
 - **Instalar:** [docs/instalacion.md](docs/instalacion.md)
 - **Conectar voz, avatar e imágenes:** [docs/conectores.md](docs/conectores.md)

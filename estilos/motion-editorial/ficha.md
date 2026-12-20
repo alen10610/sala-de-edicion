@@ -1,4 +1,5 @@
-# M · Motion editorial (en prueba desde el 08/12/2026)
+# Motion editorial sin persona
+
 
 
 **SIN persona:** solo la voz (de un avatar o de Alen) y motion graphics.

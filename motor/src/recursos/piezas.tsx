@@ -4,7 +4,7 @@ import { loadFont as cargarInter } from "@remotion/google-fonts/Inter";
 import { Marca, mezclar } from "./marca";
 import { fuente } from "../g/tema";
 
-// PIEZAS COMPARTIDAS de los recursos 2D (estilo "vidrio oscuro" de la referencia de Antony, con la marca del cliente).
+// PIEZAS COMPARTIDAS de los recursos 2D (estilo "vidrio oscuro" de la referencia, con la marca del cliente).
 // Todos los tiempos que reciben son en segundos, RELATIVOS al inicio del bloque donde se usan.
 
 export const FPS = 30;

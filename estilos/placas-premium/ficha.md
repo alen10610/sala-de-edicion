@@ -1,4 +1,5 @@
-# G · Placas premium (en prueba desde el 04/12/2026)
+# Placas con partículas
+
 
 El ganador es el Reel 3, «Iteración ganador», de 60 s.
 

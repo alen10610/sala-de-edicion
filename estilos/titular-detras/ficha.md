@@ -1,4 +1,5 @@
-# L · Titular detrás (APROBADO por Alen el 08/12/2026, versión 2)
+# Titular gigante detrás
+
 
 Tutorial de portadas para reels.
 

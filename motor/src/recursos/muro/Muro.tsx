@@ -3,7 +3,7 @@ import { Easing, Img, interpolate, staticFile } from "remotion";
 import { Marca } from "../marca";
 import { clamp, frena, fuenteDe, pop, suave, useT } from "../piezas";
 
-// RECURSO "tarjeta-a-muro" (referencia: Antony 1:06-1:10, "Content engine" → muro del curso).
+// RECURSO "tarjeta-a-muro" (referencia: 1:06-1:10, "Content engine" → muro del curso).
 // Unas tarjetas destacadas entran de a una (cada una con su etiqueta); después la cámara se aleja y resultan ser
 // casilleros de un muro grande de material REAL del cliente (portadas de reels, anuncios, paneles).
 // Variante "pesar": al final el muro se inclina y cae hacia la cámara (lo que hacés te pesa).

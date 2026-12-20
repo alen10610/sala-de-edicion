@@ -1,4 +1,5 @@
-# N · Historia (APROBADO por Alen el 08/12/2026, versión 2)
+# Documental en blanco y negro
+
 
 
 **SIN persona:** relato documental con la voz.

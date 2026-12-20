@@ -1,4 +1,5 @@
-# J · Pasos neón (APROBADO por Alen el 08/12/2026, versión 2)
+# Tutorial por pasos con neón
+
 
 
 **Se adapta a la marca** (roles de `pedido.tema`). El verde lima del original pasa a ser `principal`. Las pastillas y las insignias llevan el texto en el color principal muy oscurecido.

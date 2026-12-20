@@ -1,4 +1,5 @@
-# O · Número 3D (APROBADO por Alen el 08/12/2026, versión 2)
+# Números 3D detrás
+
 
 
 **Se adapta a la marca:**

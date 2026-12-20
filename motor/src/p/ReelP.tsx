@@ -1,5 +1,5 @@
-// ESTILO P «Antony» (09/12/2026, pedido de Alen): junta TODOS los motions aprobados de la referencia de Antony
-// (Sala → Motion → Antony) en un solo estilo, sin cambiarlos. Regla del estilo: los motions se INTERCALAN con
+// ESTILO «Cámara con motions intercalados» (09/12/2026, pedido de Alen): junta TODOS los motions aprobados de la referencia
+// (Sala → Motion) en un solo estilo, sin cambiarlos. Regla del estilo: los motions se INTERCALAN con
 //   · el avatar de IA (HeyGen, sincronizado con la voz),
 //   · la grabación real de la persona (hablando sincronizada, o tomas de ella sin hablar),
 //   · stock (de la empresa, generado con IA o de bancos),
@@ -116,7 +116,7 @@ const Entrada: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <AbsoluteFill style={{ opacity: k, filter: k < 1 ? `blur(${(1 - k) * 16}px)` : undefined, transform: `scale(${1.04 - 0.04 * k})` }}>{children}</AbsoluteFill>;
 };
 
-/** Recurso «marco-a-cámara» (Antony 1:09-1:10): la ventana crece hasta pantalla completa y ya es la cámara. Misma
+/** Recurso «marco-a-cámara» (la referencia 1:09-1:10): la ventana crece hasta pantalla completa y ya es la cámara. Misma
  *  geometría que en FCabeza (860x400 en y=1210 → pantalla completa en 0,75 s). */
 const EntradaMarco: React.FC<{ m: Marca; children: React.ReactNode }> = ({ m, children }) => {
   const f = useCurrentFrame();
@@ -193,7 +193,7 @@ const Motion: React.FC<{ mo: MotionP; m: Marca; r: (i: number, d?: number) => nu
   );
 };
 
-/** Combinación: la toma dentro de una tarjeta de vidrio sobre la placa (como la toma del mar de Antony 0:58), o
+/** Combinación: la toma dentro de una tarjeta de vidrio sobre la placa (como la toma del mar de la referencia 0:58), o
  *  pantalla dividida con el avatar arriba y la toma abajo, unidas por una línea con el degradé de la marca. */
 const Combo: React.FC<{ tr: TramoP; a: AnuncioP; m: Marca; t0: number; r: (i: number, d?: number) => number }> = ({ tr, a, m, t0, r }) => {
   const f = useCurrentFrame();
@@ -291,7 +291,7 @@ export const ReelP: React.FC<{ a: AnuncioP }> = ({ a }) => {
   );
 };
 
-/** Efectos de los motions (mismos archivos que las pruebas de Antony), a volumen moderado. */
+/** Efectos de los motions (mismos archivos que las pruebas de la referencia), a volumen moderado. */
 const efectosDe = (tr: TramoP & { d: number }, P: Palabra[]): [number, string, number][] => {
   const mo = tr.motion;
   if (tr.fuente !== "motion" || !mo) return [];

@@ -1,4 +1,5 @@
-# P · Antony (EN PRUEBA desde el 09/12/2026, primera versión)
+# Cámara con motions intercalados
+
 
 **Los motions no se cambian**: se usan tal como quedaron aprobados.
 
@@ -17,7 +18,7 @@ Los motions se **intercalan** entre:
 2. **la grabación real de la persona**: hablando sincronizada con la voz, o tomas de ella sin hablar (caminando, en el campo, en su trabajo);
 3. **imágenes o videos de stock**: de la empresa, generados con IA o de bancos;
 4. **o una combinación**:
-   - *tarjeta*: la toma dentro de una tarjeta de vidrio sobre la placa, con titular arriba (como la toma del mar de Antony 0:58);
+   - *tarjeta*: la toma dentro de una tarjeta de vidrio sobre la placa, con titular arriba (como la toma del mar de la referencia 0:58);
    - *dividido*: el avatar arriba y la toma abajo, unidos por una línea con el degradé de la marca.
 
 Además:
@@ -27,7 +28,7 @@ Además:
 
 `revisarIntercalado()` controla todo esto y avisa en la consola al abrir Remotion.
 
-## Motions incluidos (todos los aprobados de Antony)
+## Motions incluidos (todos los aprobados de la referencia)
 | Motion | Cuándo |
 |---|---|
 | Titular cinético | Encabeza cada placa. Reemplaza al subtítulo: el texto va una sola vez. |

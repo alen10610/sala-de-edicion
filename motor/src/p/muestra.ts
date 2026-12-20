@@ -1,4 +1,4 @@
-// Muestra del estilo P «Antony» (09/12/2026): caso de un cliente del VSL de SIMS (avatar de Alen, 100,9 a 152,6 s).
+// Muestra del estilo «Cámara con motions intercalados» (09/12/2026): caso de un cliente del VSL de SIMS (avatar de Alen, 100,9 a 152,6 s).
 // Intercala avatar, tomas reales de Alen (sin hablar), stock de SIMS (IA y CRM), dos combinaciones y los 8 motions.
 import P from "./muestra.palabras.json";
 import type { AnuncioP } from "./ReelP";

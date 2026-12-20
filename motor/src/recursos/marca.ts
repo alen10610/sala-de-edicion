@@ -15,7 +15,7 @@ export type Marca = {
 
 export const MARCAS: Record<string, Marca> = {
   neon: {
-    id: "neon", nombre: "Neón (referencia Antony)",
+    id: "neon", nombre: "Neón (referencia)",
     fondo: "#0A0A12", superficie: "#161622", principal: "#54A9EF", secundario: "#7C61F6", acento: "#EE9355",
     error: "#E0569B", texto: "#FFFFFF", tipografia: "Inter",
   },

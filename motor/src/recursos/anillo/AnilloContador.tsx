@@ -3,7 +3,7 @@ import { interpolate } from "remotion";
 import { Marca, mezclar } from "../marca";
 import { clamp, degradeTexto, frena, fuenteDe, miles, pop, suave, useT } from "../piezas";
 
-// RECURSO "anillo-contador" (referencia: Antony 0:55-0:58, "30 MIN").
+// RECURSO "anillo-contador" (referencia: 0:55-0:58, "30 MIN").
 // Un anillo que se llena mientras cuenta un número; al completarse brilla; después se achica a un distintivo
 // que puede quedar en pantalla durante las escenas siguientes (continuidad).
 

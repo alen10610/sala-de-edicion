@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Clapperboard, MonitorPlay, Palette, Layers, ScrollText, Sparkles } from 'lucide-react';
+import { Clapperboard, MonitorPlay, Palette, Layers, ScrollText, Sparkles, Users } from 'lucide-react';
 import { api, editar } from '../api.js';
 import ColaEditor from './cola/ColaEditor.jsx';
 
@@ -10,6 +10,7 @@ export const SECCIONES = [
   { id: 'estilos', texto: 'Estilos', icono: Layers, ayuda: 'Catálogo de estilos de edición' },
   { id: 'motion', texto: 'Motion', icono: Sparkles, ayuda: 'Recursos de motion para cada guion' },
   { id: 'reglas', texto: 'Reglas', icono: ScrollText, ayuda: 'Reglas generales de la app' },
+  { id: 'equipo', texto: 'Equipo', icono: Users, ayuda: 'Trabajar con otras personas sobre los mismos clientes' },
 ];
 
 // Marca del panel Digitalia: curva luminosa con un punto de luz que la recorre.

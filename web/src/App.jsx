@@ -7,6 +7,7 @@ import Marcas from './secciones/marcas/Marcas.jsx';
 import Estilos from './secciones/estilos/Estilos.jsx';
 import Reglas from './secciones/reglas/Reglas.jsx';
 import Motion from './secciones/motion/Motion.jsx';
+import Equipo from './secciones/equipo/Equipo.jsx';
 import { fijarCarpetas } from './carpetas.js';
 import PrimerArranque from './secciones/arranque/PrimerArranque.jsx';
 import './secciones/biblioteca/biblioteca.css';
@@ -59,6 +60,7 @@ export default function App() {
         {vista === 'estilos' && <Estilos />}
         {vista === 'motion' && <Motion />}
         {vista === 'reglas' && <Reglas />}
+        {vista === 'equipo' && <Equipo />}
       </main>
     </div>
   );

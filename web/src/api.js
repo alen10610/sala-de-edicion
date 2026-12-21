@@ -14,6 +14,20 @@ async function pedir(url, opciones = {}) {
   return datos;
 }
 
+export const equipo = {
+  estado: () => pedir('/api/equipo'),
+  conectarSupabase: (url, clave) => pedir('/api/equipo/supabase', { method: 'POST', body: { url, clave } }),
+  entrar: (email, contrasena) => pedir('/api/equipo/entrar', { method: 'POST', body: { email, contrasena } }),
+  crearCuenta: (email, contrasena) => pedir('/api/equipo/crear-cuenta', { method: 'POST', body: { email, contrasena } }),
+  salir: () => pedir('/api/equipo/salir', { method: 'POST' }),
+  crear: (nombre, miNombre) => pedir('/api/equipo/crear', { method: 'POST', body: { nombre, miNombre } }),
+  unirse: (equipoId, raiz) => pedir('/api/equipo/unirse', { method: 'POST', body: { equipoId, raiz } }),
+  sincronizar: () => pedir('/api/equipo/sincronizar', { method: 'POST' }),
+  miembros: () => pedir('/api/equipo/miembros'),
+  invitar: (email, nombre) => pedir('/api/equipo/invitar', { method: 'POST', body: { email, nombre } }),
+  quitarInvitacion: (email) => pedir(`/api/equipo/invitaciones/${encodeURIComponent(email)}`, { method: 'DELETE' }),
+};
+
 const base = (proyecto, pieza) => `/api/proyectos/${proyecto}/piezas/${pieza}`;
 
 export const api = {

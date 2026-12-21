@@ -21,6 +21,7 @@ import * as motion from './modulos/motion.js';
 import * as preguntas from './modulos/preguntas.js';
 import * as variantes from './modulos/variantes.js';
 import * as arranque from './modulos/arranque.js';
+import * as equipo from './modulos/equipo.js';
 
 import { PUERTO } from './modulos/ajustes.js';
 biblioteca.migrarRecetasAMarcas(); // una sola vez: la receta de cada proyecto pasa a las preferencias de su marca
@@ -41,6 +42,19 @@ app.get('/api/config', (req, res) => res.json({ ...leerConfig(), carpetas: carpe
 // Primer arranque de una instalación nueva (programas de la PC y carpeta de trabajo).
 app.get('/api/arranque', async (req, res) => res.json(await arranque.estado()));
 app.post('/api/arranque', (req, res) => { try { res.json(arranque.completar(req.body || {})); } catch (e) { res.status(400).json({ error: e.message }); } });
+// Modo equipo (datos compartidos por Supabase; ver modulos/equipo.js).
+const conEquipo = (fn) => async (req, res) => { try { res.json(await fn(req.body || {}, req)); } catch (e) { res.status(e.status === 401 ? 401 : 400).json({ error: e.message }); } };
+app.get('/api/equipo', conEquipo(() => equipo.estado()));
+app.post('/api/equipo/supabase', conEquipo((b) => equipo.conectarSupabase(b.url, b.clave)));
+app.post('/api/equipo/entrar', conEquipo((b) => equipo.entrar(b.email, b.contrasena)));
+app.post('/api/equipo/crear-cuenta', conEquipo((b) => equipo.crearCuenta(b.email, b.contrasena)));
+app.post('/api/equipo/salir', conEquipo(() => equipo.salir()));
+app.post('/api/equipo/crear', conEquipo((b) => equipo.crearEquipo(b.nombre, b.miNombre)));
+app.post('/api/equipo/unirse', conEquipo((b) => equipo.unirse({ equipoId: b.equipoId, raiz: b.raiz })));
+app.post('/api/equipo/sincronizar', conEquipo(async () => { await equipo.sincronizar(); return equipo.estado(); }));
+app.get('/api/equipo/miembros', conEquipo(() => equipo.miembros()));
+app.post('/api/equipo/invitar', conEquipo((b) => equipo.invitar(b.email, b.nombre)));
+app.delete('/api/equipo/invitaciones/:email', conEquipo((b, req) => equipo.quitarInvitacion(req.params.email)));
 app.get('/api/proyectos/:proyecto/piezas', (req, res) => res.json(listarPiezas(req.params.proyecto) ?? []));
 
 app.get('/api/proyectos/:proyecto/piezas/:pieza/revision', conProyecto((p, req) => leerRevision(p, req.params.pieza)));
@@ -228,4 +242,4 @@ const DIST = path.resolve(import.meta.dirname, '../dist');
 app.use(express.static(DIST));
 app.get('*', (req, res) => res.sendFile(path.join(DIST, 'index.html')));
 
-app.listen(PUERTO, '127.0.0.1', () => console.log(`Sala de Edición → http://localhost:${PUERTO}`));
+app.listen(PUERTO, '127.0.0.1', () => { console.log(`Sala de Edición → http://localhost:${PUERTO}`); equipo.iniciar(); });

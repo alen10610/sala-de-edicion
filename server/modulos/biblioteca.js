@@ -275,6 +275,55 @@ export function listarEstilos() {
   });
 }
 
+// ---------- Estilos nuevos (creador de estilos) ----------
+// La persona describe el estilo y adjunta referencias; su Claude lo arma al procesar la cola
+// (ver CLAUDE.md → «Estilos nuevos» y la skill crear-estilo) y lo registra con registrarEstilo.
+const slug = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+
+export function pedirEstiloNuevo({ nombre, descripcion, referencias, formato, adaptable } = {}) {
+  nombre = String(nombre || '').trim();
+  if (!nombre) throw new Error('Ponele un nombre al estilo');
+  if (!String(descripcion || '').trim() && !(referencias || []).length) throw new Error('Contá cómo es el estilo o sumá al menos una referencia');
+  const id = slug(nombre);
+  if (registroEstilos().some((e) => e.id === id)) throw new Error('Ya hay un estilo con ese nombre');
+  return agregarPedido({
+    tipo: 'estilo', origen: 'estilos', nombre: `Estilo nuevo: ${nombre}`, estilo: { id, nombre },
+    descripcion: String(descripcion || '').trim(),
+    referencias: (referencias || []).map((r) => String(r).trim()).filter(Boolean),
+    formato: FORMATOS.includes(formato) ? formato : 'vertical', adaptable: adaptable !== false,
+  });
+}
+
+// Lo usa Claude al terminar un estilo: guarda la ficha en datos/estilos-fichas/ y lo suma a los propios.
+export function registrarEstilo({ id, nombre, resumen, formato, ficha, muestras, miniatura, herramientas, adaptable } = {}) {
+  id = slug(id || nombre);
+  if (!id || !String(nombre || '').trim()) throw new Error('Faltan id y nombre');
+  const lista = registroEstilos();
+  let e = lista.find((x) => x.id === id);
+  if (e) hacerPropio(lista, e);
+  else { e = { id, familia: 'propios', muestras: [] }; lista.unshift(e); }
+  e.nombre = String(nombre).trim();
+  if (resumen !== undefined) e.resumen = String(resumen).trim();
+  e.formato = FORMATOS.includes(formato) ? formato : (e.formato || 'vertical');
+  if (adaptable !== undefined) e.adaptable = !!adaptable;
+  if (herramientas) e.herramientas = herramientas.filter((h) => HERRAMIENTAS.some((x) => x.id === h.id));
+  if (ficha !== undefined) {
+    const dir = path.join(DATOS, 'estilos-fichas');
+    fs.mkdirSync(dir, { recursive: true });
+    e.ficha = path.join(dir, `${id}.md`).replace(/\\/g, '/');
+    fs.writeFileSync(e.ficha, String(ficha), 'utf8');
+  }
+  if (muestras) {
+    const falta = muestras.find((r) => !fs.existsSync(r));
+    if (falta) throw new Error(`No encuentro ${falta}`);
+    e.muestras = muestras;
+  }
+  if (miniatura) { if (!fs.existsSync(miniatura)) throw new Error(`No encuentro ${miniatura}`); e.miniatura = miniatura; }
+  guardarEstilos(lista);
+  return listarEstilos().find((x) => x.id === id);
+}
+
 // Datos del estilo que se editan desde la app (la ficha y la configuración tienen su propio guardado).
 export function actualizarEstilo(id, cambios) {
   const lista = registroEstilos();

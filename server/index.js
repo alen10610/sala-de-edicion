@@ -22,6 +22,7 @@ import * as preguntas from './modulos/preguntas.js';
 import * as variantes from './modulos/variantes.js';
 import * as arranque from './modulos/arranque.js';
 import * as equipo from './modulos/equipo.js';
+import * as versiones from './modulos/versiones.js';
 
 import { PUERTO } from './modulos/ajustes.js';
 biblioteca.migrarRecetasAMarcas(); // una sola vez: la receta de cada proyecto pasa a las preferencias de su marca
@@ -123,6 +124,13 @@ app.put('/api/marcas/:id/archivos', responder((req) => biblioteca.guardarArchivo
 app.put('/api/marcas/:id/preferencias', responder((req) => biblioteca.guardarPreferencias(req.params.id, req.body)));
 app.post('/api/marcas/:id/brandbook', responder((req) => biblioteca.pedirBrandBook(req.params.id, req.body)));
 app.get('/api/estilos', responder(() => biblioteca.listarEstilos()));
+app.post('/api/estilos', responder((req) => biblioteca.registrarEstilo(req.body)));
+app.post('/api/estilos-nuevo', responder((req) => biblioteca.pedirEstiloNuevo(req.body)));
+app.get('/api/versiones', responder(() => versiones.estado()));
+app.post('/api/versiones/guardar', responder((req) => versiones.guardar(req.body.nombre)));
+app.post('/api/versiones/volver', responder((req) => versiones.volver(req.body.destino)));
+app.post('/api/versiones/actualizar', responder(() => versiones.actualizar()));
+app.post('/api/versiones/buscar', responder(() => versiones.buscarActualizaciones()));
 app.get('/api/herramientas', responder(() => biblioteca.HERRAMIENTAS));
 app.put('/api/estilos/:id', responder((req) => biblioteca.actualizarEstilo(req.params.id, req.body)));
 app.put('/api/estilos/:id/ficha', responder((req) => biblioteca.guardarFichaEstilo(req.params.id, req.body.texto)));

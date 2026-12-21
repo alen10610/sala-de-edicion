@@ -17,7 +17,7 @@ Las carpetas de esta PC están en `datos/config.json` → `carpetas` (`trabajo`,
 
 - Cada estilo tiene su ficha en `estilos/<id>/ficha.md`: qué es, cómo se arma, receta de recursos y reglas propias.
 - El código de los estilos está en `motor/` (proyecto de Remotion). La primera vez: `cd motor && npm install`.
-- Cada pieza se arma en `motor/src/piezas/<pieza>.tsx` usando el motor del estilo (p. ej. `AnuncioBase` de `motor/src/lote/base.tsx`, `ReelSobrio` de `motor/src/sobrio/ReelSobrio.tsx`) y se registra en `motor/src/Root.tsx`. Los archivos `muestra*` y `motor/src/lote/j.tsx`… son ejemplos de cómo se armó cada muestra (sus videos no vienen en el paquete).
+- Cada pieza se arma en `motor/src/piezas/<pieza>.tsx` usando el motor del estilo (p. ej. `AnuncioBase` de `motor/src/lote/base.tsx`, `ReelSobrio` de `motor/src/sobrio/ReelSobrio.tsx`) y se registra en `motor/src/piezas/index.tsx` (nunca en `Root.tsx`). Los archivos `muestra*` y `motor/src/lote/j.tsx`… son ejemplos de cómo se armó cada muestra (sus videos no vienen en el paquete).
 - El material de la pieza (toma base, voz, recortes, recursos) va en `motor/public/piezas/<pieza>/`.
 - Scripts de apoyo (Python, desde la carpeta de la Sala):
   - `python motor/scripts/transcribir.py audio.wav palabras.json` (tiempos por palabra; el audio en wav mono 16 kHz).
@@ -51,13 +51,20 @@ Para cada pedido: ponerlo en `"en proceso"`, leer lo que manda (arriba), editar,
 - **`tipo: "rehacer"`**: leer los comentarios ✗ de la versión (y los ✓ como cosas a conservar), corregir y exportar la versión siguiente.
 - **`modo: "manual"`** (Marcas → «Armar brand book»): leer el manual, el brief, el logo y las fotos de la marca y completar su `marca.json` (colores, letras, tono, cliente ideal, qué no decir). Lo que no se sepa, marcarlo «para confirmar».
 - **Preguntas:** si aparece una duda que solo la persona puede resolver, `POST /api/cola/<id>/preguntas` `{ "preguntas": [{ "texto", "contexto"?, "opciones"?: ["A", "B"] }] }` y seguir con otro pedido. Al retomar, leer siempre `preguntas[].respuesta`.
+- **`tipo: "estilo"`** (Estilos → «Crear estilo»): crear un estilo nuevo siguiendo la skill `crear-estilo` (`.claude/skills/crear-estilo/SKILL.md`).
 - **Entrega:** el botón «Aprobar y entregar» de la app copia la versión a la carpeta de entrega sola; no hace falta Claude.
 
 ## Catálogos de avatares y voces
 
 `datos/catalogos/avatares.json` y `voces.json`. Cuando digan **«actualizá avatares y voces»**: traer los avatares propios de HeyGen (`list_avatar_looks`, ownership private) y las voces de ElevenLabs (`creative_list_voices`) y reescribir los dos archivos, conservando los grupos `uso` y `favoritos`.
 
+## Estilos propios
+
+La persona puede crear estilos nuevos desde Sala → Estilos → «Crear estilo» (queda en la cola) o pidiéndolo en el chat («creá un estilo nuevo con estos videos»). En los dos casos seguí la skill `crear-estilo`. Todo el estilo vive en `motor/src/mios/<id>/` y su ficha en `datos/estilos-fichas/`.
+
 ## Cambios en la app
+
+- Antes de un cambio grande al programa, guardá un punto: `POST /api/versiones/guardar` `{ "nombre": "Antes de …" }`. Si la persona quiere deshacer, Sala → Versiones (o `POST /api/versiones/volver` con el hash, o `"original"`).
 
 - Tocar solo lo que se pidió, un commit por cambio, revisar el diff antes de cerrar.
 - `datos/` nunca va al repositorio.

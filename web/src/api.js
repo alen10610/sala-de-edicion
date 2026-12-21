@@ -14,6 +14,14 @@ async function pedir(url, opciones = {}) {
   return datos;
 }
 
+export const versiones = {
+  estado: () => pedir('/api/versiones'),
+  guardar: (nombre) => pedir('/api/versiones/guardar', { method: 'POST', body: { nombre } }),
+  volver: (destino) => pedir('/api/versiones/volver', { method: 'POST', body: { destino } }),
+  actualizar: () => pedir('/api/versiones/actualizar', { method: 'POST' }),
+  buscar: () => pedir('/api/versiones/buscar', { method: 'POST' }),
+};
+
 export const equipo = {
   estado: () => pedir('/api/equipo'),
   conectarSupabase: (url, clave) => pedir('/api/equipo/supabase', { method: 'POST', body: { url, clave } }),
@@ -63,6 +71,7 @@ export const biblioteca = {
   guardarFichaEstilo: (id, texto) => pedir(`/api/estilos/${id}/ficha`, json('PUT', { texto })),
   guardarParametros: (id, clave, valor) => pedir(`/api/estilos/${id}/parametros/${clave}`, json('PUT', { valor })),
   actualizarEstilo: (id, cambios) => pedir(`/api/estilos/${id}`, json('PUT', cambios)),
+  pedirEstiloNuevo: (datos) => pedir('/api/estilos-nuevo', json('POST', datos)),
   herramientas: () => pedir('/api/herramientas'),
   reglas: () => pedir('/api/reglas'),
   crearRegla: (datos) => pedir('/api/reglas', json('POST', datos)),

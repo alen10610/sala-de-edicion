@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, FileText, SlidersHorizontal, Wrench, ScrollText, Film, Save, Search } from 'lucide-react';
+import { ArrowLeft, FileText, SlidersHorizontal, Wrench, ScrollText, Film, Save, Search, Plus } from 'lucide-react';
 import { biblioteca, urlMiniaturaEstilo } from '../../api.js';
 import Configuracion from './Configuracion.jsx';
 import Herramientas from './Herramientas.jsx';
 import ReglasEstilo from './ReglasEstilo.jsx';
 import Muestras from './Muestras.jsx';
+import NuevoEstilo from './NuevoEstilo.jsx';
 import '../marcas/marcas.css';
 import './estilos.css';
 
-export const FAMILIAS = { clientes: 'Clientes (SIMS)', reels: 'Marca personal', carruseles: 'Carruseles', instructivos: 'Instructivos', 'otros-clientes': 'Otros clientes' };
+export const FAMILIAS = { propios: 'Mis estilos', clientes: 'Clientes (SIMS)', reels: 'Marca personal', carruseles: 'Carruseles', instructivos: 'Instructivos', 'otros-clientes': 'Otros clientes' };
 export const FORMATOS = { vertical: 'Vertical 9:16', horizontal: 'Horizontal 16:9', carrusel: 'Carrusel', cuadrado: 'Cuadrado 1:1' };
 export const codigoEstilo = (e) => (e.familia === 'clientes' ? `${e.id} · ` : '');
 
@@ -21,6 +22,7 @@ export default function Estilos() {
   const [busqueda, setBusqueda] = useState('');
   const [elegido, setElegido] = useState(() => new URLSearchParams(location.search).get('estilo'));
   const [pestana, setPestana] = useState(() => new URLSearchParams(location.search).get('pestana') || 'ficha');
+  const [creando, setCreando] = useState(false);
 
   useEffect(() => {
     biblioteca.estilos().then(setEstilos);
@@ -85,6 +87,8 @@ export default function Estilos() {
     );
   }
 
+  if (creando) return <div className="catalogo-estilos"><NuevoEstilo onCerrar={() => { setCreando(false); biblioteca.estilos().then(setEstilos); }} /></div>;
+
   const texto = busqueda.trim().toLowerCase();
   const visibles = estilos.filter((e) => (familia === 'todos' || e.familia === familia)
     && (!texto || `${e.id} ${e.nombre} ${e.resumen}`.toLowerCase().includes(texto)));
@@ -95,11 +99,12 @@ export default function Estilos() {
       <div className="filtros-estilos">
         <nav className="segmentos">
           <button className={familia === 'todos' ? 'activo' : ''} onClick={() => setFamilia('todos')}>Todos <span className="cuenta">{estilos.length}</span></button>
-          {Object.entries(FAMILIAS).map(([k, v]) => (
+          {Object.entries(FAMILIAS).filter(([k]) => cuenta(k) > 0).map(([k, v]) => (
             <button key={k} className={k === familia ? 'activo' : ''} onClick={() => setFamilia(k)}>{v} <span className="cuenta">{cuenta(k)}</span></button>
           ))}
         </nav>
         <label className="buscar-estilo"><Search size={15} /><input type="search" placeholder="Buscar estilo" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} /></label>
+        <button className="btn chico" onClick={() => setCreando(true)}><Plus size={14} /> Crear estilo</button>
       </div>
       <div className="grilla-estilos-panel">
         {visibles.map((e, i) => (

@@ -5,3 +5,5 @@ out/
 public/piezas/
 public/anuncios/comun/sfx/*.wav
 public/anuncios/comun/musicas/
+# Material de los estilos propios (referencias, tomas de la muestra): no va al repositorio.
+public/mios/

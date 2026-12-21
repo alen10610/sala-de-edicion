@@ -68,3 +68,16 @@ div.campo-config { flex-direction: row; align-items: center; justify-content: sp
   .estilo-cabecera .marca-cabecera-chips { grid-column: 1 / -1; justify-content: flex-start; }
   .muestras-estilo { grid-template-columns: 1fr; }
 }
+
+/* Creador de estilos */
+.nuevo-estilo { max-width: 720px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.nuevo-estilo h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 20px; }
+.nuevo-estilo-titulo { display: flex; justify-content: space-between; align-items: center; }
+.nuevo-estilo label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.nuevo-estilo label.casilla { flex-direction: row; align-items: center; }
+.nuevo-estilo input:not([type=checkbox]), .nuevo-estilo textarea, .nuevo-estilo select { padding: 8px 10px; border: 1px solid var(--borde); border-radius: 8px; background: var(--fondo); color: var(--texto); font: inherit; }
+.nuevo-estilo-bloque { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.nuevo-estilo-bloque > strong { width: 100%; font-size: 14px; font-weight: 500; }
+.nuevo-estilo-bloque .elegir-archivo { width: 100%; }
+.nuevo-estilo-fila { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+.nuevo-estilo .error { color: var(--mal); margin: 0; }

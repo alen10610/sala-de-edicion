@@ -18,21 +18,21 @@ No abras el instalador desde adentro del ZIP: primero hay que extraerlo.
 
 ## 2. Instalar
 
-Doble clic en **`Instalar Sala de Edicion.bat`**.
+Doble clic en **`Instalar Sala de Edicion.bat`**. Se abre una ventana: tocá **Instalar** y seguí el avance ahí. (Queda otra ventana minimizada, que es la que trabaja: no la cierres.)
 
 **Si aparece «Windows protegió su PC»:** Windows muestra ese aviso con programas descargados que no tienen firma digital, como este. Si lo bajaste del link de arriba, tocá **Más información** → **Ejecutar de todas formas**. El código del instalador se puede leer en `instalar.ps1`.
 
-El instalador pone lo que falte (Git, Node.js, Python, FFmpeg y Claude Code), prepara la Sala y deja el acceso directo **«Sala de Edición»** en el escritorio. Puede tardar 10-20 minutos o más, según tu internet. Si Windows pide permiso para instalar algo, aceptá.
+Instala lo que falte (Git, Node.js, Python, FFmpeg y Claude Code), prepara la Sala y deja el acceso directo **«Sala de Edición»** en el escritorio. Puede tardar 10-20 minutos o más, según tu internet. Si Windows pide permiso para instalar algo, aceptá.
 
-**Si se corta o muestra un error:** leé el mensaje y volvé a correrlo. Lo que ya está instalado lo saltea.
+**Si se frena:** la ventana te dice qué pasó. Tocá **Reintentar**: lo que ya está instalado lo saltea. Si se repite, tocá **Copiar detalle para pedir ayuda**.
 
 ## 3. Iniciar sesión en Claude
 
-Si Claude Code se instaló recién, se abre solo en otra ventana: seguí los pasos con **tu** cuenta.
+Al terminar, tocá **Iniciar sesión en Claude** y seguí los pasos con **tu** cuenta. Se abre una ventana de texto: es normal, Claude Code funciona así. Después, **Abrir la Sala**.
 
 ## 4. Abrir la Sala
 
-Doble clic en **«Sala de Edición»**, en el escritorio. La ventana negra que queda abierta es el servidor: no la cierres mientras la usás. Se abre el navegador en http://localhost:4321.
+Doble clic en **«Sala de Edición»**, en el escritorio. Mientras está abierta hay un ícono al lado del reloj: con clic derecho la abrís de nuevo o la cerrás. Se abre el navegador en http://localhost:4321.
 
 La primera vez aparece la **bienvenida**:
 - revisa que estén Claude Code, FFmpeg, Python y la transcripción, y te dice qué hacer si falta algo;

@@ -1,5 +1,5 @@
 ﻿# Instalador de la Sala de Edición para Windows.
-# Lo ejecuta «Instalar Sala de Edicion.bat» (doble clic). Se puede correr de nuevo: lo que ya está instalado lo saltea.
+# Lo ejecuta instalador-visual.ps1 (la ventana que abre «Instalar Sala de Edicion.bat»); también anda solo, en una consola. Se puede correr de nuevo: lo que ya está instalado lo saltea.
 #
 # Qué hace:
 #   1. Instala lo que falte con winget: Git, Node.js, Python y FFmpeg.
@@ -10,12 +10,16 @@
 #   5. Crea el acceso directo «Sala de Edición» en el escritorio y la abre.
 # No toca datos/ (tus marcas, cola y guiones) si ya existían.
 
+# Con -Avance <archivo> (lo usa instalador-visual.ps1) anota ahí cada paso, no pregunta nada y no abre programas al final.
+param([string]$Avance)
+
 $ErrorActionPreference = 'Stop'
+function Anotar($tipo, $t) { if ($Avance) { [IO.File]::AppendAllText($Avance, "$tipo|$t`r`n", (New-Object Text.UTF8Encoding $false)) } }
 $REPO = 'https://github.com/alen10610/sala-de-edicion.git'
 $Host.UI.RawUI.WindowTitle = 'Instalando la Sala de Edición'
 
-function Paso($t) { Write-Host ''; Write-Host "==> $t" -ForegroundColor Cyan }
-function Ok($t) { Write-Host "    $t" -ForegroundColor Green }
+function Paso($t) { Anotar paso $t; Write-Host ''; Write-Host "==> $t" -ForegroundColor Cyan }
+function Ok($t) { Anotar ok $t; Write-Host "    $t" -ForegroundColor Green }
 function Aviso($t) { Write-Host "    $t" -ForegroundColor Yellow }
 function Refrescar-Path {
   $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
@@ -36,8 +40,10 @@ function Instalar-Winget($id, $nombre, $cmd, $pagina) {
   if (Existe $cmd) { Ok "$nombre ya está instalado."; return }
   if (-not (Existe 'winget')) {
     Start-Process $pagina
+    if ($cmd -eq 'python') { $nombre = 'Python (al instalarlo, tildá «Add python.exe to PATH»)' }
     throw "Falta $nombre y esta PC no tiene winget para instalarlo solo. Te abrí su página oficial: descargalo e instalalo con las opciones por defecto, y volvé a correr este instalador"
   }
+  Anotar detalle "Instalando $nombre…"
   Write-Host "    Instalando $nombre…"
   winget install --id $id -e --silent --accept-source-agreements --accept-package-agreements | Out-Null
   Refrescar-Path
@@ -54,7 +60,7 @@ try {
   Instalar-Winget 'OpenJS.NodeJS.LTS' 'Node.js' 'node' 'https://nodejs.org/es/download'
   $v = [version]((node --version) -replace '^v', '')
   if ($v -lt [version]'20.11.0') { throw "Tenés Node.js $v y la Sala necesita 20.11 o más nuevo. Actualizalo desde https://nodejs.org (versión LTS) y volvé a correr el instalador." }
-  Instalar-Winget 'Python.Python.3.12' 'Python (tildá «Add python.exe to PATH»)' 'python' 'https://www.python.org/downloads/release/python-31210/'
+  Instalar-Winget 'Python.Python.3.12' 'Python' 'python' 'https://www.python.org/downloads/release/python-31210/'
   Instalar-Winget 'Gyan.FFmpeg' 'FFmpeg' 'ffmpeg' 'https://www.gyan.dev/ffmpeg/builds/'
 
   Paso 'Claude Code'
@@ -136,11 +142,16 @@ try {
   $escritorio = [Environment]::GetFolderPath('Desktop')
   $ws = New-Object -ComObject WScript.Shell
   $acceso = $ws.CreateShortcut((Join-Path $escritorio 'Sala de Edición.lnk'))
-  $acceso.TargetPath = Join-Path $SALA 'Abrir Sala de Edicion.bat'
+  $acceso.TargetPath = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+  $acceso.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$(Join-Path $SALA 'abrir-sala.ps1')`""
+  $acceso.WindowStyle = 7
+  $acceso.IconLocation = Join-Path $SALA 'sala.ico'
   $acceso.WorkingDirectory = $SALA
   $acceso.Save()
   Ok 'En tu escritorio quedó «Sala de Edición».'
 
+  Anotar fin $SALA
+  if ($Avance) { exit 0 }
   Write-Host ''
   Write-Host '¡Listo!' -ForegroundColor Green
   Write-Host 'Antes de editar, una sola vez:'
@@ -153,10 +164,12 @@ try {
   Start-Process (Join-Path $SALA 'Abrir Sala de Edicion.bat') -WorkingDirectory $SALA
 }
 catch {
+  Anotar error "$($_.Exception.Message)"
   Write-Host ''
   Write-Host "No se pudo terminar: $($_.Exception.Message)" -ForegroundColor Red
   Write-Host 'La Sala todavía NO quedó instalada. Podés volver a correr el instalador: lo que ya está lo saltea.'
   Write-Host 'Si se repite, sacale una captura a esta ventana para pedir ayuda.'
 }
+if ($Avance) { exit 1 }
 Write-Host ''
 Read-Host 'Tocá Enter para cerrar'

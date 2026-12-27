@@ -1,6 +1,6 @@
 ---
 name: crear-estilo
-description: Crear un estilo de edición nuevo para la Sala de Edición a partir de videos de referencia y una descripción (ficha, motor en Remotion, muestra y registro en el catálogo). Usar cuando la cola tenga un pedido con tipo "estilo", o cuando la persona pida «creá un estilo nuevo», «armá un estilo como este video» o «sumá este estilo a la Sala».
+description: Crear o modificar un estilo de edición para la Sala de Edición a partir de videos de referencia y una descripción (ficha, motor en Remotion, muestra y registro en el catálogo). Usar cuando la cola tenga un pedido con tipo "estilo", o cuando la persona pida «creá un estilo nuevo», «armá un estilo como este video» o «sumá este estilo a la Sala».
 ---
 
 # Crear un estilo nuevo en la Sala
@@ -62,3 +62,12 @@ Leé `GET /api/reglas` (las generales mandan). Las principales:
    `{ "id", "nombre", "resumen" (una o dos frases), "formato", "adaptable", "ficha" (el markdown completo), "muestras": ["<ruta absoluta de la muestra>"], "miniatura": "<ruta absoluta>", "herramientas": [{ "id": "remotion", "uso": "..." }] }`.
 5. Pedido de la cola en `"hecho"` con una nota corta de qué se hizo. Avisale a la persona que lo pruebe en Sala → Estilos y que lo ajuste con comentarios o pidiéndote cambios.
 6. Guardá un punto en Sala → Versiones (o `POST /api/versiones/guardar` con `{ "nombre": "Estilo nuevo: <nombre>" }`).
+
+## Modificar un estilo que ya existe
+
+1. Guardá un punto (`POST /api/versiones/guardar` con `{ "nombre": "Antes de cambiar <estilo>" }`).
+2. Si es del paquete, copiá su motor a `motor/src/mios/<id>/` y trabajá sobre esa copia. Si ya es propio, editalo ahí.
+3. Cambiá solo lo que pidió la persona, actualizá la ficha y renderizá la muestra de nuevo (paso 5).
+4. Registralo con el mismo `id` (`POST /api/estilos`): la Sala pasa a usar la versión propia.
+
+Nunca edites los archivos originales del paquete ni el programa: las actualizaciones los reemplazan.

@@ -14,7 +14,14 @@ async function pedir(url, opciones = {}) {
   return datos;
 }
 
+export const conexiones = {
+  claude: () => pedir('/api/conexiones/claude'),
+  conectarClaude: () => pedir('/api/conexiones/claude', { method: 'POST' }),
+  herramientas: (forzar) => pedir(`/api/conexiones/herramientas${forzar ? '?forzar=1' : ''}`),
+};
+
 export const versiones = {
+  novedades: () => pedir('/api/actualizacion'),
   estado: () => pedir('/api/versiones'),
   guardar: (nombre) => pedir('/api/versiones/guardar', { method: 'POST', body: { nombre } }),
   volver: (destino) => pedir('/api/versiones/volver', { method: 'POST', body: { destino } }),

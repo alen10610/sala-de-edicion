@@ -10,6 +10,7 @@ import { spawn } from 'node:child_process';
 import { leerCola, guardarCola } from './cola.js';
 import { rutaAudio } from './indicaciones.js';
 import { leerConfig, carpetasConfig } from './proyectos.js';
+import { DATOS, PUBLICA } from './ajustes.js';
 
 const corto = (v, max) => String(v ?? '').trim().slice(0, max);
 
@@ -75,13 +76,22 @@ export function estadoProcesar() {
 }
 
 // Abre una ventana de terminal con Claude Code (sesión interactiva: los permisos los aprueba Alen en esa ventana).
+// Versión pública: permisos para la sesión que procesa la cola (el programa no se edita; estilos y piezas, sí).
+function permisosPublica() {
+  const reglas = JSON.parse(fs.readFileSync(path.join(SALA, '.claude', 'settings.json'), 'utf8')).permissions.deny;
+  const raiz = '//' + SALA.replace(/\\/g, '/').replace(/^([A-Za-z]):/, (_, d) => d.toLowerCase());
+  const archivo = path.join(DATOS, 'claude-permisos.json');
+  fs.writeFileSync(archivo, JSON.stringify({ permissions: { deny: reglas.map((r) => r.replace('Edit(/', `Edit(${raiz}/`)) } }, null, 2));
+  return ['--settings', `"${archivo}"`];
+}
+
 export function procesarCola() {
   const claude = ejecutableClaude();
   if (!claude) throw new Error('No encontré Claude Code en esta PC. Instalalo (claude.ai/code) y volvé a probar.');
   if (Date.now() - ultimaVez < 20_000) throw new Error('Ya se abrió una ventana hace unos segundos.');
   const hay = leerCola().filter((p) => p.estado === 'pendiente').length;
   if (!hay) throw new Error('No hay pedidos pendientes en la cola.');
-  const hijo = spawn('cmd.exe', ['/c', 'start', '"Sala · Procesar cola"', '/D', `"${path.win32.normalize(carpetasConfig().trabajo || os.homedir())}"`, `"${claude}"`, '--add-dir', `"${SALA}"`, `"${INSTRUCCION}"`], {
+  const hijo = spawn('cmd.exe', ['/c', 'start', '"Sala · Procesar cola"', '/D', `"${path.win32.normalize(carpetasConfig().trabajo || os.homedir())}"`, `"${claude}"`, '--add-dir', `"${SALA}"`, ...(PUBLICA ? permisosPublica() : []), `"${INSTRUCCION}"`], {
     detached: true, stdio: 'ignore', windowsVerbatimArguments: true, windowsHide: false,
   });
   hijo.unref();

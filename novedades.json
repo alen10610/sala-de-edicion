@@ -1,0 +1,14 @@
+[
+  {
+    "id": "2026-12-conectar-claude",
+    "texto": "Botón «Conectar Claude»: con un clic, tu Claude reconoce la Sala y puede trabajar con ella."
+  },
+  {
+    "id": "2026-12-herramientas",
+    "texto": "Panel de herramientas: te muestra si HeyGen, ElevenLabs, Magnific, Meshy y Google Drive están conectados en tu Claude."
+  },
+  {
+    "id": "2026-12-actualizaciones",
+    "texto": "La Sala te avisa cuando hay estilos nuevos o mejoras y las instala con un botón."
+  }
+]

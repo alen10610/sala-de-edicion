@@ -12,7 +12,7 @@ Dónde se agregan: en https://claude.ai → **Configuración → Conectores** (o
 | **Meshy** | Imágenes y objetos 3D (respaldo de Magnific) | Conector personalizado: `https://mcp.meshy.ai/mcp` |
 | **Google Drive** | Bajar stock de marcas que está en Drive | Buscá «Google Drive» en el directorio de conectores |
 
-Todos son opcionales: usá solo los de las herramientas que tengas.
+Todos son opcionales: usá solo los de las herramientas que tengas. En la Sala, **Conexiones** te muestra cuáles están conectados.
 
 ## Después de conectar
 

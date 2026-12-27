@@ -7,6 +7,8 @@ import path from 'node:path';
 export const RAIZ_SALA = path.resolve(import.meta.dirname, '../..');
 export const DATOS = path.resolve(process.env.SALA_DATOS || path.join(RAIZ_SALA, 'datos'));
 export const enDatos = (...partes) => path.join(DATOS, ...partes);
+// Versión pública (la que se descarga): solo se modifican los estilos; el resto llega con las actualizaciones.
+export const PUBLICA = fs.existsSync(path.join(RAIZ_SALA, 'novedades.json'));
 export const PUERTO = Number(process.env.SALA_PUERTO) || 4321;
 
 // Instalación nueva: copia de plantilla/ los archivos que falten (nunca pisa los existentes).

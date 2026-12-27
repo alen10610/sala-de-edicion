@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Clapperboard, MonitorPlay, Palette, Layers, ScrollText, Sparkles, Users, History } from 'lucide-react';
+import { Clapperboard, MonitorPlay, Palette, Layers, ScrollText, Sparkles, Users, History, Plug } from 'lucide-react';
 import { api, editar } from '../api.js';
 import ColaEditor from './cola/ColaEditor.jsx';
+import Avisos from './conexiones/Avisos.jsx';
 
 export const SECCIONES = [
   { id: 'editar', texto: 'Editar', icono: Clapperboard, ayuda: 'Guion + estilo + marca' },
@@ -10,6 +11,7 @@ export const SECCIONES = [
   { id: 'estilos', texto: 'Estilos', icono: Layers, ayuda: 'Catálogo de estilos de edición' },
   { id: 'motion', texto: 'Motion', icono: Sparkles, ayuda: 'Recursos de motion para cada guion' },
   { id: 'reglas', texto: 'Reglas', icono: ScrollText, ayuda: 'Reglas generales de la app' },
+  { id: 'conexiones', texto: 'Conexiones', icono: Plug, ayuda: 'Tu Claude y tus herramientas' },
   { id: 'versiones', texto: 'Versiones', icono: History, ayuda: 'Guardar, volver atrás o a la versión original' },
   { id: 'equipo', texto: 'Equipo', icono: Users, ayuda: 'Trabajar con otras personas sobre los mismos clientes' },
 ];
@@ -78,6 +80,7 @@ export default function Navegacion({ vista, onVista }) {
             </button>
           ))}
         </nav>
+        <Avisos onConexiones={() => onVista('conexiones')} />
         <button className="riel-pie" onClick={() => setColaAbierta(true)} title="Ver la cola, contestar preguntas del editor y procesarla">
           <span className={`punto ${pendientes || enProceso || preguntas ? 'vivo' : ''}`} />
           <div>

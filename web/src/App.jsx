@@ -9,11 +9,12 @@ import Reglas from './secciones/reglas/Reglas.jsx';
 import Motion from './secciones/motion/Motion.jsx';
 import Equipo from './secciones/equipo/Equipo.jsx';
 import Versiones from './secciones/versiones/Versiones.jsx';
+import Conexiones from './secciones/conexiones/Conexiones.jsx';
 import { fijarCarpetas } from './carpetas.js';
 import PrimerArranque from './secciones/arranque/PrimerArranque.jsx';
 import './secciones/biblioteca/biblioteca.css';
 
-const VISTAS = ['editar', 'revisar', 'marcas', 'estilos', 'motion', 'reglas'];
+const VISTAS = ['editar', 'revisar', 'marcas', 'estilos', 'motion', 'reglas', 'conexiones', 'versiones', 'equipo'];
 const TITULOS = {
   marcas: ['Marcas', 'Onboarding de cada cliente: brand book, archivos, reglas propias y preferencias.'],
   estilos: ['Estilos', 'Todos los estilos de edición en un solo lugar: entrá a uno para ver y cambiar su ficha, configuración, herramientas, reglas y muestras.'],
@@ -63,6 +64,7 @@ export default function App() {
         {vista === 'reglas' && <Reglas />}
         {vista === 'equipo' && <Equipo />}
         {vista === 'versiones' && <Versiones />}
+        {vista === 'conexiones' && <Conexiones />}
       </main>
     </div>
   );

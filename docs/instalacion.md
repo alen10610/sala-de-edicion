@@ -40,6 +40,8 @@ La primera vez aparece la **bienvenida**:
 
 ## 5. Conectar tus herramientas
 
+En **Conexiones**, tocá **Conectar Claude** para que tu Claude reconozca la Sala, también en la app de escritorio. Ahí mismo ves qué herramientas tenés conectadas y cuáles faltan.
+
 Voz, avatar e imágenes se conectan dentro de tu Claude, con tus cuentas: ver [conectores.md](conectores.md).
 
 ## 6. Tus sonidos y tu música
@@ -57,9 +59,9 @@ El paquete no trae música ni efectos (los originales tienen licencias que no se
 
 ## Actualizar
 
-En la Sala: **Versiones** → «Buscar actualizaciones» → «Actualizar». Tus cambios, tus marcas, tu cola y tu configuración se conservan.
+Cuando hay estilos nuevos o mejoras, en el menú de la Sala aparece **Hay una actualización**. Tocalo, mirá qué trae y elegí **Descargar e instalar**: la Sala se reinicia sola. Tus marcas, videos, guiones y los estilos que creaste o modificaste no cambian.
 
-En esa misma pantalla podés guardar un punto antes de un cambio grande, volver a uno anterior o volver a la versión original.
+Con tu Claude podés crear y modificar **estilos**; el resto de la Sala llega igual para todos con las actualizaciones. En **Versiones** podés guardar un punto antes de cambiar un estilo y volver atrás.
 
 ## Instalación manual
 

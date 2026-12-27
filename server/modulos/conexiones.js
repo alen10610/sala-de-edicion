@@ -1,0 +1,112 @@
+// Conexión con el Claude de la persona y estado de sus herramientas externas (conectores MCP).
+//
+// - «Conectar Claude»: copia las skills de la Sala a ~/.claude/skills (las leen Claude Code y la app de
+//   escritorio) y, si hace falta, abre la ventana para iniciar sesión.
+// - Herramientas: se leen de `claude mcp list`. La Sala nunca ve claves ni entra a esas cuentas.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { ejecutableClaude } from './preguntas.js';
+import { PUBLICA, RAIZ_SALA } from './ajustes.js';
+
+const SKILLS = path.join(RAIZ_SALA, '.claude', 'skills');
+const DESTINO = path.join(os.homedir(), '.claude', 'skills');
+
+// «reconoce» mira el nombre y la dirección del conector, porque cada persona le puede cambiar el nombre.
+const HERRAMIENTAS = [
+  { id: 'heygen', nombre: 'HeyGen', para: 'Avatares que hablan', reconoce: /heygen/i, ignora: /hyperframes/i, buscar: 'HeyGen' },
+  { id: 'elevenlabs', nombre: 'ElevenLabs', para: 'Voz en off', reconoce: /elevenlabs/i, buscar: 'ElevenLabs' },
+  { id: 'magnific', nombre: 'Magnific (Freepik)', para: 'Imágenes para cada video', reconoce: /magnific|freepik/i, buscar: 'Magnific' },
+  { id: 'meshy', nombre: 'Meshy', para: 'Imágenes y objetos 3D', reconoce: /meshy/i, url: 'https://mcp.meshy.ai/mcp' },
+  { id: 'drive', nombre: 'Google Drive', para: 'Traer material de las marcas', reconoce: /google drive|drivemcp/i, buscar: 'Google Drive' },
+];
+
+function correr(args, limite = 60_000) {
+  const claude = ejecutableClaude();
+  if (!claude) return Promise.resolve(null);
+  return new Promise((ok) => {
+    const porShell = /\.cmd$/i.test(claude);
+    const p = spawn(porShell ? `"${claude}"` : claude, args, { cwd: os.homedir(), windowsHide: true, shell: porShell });
+    let salida = '';
+    const reloj = setTimeout(() => p.kill(), limite);
+    p.stdout.setEncoding('utf8');
+    p.stdout.on('data', (d) => { salida += d; });
+    p.on('error', () => { clearTimeout(reloj); ok(null); });
+    p.on('close', () => { clearTimeout(reloj); ok(salida); });
+  });
+}
+
+// ---------- Claude ----------
+const nombresSkills = () => (fs.existsSync(SKILLS) ? fs.readdirSync(SKILLS).filter((n) => fs.existsSync(path.join(SKILLS, n, 'SKILL.md'))) : []);
+const textoSkill = (n) => fs.readFileSync(path.join(SKILLS, n, 'SKILL.md'), 'utf8').replaceAll('{SALA}', RAIZ_SALA);
+const instalada = (n) => { try { return fs.readFileSync(path.join(DESTINO, n, 'SKILL.md'), 'utf8'); } catch { return null; } };
+
+function copiarSkills() {
+  for (const n of nombresSkills()) {
+    fs.mkdirSync(path.join(DESTINO, n), { recursive: true });
+    fs.writeFileSync(path.join(DESTINO, n, 'SKILL.md'), textoSkill(n), 'utf8');
+  }
+}
+
+// Si ya estaba conectada, después de una actualización deja las skills al día sin volver a pedir nada.
+export function refrescarSkills() {
+  if (PUBLICA && instalada('sala-de-edicion')?.includes(RAIZ_SALA)) copiarSkills();
+}
+
+async function sesion() {
+  try { return !!JSON.parse(await correr(['auth', 'status'], 20_000)).loggedIn; } catch { return false; }
+}
+
+export async function estadoClaude() {
+  const instalado = !!ejecutableClaude();
+  const conSesion = instalado && await sesion();
+  const skills = nombresSkills();
+  const conoceSala = !PUBLICA || (skills.length > 0 && skills.every((n) => instalada(n) === textoSkill(n)));
+  return { publica: PUBLICA, instalado, sesion: conSesion, conoceSala, conectado: instalado && conSesion && conoceSala };
+}
+
+let loginAbierto = 0;
+export async function conectarClaude() {
+  const claude = ejecutableClaude();
+  if (!claude) throw new Error('No encontré Claude Code en esta PC. Volvé a abrir «Instalar Sala de Edicion.bat» y tocá Instalar.');
+  if (PUBLICA) copiarSkills();
+  const e = await estadoClaude();
+  if (!e.sesion && Date.now() - loginAbierto > 20_000) {
+    loginAbierto = Date.now();
+    spawn('cmd.exe', ['/c', 'start', '"Iniciar sesión en Claude"', `"${claude}"`, 'auth', 'login'], { detached: true, stdio: 'ignore', windowsVerbatimArguments: true }).unref();
+  }
+  return { ...e, esperandoSesion: !e.sesion };
+}
+
+// ---------- Herramientas ----------
+let ultimo = null; // { revisado, herramientas }
+let enCurso = null;
+
+export function interpretar(texto) {
+  const conectores = String(texto || '').split(/\r?\n/).map((l) => l.match(/^(.+?): (.+) - (.+)$/)).filter(Boolean)
+    .map(([, nombre, donde, estado]) => ({
+      nombre: nombre.replace(/^claude\.ai /, ''), quien: `${nombre} ${donde}`,
+      estado: /needs auth/i.test(estado) ? 'autorizar' : /connected/i.test(estado) && !/not connected|fail/i.test(estado) ? 'conectado' : 'falla',
+    }));
+  const orden = ['conectado', 'autorizar', 'falla'];
+  return HERRAMIENTAS.map(({ reconoce, ignora, ...h }) => {
+    const suyos = conectores.filter((c) => reconoce.test(c.quien) && !ignora?.test(c.quien)).sort((a, b) => orden.indexOf(a.estado) - orden.indexOf(b.estado));
+    return { ...h, estado: suyos[0]?.estado || 'falta', conector: suyos[0]?.nombre || null };
+  });
+}
+
+async function revisar() {
+  const texto = await correr(['mcp', 'list']);
+  // Sin respuesta no se sabe: mejor decirlo que mostrar todo como desconectado.
+  if (!texto) throw new Error('Claude no respondió. Probá «Revisar de nuevo» en un momento.');
+  ultimo = { revisado: new Date().toISOString(), herramientas: interpretar(texto) };
+  return ultimo;
+}
+
+export async function herramientas({ forzar = false } = {}) {
+  if (ultimo && !forzar && Date.now() - Date.parse(ultimo.revisado) < 5 * 60_000) return ultimo;
+  if (!(await estadoClaude()).sesion) return { sinClaude: true, herramientas: interpretar('') };
+  enCurso ||= revisar().finally(() => { enCurso = null; });
+  return enCurso;
+}

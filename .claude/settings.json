@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/server/**)",
+      "Edit(/web/**)",
+      "Edit(/estilos/**)",
+      "Edit(/plantilla/**)",
+      "Edit(/docs/**)",
+      "Edit(/.claude/**)",
+      "Edit(/*.ps1)",
+      "Edit(/*.bat)",
+      "Edit(/*.md)",
+      "Edit(/*.js)",
+      "Edit(/*.json)",
+      "Edit(/motor/src/Root.tsx)",
+      "Edit(/motor/src/anuncios/**)",
+      "Edit(/motor/src/g/**)",
+      "Edit(/motor/src/h/**)",
+      "Edit(/motor/src/i/**)",
+      "Edit(/motor/src/index.ts)",
+      "Edit(/motor/src/lote/**)",
+      "Edit(/motor/src/p/**)",
+      "Edit(/motor/src/recursos/**)",
+      "Edit(/motor/src/sobrio/**)",
+      "Edit(/motor/scripts/**)",
+      "Edit(/motor/modelos/**)",
+      "Edit(/motor/*.json)",
+      "Edit(/motor/*.ts)",
+      "Edit(/motor/*.mjs)"
+    ]
+  }
+}

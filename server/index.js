@@ -23,6 +23,7 @@ import * as variantes from './modulos/variantes.js';
 import * as arranque from './modulos/arranque.js';
 import * as equipo from './modulos/equipo.js';
 import * as versiones from './modulos/versiones.js';
+import * as conexiones from './modulos/conexiones.js';
 
 import { PUERTO } from './modulos/ajustes.js';
 biblioteca.migrarRecetasAMarcas(); // una sola vez: la receta de cada proyecto pasa a las preferencias de su marca
@@ -131,6 +132,10 @@ app.post('/api/versiones/guardar', responder((req) => versiones.guardar(req.body
 app.post('/api/versiones/volver', responder((req) => versiones.volver(req.body.destino)));
 app.post('/api/versiones/actualizar', responder(() => versiones.actualizar()));
 app.post('/api/versiones/buscar', responder(() => versiones.buscarActualizaciones()));
+app.get('/api/actualizacion', responder(() => versiones.novedades()));
+app.get('/api/conexiones/claude', conEquipo(() => conexiones.estadoClaude()));
+app.post('/api/conexiones/claude', conEquipo(() => conexiones.conectarClaude()));
+app.get('/api/conexiones/herramientas', conEquipo((_, req) => conexiones.herramientas({ forzar: req.query.forzar === '1' })));
 app.get('/api/herramientas', responder(() => biblioteca.HERRAMIENTAS));
 app.put('/api/estilos/:id', responder((req) => biblioteca.actualizarEstilo(req.params.id, req.body)));
 app.put('/api/estilos/:id/ficha', responder((req) => biblioteca.guardarFichaEstilo(req.params.id, req.body.texto)));
@@ -250,4 +255,4 @@ const DIST = path.resolve(import.meta.dirname, '../dist');
 app.use(express.static(DIST));
 app.get('*', (req, res) => res.sendFile(path.join(DIST, 'index.html')));
 
-app.listen(PUERTO, '127.0.0.1', () => { console.log(`Sala de Edición → http://localhost:${PUERTO}`); equipo.iniciar(); });
+app.listen(PUERTO, '127.0.0.1', () => { console.log(`Sala de Edición → http://localhost:${PUERTO}`); equipo.iniciar(); conexiones.refrescarSkills(); versiones.vigilar(); });

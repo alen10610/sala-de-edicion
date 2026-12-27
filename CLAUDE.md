@@ -62,10 +62,15 @@ Para cada pedido: ponerlo en `"en proceso"`, leer lo que manda (arriba), editar,
 
 La persona puede crear estilos nuevos desde Sala → Estilos → «Crear estilo» (queda en la cola) o pidiéndolo en el chat («creá un estilo nuevo con estos videos»). En los dos casos seguí la skill `crear-estilo`. Todo el estilo vive en `motor/src/mios/<id>/` y su ficha en `datos/estilos-fichas/`.
 
-## Cambios en la app
+Para **modificar un estilo del paquete**, no edites su código original: copiá su motor a `motor/src/mios/<id>/`, cambiá la copia y registrala con el mismo `id` (`POST /api/estilos`). La Sala usa la versión propia y las actualizaciones no la pisan.
 
-- Antes de un cambio grande al programa, guardá un punto: `POST /api/versiones/guardar` `{ "nombre": "Antes de …" }`. Si la persona quiere deshacer, Sala → Versiones (o `POST /api/versiones/volver` con el hash, o `"original"`).
+## Qué se puede modificar
 
-- Tocar solo lo que se pidió, un commit por cambio, revisar el diff antes de cerrar.
+Solo los **estilos**. El programa (`server/`, `web/`, `estilos/`, `plantilla/`, instaladores y el resto de `motor/`) no se cambia, ni con herramientas de edición ni con comandos: llega igual para todos con las actualizaciones, que lo reemplazan. Si piden otro cambio en la app, explicá esto y ofrecé resolverlo con un estilo propio.
+
+
+- Antes de modificar un estilo, guardá un punto: `POST /api/versiones/guardar` `{ "nombre": "Antes de …" }`. Si la persona quiere deshacer, Sala → Versiones (o `POST /api/versiones/volver` con el hash, o `"original"`).
+
+- Tocar solo lo que se pidió.
 - `datos/` nunca va al repositorio.
-- Las actualizaciones del programa llegan con `git pull` (ver `docs/instalacion.md` → Actualizar); no pisan `datos/`. Si editaste un estilo del paquete desde la app, queda tu copia en `datos/` y esa manda.
+- Las actualizaciones las instala la persona desde la Sala («Descargar e instalar»); conservan `datos/`, `motor/src/mios/` y `motor/src/piezas/`. Si editaste un estilo del paquete desde la app, queda tu copia en `datos/` y esa manda.

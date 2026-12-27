@@ -26,6 +26,11 @@ function Existe($cmd) {
   if ($c.Source -like '*\WindowsApps\*') { return $false }
   return $true
 }
+# Frena la instalación si el último programa terminó con error (PowerShell no lo hace solo).
+function Exigir($que, $ayuda) {
+  if ($LASTEXITCODE -ne 0) { throw "$que. $ayuda" }
+}
+$RED = 'Revisá tu conexión a internet y volvé a correr el instalador.'
 function Instalar-Winget($id, $nombre, $cmd) {
   if (Existe $cmd) { Ok "$nombre ya está instalado."; return }
   if (-not (Existe 'winget')) {
@@ -34,7 +39,8 @@ function Instalar-Winget($id, $nombre, $cmd) {
   Write-Host "    Instalando $nombre…"
   winget install --id $id -e --silent --accept-source-agreements --accept-package-agreements | Out-Null
   Refrescar-Path
-  if (Existe $cmd) { Ok "$nombre instalado." } else { Aviso "$nombre se instaló pero esta ventana todavía no lo ve. Si algo falla abajo, cerrá y volvé a abrir el instalador." }
+  if (Existe $cmd) { Ok "$nombre instalado."; return }
+  throw "$nombre no quedó disponible. Cerrá esta ventana y volvé a correr el instalador; si pasa de nuevo, instalalo a mano (docs/instalacion.md)."
 }
 
 try {
@@ -44,18 +50,23 @@ try {
   Paso 'Programas necesarios'
   Instalar-Winget 'Git.Git' 'Git' 'git'
   Instalar-Winget 'OpenJS.NodeJS.LTS' 'Node.js' 'node'
+  $v = [version]((node --version) -replace '^v', '')
+  if ($v -lt [version]'20.11.0') { throw "Tenés Node.js $v y la Sala necesita 20.11 o más nuevo. Actualizalo desde https://nodejs.org (versión LTS) y volvé a correr el instalador." }
   Instalar-Winget 'Python.Python.3.12' 'Python' 'python'
   Instalar-Winget 'Gyan.FFmpeg' 'FFmpeg' 'ffmpeg'
 
   Paso 'Claude Code'
   Refrescar-Path
   $claudeLocal = Join-Path $env:USERPROFILE '.local\bin\claude.exe'
+  $claudeNuevo = $false
   if ((Existe 'claude') -or (Test-Path $claudeLocal)) { Ok 'Claude Code ya está instalado.' }
   else {
     Write-Host '    Instalando Claude Code (instalador oficial de claude.ai)…'
-    Invoke-RestMethod https://claude.ai/install.ps1 | Invoke-Expression
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://claude.ai/install.ps1 | iex"
     Refrescar-Path
-    Ok 'Claude Code instalado. Al final te explico cómo iniciar sesión.'
+    if (-not ((Existe 'claude') -or (Test-Path $claudeLocal))) { throw "No se pudo instalar Claude Code. $RED" }
+    $claudeNuevo = $true
+    Ok 'Claude Code instalado. Al final se abre para que inicies sesión.'
   }
 
   Paso 'Carpeta de la Sala'
@@ -66,37 +77,48 @@ try {
     if (-not (Test-Path (Join-Path $SALA 'package.json'))) {
       Write-Host "    Descargando la Sala en $SALA…"
       git clone -q $REPO $SALA
+      Exigir 'No se pudo descargar la Sala' $RED
     }
   }
   Set-Location $SALA
   Ok "La Sala queda en: $SALA"
 
   # Conectar con el repositorio oficial (versiones, «volver a la original» y actualizaciones).
-  if (-not (Test-Path (Join-Path $SALA '.git'))) {
-    git init -q
-    git remote add origin $REPO
+  # Si una instalación anterior se cortó a la mitad, retoma desde acá.
+  if (-not (Test-Path (Join-Path $SALA '.git'))) { git init -q; Exigir 'No se pudo preparar el historial de versiones' '' }
+  git config core.autocrlf true
+  git show-ref --verify --quiet refs/heads/main
+  if ($LASTEXITCODE -ne 0) {
+    if (-not (git remote)) { git remote add origin $REPO }
     git fetch -q origin
+    Exigir 'No se pudo conectar con el repositorio de la Sala' $RED
+    git symbolic-ref HEAD refs/heads/main
     git reset -q origin/main          # deja tus archivos como están y toma el historial oficial
-    git branch -q -M main
+    Exigir 'No se pudo tomar el historial oficial' ''
     git branch -q --set-upstream-to=origin/main main
   }
   git config user.name 'Sala de Edición'
   git config user.email 'sala@local'
-  git config core.autocrlf true
   Ok 'Conectada al repositorio oficial (versiones y actualizaciones).'
 
   Paso 'Dependencias de la app'
-  npm install --no-fund --no-audit --loglevel=error
+  npm.cmd install --no-fund --no-audit --loglevel=error
+  Exigir 'No se pudieron instalar las dependencias de la app' $RED
   Ok 'App lista.'
   Paso 'Motor de video (Remotion)'
-  Push-Location motor; npm install --no-fund --no-audit --loglevel=error; Pop-Location
+  Push-Location motor
+  npm.cmd install --no-fund --no-audit --loglevel=error
+  Pop-Location
+  Exigir 'No se pudo instalar el motor de video' $RED
   Ok 'Motor listo.'
   Paso 'Herramientas de Python (transcripción y recortes)'
   python -m pip install --quiet --disable-pip-version-check -r motor/scripts/requisitos.txt
+  Exigir 'No se pudieron instalar las herramientas de Python' $RED
   Ok 'Herramientas listas.'
 
   Paso 'Armando la pantalla'
-  npm run build --silent
+  npm.cmd run build --silent
+  Exigir 'No se pudo armar la pantalla' 'Volvé a correr el instalador.'
   Ok 'Pantalla lista.'
 
   Paso 'Skills para tu Claude'
@@ -123,17 +145,19 @@ try {
   Write-Host ''
   Write-Host '¡Listo!' -ForegroundColor Green
   Write-Host 'Antes de editar, una sola vez:'
-  Write-Host '  1. Abrí una terminal, escribí  claude  y tocá Enter. Iniciá sesión con tu cuenta de Claude.'
+  Write-Host '  1. Iniciá sesión con tu cuenta de Claude en Claude Code (si lo instalamos ahora, se abre en otra ventana).'
   Write-Host '  2. En claude.ai → Configuración → Conectores, conectá tus cuentas (ElevenLabs, HeyGen, Magnific…).'
   Write-Host '     Guía: docs/conectores.md'
   Write-Host ''
   Write-Host 'Ahora se abre la Sala. La próxima vez, abrila desde el acceso directo del escritorio.'
+  if ($claudeNuevo -and (Test-Path $claudeLocal)) { Start-Process $claudeLocal -WorkingDirectory $SALA }
   Start-Process (Join-Path $SALA 'Abrir Sala de Edicion.bat') -WorkingDirectory $SALA
 }
 catch {
   Write-Host ''
   Write-Host "No se pudo terminar: $($_.Exception.Message)" -ForegroundColor Red
-  Write-Host 'Podés volver a correr el instalador: lo que ya quedó instalado lo saltea.'
+  Write-Host 'La Sala todavía NO quedó instalada. Podés volver a correr el instalador: lo que ya está lo saltea.'
+  Write-Host 'Si se repite, sacale una captura a esta ventana para pedir ayuda.'
 }
 Write-Host ''
 Read-Host 'Tocá Enter para cerrar'

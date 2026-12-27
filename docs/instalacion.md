@@ -1,8 +1,71 @@
 # Instalar la Sala de Edición (Windows)
 
-Lleva unos 30 minutos la primera vez. Todo es gratis salvo las cuentas de Claude y de las herramientas de IA que quieras usar.
+La Sala es gratis. Las cuentas de Claude y de las herramientas de IA que quieras usar las pagás vos, cada una con su plan.
 
-## 1. Programas
+## Qué necesitás
+
+- Una PC con **Windows 10 u 11** (en Mac todavía no funciona), con internet y varios GB libres.
+- Una cuenta de **Claude con un plan que incluya Claude Code**.
+- Para voces, avatares e imágenes: tus cuentas de ElevenLabs, HeyGen, Magnific o Meshy. Cada generación usa tus créditos.
+- Los videos se arman con **Remotion**, gratis para personas y equipos chicos. Si tu empresa es más grande, revisá su licencia: https://www.remotion.dev/license
+
+## 1. Descargar y descomprimir
+
+1. Descargá el ZIP: https://github.com/alen10610/sala-de-edicion/archive/refs/heads/main.zip
+2. Clic derecho en el archivo → **Extraer todo**. Elegí una carpeta donde la vayas a dejar (por ejemplo `D:\`), porque la Sala queda instalada ahí.
+
+No abras el instalador desde adentro del ZIP: primero hay que extraerlo.
+
+## 2. Instalar
+
+Doble clic en **`Instalar Sala de Edicion.bat`**.
+
+**Si aparece «Windows protegió su PC»:** Windows muestra ese aviso con programas descargados que no tienen firma digital, como este. Si lo bajaste del link de arriba, tocá **Más información** → **Ejecutar de todas formas**. El código del instalador se puede leer en `instalar.ps1`.
+
+El instalador pone lo que falte (Git, Node.js, Python, FFmpeg y Claude Code), prepara la Sala y deja el acceso directo **«Sala de Edición»** en el escritorio. Puede tardar 10-20 minutos o más, según tu internet. Si Windows pide permiso para instalar algo, aceptá.
+
+**Si se corta o muestra un error:** leé el mensaje y volvé a correrlo. Lo que ya está instalado lo saltea.
+
+## 3. Iniciar sesión en Claude
+
+Si Claude Code se instaló recién, se abre solo en otra ventana: seguí los pasos con **tu** cuenta.
+
+## 4. Abrir la Sala
+
+Doble clic en **«Sala de Edición»**, en el escritorio. La ventana negra que queda abierta es el servidor: no la cierres mientras la usás. Se abre el navegador en http://localhost:4321.
+
+La primera vez aparece la **bienvenida**:
+- revisa que estén Claude Code, FFmpeg, Python y la transcripción, y te dice qué hacer si falta algo;
+- te pide la **carpeta de trabajo**: ahí van a vivir tus marcas, los crudos y las entregas (adentro se crean CLIENTES y MUSICA).
+
+## 5. Conectar tus herramientas
+
+Voz, avatar e imágenes se conectan dentro de tu Claude, con tus cuentas: ver [conectores.md](conectores.md).
+
+## 6. Tus sonidos y tu música
+
+El paquete no trae música ni efectos (los originales tienen licencias que no se pueden compartir):
+- **Música:** poné tus temas con licencia en la carpeta MUSICA de tu carpeta de trabajo.
+- **Efectos:** poné `swoosh.wav`, `pop.wav` y `musica.wav` en `motor/public/anuncios/comun/sfx/` (detalle en el LEEME de esa carpeta).
+
+## 7. Primer uso
+
+1. **Marcas** → «Nueva marca»: elegí la carpeta del cliente (o la tuya) dentro de CLIENTES y armá el brand book.
+2. **Editar**: pegá un guion, elegí estilo y marca, y mandalo a la cola.
+3. **Cola del editor** → «Procesar cola»: se abre Claude Code y edita. Los permisos los aprobás vos en esa ventana.
+4. **Revisar**: mirá la versión, comentá en el tiempo y aprobá (o pedí que la rehaga).
+
+## Actualizar
+
+En la Sala: **Versiones** → «Buscar actualizaciones» → «Actualizar». Tus cambios, tus marcas, tu cola y tu configuración se conservan.
+
+En esa misma pantalla podés guardar un punto antes de un cambio grande, volver a uno anterior o volver a la versión original.
+
+## Instalación manual
+
+Solo si el instalador no te funciona.
+
+### 1. Programas
 
 Instalalos en este orden. Después de cada uno, cerrá y abrí de nuevo la terminal (PowerShell).
 
@@ -19,13 +82,13 @@ Instalalos en este orden. Después de cada uno, cerrá y abrí de nuevo la termi
    ```
    Después escribí `claude` y seguí los pasos para iniciar sesión con **tu** cuenta de Claude.
 
-## 2. Bajar la Sala
+### 2. Bajar la Sala
 
 Elegí una carpeta (por ejemplo `D:\`) y en PowerShell:
 
 ```powershell
 cd D:\
-git clone <link del repositorio que te pasaron> "Sala de Edicion"
+git clone https://github.com/alen10610/sala-de-edicion.git "Sala de Edicion"
 cd "Sala de Edicion"
 npm install
 cd motor
@@ -34,41 +97,4 @@ cd ..
 pip install -r motor/scripts/requisitos.txt
 ```
 
-## 3. Abrirla
-
-Doble clic en **`Abrir Sala de Edicion.bat`**. Se abre el navegador en http://localhost:4321.
-
-La primera vez aparece la **bienvenida**:
-- revisa que estén Claude Code, FFmpeg, Python y la transcripción, y te dice qué hacer si falta algo;
-- te pide la **carpeta de trabajo**: ahí van a vivir tus marcas, los crudos y las entregas (adentro se crean CLIENTES y MUSICA).
-
-## 4. Conectar tus herramientas
-
-Voz, avatar e imágenes se conectan dentro de tu Claude, con tus cuentas: ver [conectores.md](conectores.md).
-
-## 5. Tus sonidos y tu música
-
-El paquete no trae música ni efectos (los originales tienen licencias que no se pueden compartir):
-- **Música:** poné tus temas con licencia en la carpeta MUSICA de tu carpeta de trabajo.
-- **Efectos:** poné `swoosh.wav`, `pop.wav` y `musica.wav` en `motor/public/anuncios/comun/sfx/` (detalle en el LEEME de esa carpeta).
-
-## 6. Primer uso
-
-1. **Marcas** → «Nueva marca»: elegí la carpeta del cliente (o la tuya) dentro de CLIENTES y armá el brand book.
-2. **Editar**: pegá un guion, elegí estilo y marca, y mandalo a la cola.
-3. **Cola del editor** → «Procesar cola»: se abre Claude Code y edita. Los permisos los aprobás vos en esa ventana.
-4. **Revisar**: mirá la versión, comentá en el tiempo y aprobá (o pedí que la rehaga).
-
-## Actualizar
-
-Cuando haya estilos nuevos o arreglos:
-
-```powershell
-cd "D:\Sala de Edicion"
-git pull
-npm install
-cd motor
-npm install
-```
-
-Después cerrá la ventana del servidor y abrí de nuevo `Abrir Sala de Edicion.bat`. Tus marcas, tu cola y tu configuración (carpeta `datos/`) no se tocan.
+Después abrila con `Abrir Sala de Edicion.bat`.

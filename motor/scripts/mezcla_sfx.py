@@ -7,7 +7,8 @@ Con la voz a -14 LUFS (picos entre 0 y -10 dB) queda la relación pedida: fondo 
 """
 import os, re, subprocess, sys
 
-FF = os.path.join(os.environ["LOCALAPPDATA"], "ffmpeg", "bin", "ffmpeg.exe")
+LOCAL = os.path.join(os.environ.get("LOCALAPPDATA", ""), "ffmpeg", "bin", "ffmpeg.exe")
+FF = LOCAL if os.path.exists(LOCAL) else "ffmpeg"  # si no está en la carpeta local, el del PATH
 EQ = "highpass=f=60,equalizer=f=1000:t=o:w=1.5:g=-8,equalizer=f=2500:t=o:w=1.2:g=-6"
 ent, sal = sys.argv[1], sys.argv[2]
 pico = float(sys.argv[3]) if len(sys.argv) > 3 else -20.0

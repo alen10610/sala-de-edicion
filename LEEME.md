@@ -4,7 +4,7 @@ App para editar videos con Claude: cargás un guion, elegís un estilo de edici�
 
 Trae **11 estilos de edición** listos (Placas con partículas, Pizarra dibujada a mano, Tipografía cinética elegante, Tutorial por pasos con neón, Relato con palabras de neón, Titular gigante detrás, Motion editorial sin persona, Documental en blanco y negro, Números 3D detrás, Cámara con motions intercalados y Vocero con tarjetas flotantes), que se adaptan a los colores y letras de cada marca.
 
-- **Instalar:** [docs/instalacion.md](docs/instalacion.md)
+- **Instalar (Windows):** descargá el ZIP, extraelo y hacé doble clic en `Instalar Sala de Edicion.bat`. Paso a paso: [docs/instalacion.md](docs/instalacion.md)
 - **Conectar voz, avatar e imágenes:** [docs/conectores.md](docs/conectores.md)
 - **Trabajar con colaboradores sobre los mismos clientes:** [docs/equipo.md](docs/equipo.md)
 

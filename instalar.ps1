@@ -3,7 +3,8 @@
 #
 # Qué hace:
 #   1. Instala lo que falte con winget: Git, Node.js, Python y FFmpeg.
-#   2. Instala Claude Code (el instalador oficial de Anthropic) si no está.
+#   2. Instala Claude Code (paquete oficial de Anthropic en winget) si no está.
+#      Si la PC no tiene winget, abre la página oficial del programa que falta.
 #   3. Deja la Sala conectada al repositorio oficial (para tener versiones y actualizaciones).
 #   4. Instala las dependencias (npm y Python) y arma la pantalla.
 #   5. Crea el acceso directo «Sala de Edición» en el escritorio y la abre.
@@ -22,8 +23,8 @@ function Refrescar-Path {
 function Existe($cmd) {
   $c = Get-Command $cmd -ErrorAction SilentlyContinue | Select-Object -First 1
   if (-not $c) { return $false }
-  # El «python» de WindowsApps es un atajo a Microsoft Store, no Python de verdad.
-  if ($c.Source -like '*\WindowsApps\*') { return $false }
+  # El «python» de WindowsApps es un atajo a Microsoft Store, no Python de verdad (winget sí vive ahí).
+  if ($cmd -eq 'python' -and $c.Source -like '*\WindowsApps\python*') { return $false }
   return $true
 }
 # Frena la instalación si el último programa terminó con error (PowerShell no lo hace solo).
@@ -31,10 +32,11 @@ function Exigir($que, $ayuda) {
   if ($LASTEXITCODE -ne 0) { throw "$que. $ayuda" }
 }
 $RED = 'Revisá tu conexión a internet y volvé a correr el instalador.'
-function Instalar-Winget($id, $nombre, $cmd) {
+function Instalar-Winget($id, $nombre, $cmd, $pagina) {
   if (Existe $cmd) { Ok "$nombre ya está instalado."; return }
   if (-not (Existe 'winget')) {
-    throw "Falta winget para instalar $nombre. Instalá «Instalador de aplicación» desde Microsoft Store (o $nombre a mano) y volvé a correr el instalador."
+    Start-Process $pagina
+    throw "Falta $nombre y esta PC no tiene winget para instalarlo solo. Te abrí su página oficial: descargalo e instalalo con las opciones por defecto, y volvé a correr este instalador"
   }
   Write-Host "    Instalando $nombre…"
   winget install --id $id -e --silent --accept-source-agreements --accept-package-agreements | Out-Null
@@ -48,12 +50,12 @@ try {
   Write-Host 'Puede tardar 10-20 minutos la primera vez. Si Windows pregunta si permitís instalar algo, aceptá.'
 
   Paso 'Programas necesarios'
-  Instalar-Winget 'Git.Git' 'Git' 'git'
-  Instalar-Winget 'OpenJS.NodeJS.LTS' 'Node.js' 'node'
+  Instalar-Winget 'Git.Git' 'Git' 'git' 'https://git-scm.com/download/win'
+  Instalar-Winget 'OpenJS.NodeJS.LTS' 'Node.js' 'node' 'https://nodejs.org/es/download'
   $v = [version]((node --version) -replace '^v', '')
   if ($v -lt [version]'20.11.0') { throw "Tenés Node.js $v y la Sala necesita 20.11 o más nuevo. Actualizalo desde https://nodejs.org (versión LTS) y volvé a correr el instalador." }
-  Instalar-Winget 'Python.Python.3.12' 'Python' 'python'
-  Instalar-Winget 'Gyan.FFmpeg' 'FFmpeg' 'ffmpeg'
+  Instalar-Winget 'Python.Python.3.12' 'Python (tildá «Add python.exe to PATH»)' 'python' 'https://www.python.org/downloads/release/python-31210/'
+  Instalar-Winget 'Gyan.FFmpeg' 'FFmpeg' 'ffmpeg' 'https://www.gyan.dev/ffmpeg/builds/'
 
   Paso 'Claude Code'
   Refrescar-Path
@@ -61,10 +63,7 @@ try {
   $claudeNuevo = $false
   if ((Existe 'claude') -or (Test-Path $claudeLocal)) { Ok 'Claude Code ya está instalado.' }
   else {
-    Write-Host '    Instalando Claude Code (instalador oficial de claude.ai)…'
-    powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://claude.ai/install.ps1 | iex"
-    Refrescar-Path
-    if (-not ((Existe 'claude') -or (Test-Path $claudeLocal))) { throw "No se pudo instalar Claude Code. $RED" }
+    Instalar-Winget 'Anthropic.ClaudeCode' 'Claude Code' 'claude' 'https://code.claude.com/docs/es/setup'
     $claudeNuevo = $true
     Ok 'Claude Code instalado. Al final se abre para que inicies sesión.'
   }
@@ -150,7 +149,7 @@ try {
   Write-Host '     Guía: docs/conectores.md'
   Write-Host ''
   Write-Host 'Ahora se abre la Sala. La próxima vez, abrila desde el acceso directo del escritorio.'
-  if ($claudeNuevo -and (Test-Path $claudeLocal)) { Start-Process $claudeLocal -WorkingDirectory $SALA }
+  if ($claudeNuevo) { Start-Process (Get-Command claude).Source -WorkingDirectory $SALA }
   Start-Process (Join-Path $SALA 'Abrir Sala de Edicion.bat') -WorkingDirectory $SALA
 }
 catch {

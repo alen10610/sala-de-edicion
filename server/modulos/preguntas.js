@@ -65,7 +65,8 @@ let ultimaVez = 0;
 
 // Claude Code: el indicado en config.json ("programas.claude") o el de la instalación habitual.
 export function ejecutableClaude() {
-  const candidatos = [leerConfig().programas?.claude, path.join(os.homedir(), '.local', 'bin', 'claude.exe'), path.join(process.env.APPDATA || '', 'npm', 'claude.cmd')];
+  const candidatos = [leerConfig().programas?.claude, path.join(os.homedir(), '.local', 'bin', 'claude.exe'), path.join(process.env.APPDATA || '', 'npm', 'claude.cmd'),
+    ...(process.env.PATH || '').split(path.delimiter).filter(Boolean).map((d) => path.join(d, 'claude.exe'))]; // p. ej. instalado con winget
   return candidatos.find((c) => c && fs.existsSync(c)) || null;
 }
 

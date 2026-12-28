@@ -20,6 +20,24 @@ const ayuda = (h) => ({
     : `Conectalo en tu Claude: abrí los conectores, buscá «${h.buscar}» y tocá Conectar.`,
 })[h.estado];
 
+// Por si el navegador no se abre o la página termina mostrando un código para pegar.
+function CodigoClaude({ link }) {
+  const [codigo, setCodigo] = useState('');
+  const [aviso, setAviso] = useState('');
+  const enviar = async (e) => {
+    e.preventDefault();
+    try { await conexiones.codigoClaude(codigo); setCodigo(''); setAviso('Código enviado. Esperá unos segundos.'); } catch (err) { setAviso(err.message); }
+  };
+  return (
+    <form className="conexion-codigo" onSubmit={enviar}>
+      {link && <p className="conexion-nota">¿No se abrió? <a href={link} target="_blank" rel="noreferrer">Abrir la página para iniciar sesión</a></p>}
+      <label className="conexion-nota">Si la página te da un código, pegalo acá<input type="text" autoComplete="off" value={codigo} onChange={(e) => setCodigo(e.target.value)} /></label>
+      <button className="btn-ghost chico" disabled={!codigo.trim()}>Enviar código</button>
+      {aviso && <p className="conexion-nota" role="status">{aviso}</p>}
+    </form>
+  );
+}
+
 export default function Conexiones() {
   const { claude, esperando, error, conectar } = useClaude();
   const [datos, setDatos] = useState(null);
@@ -49,11 +67,12 @@ export default function Conexiones() {
           {!claude && !error && <p>Revisando…</p>}
           {claude?.conectado && <p className="conexion-ok"><Check size={16} /> Conectado. {claude.publica ? 'Ya reconoce la Sala, también en la app de escritorio.' : 'Esta es tu Sala: Claude ya trabaja con ella.'}</p>}
           {claude && !claude.conectado && !esperando && <p>{claude.instalado ? 'Conectalo para que reconozca la Sala y pueda trabajar con tus videos y estilos.' : 'No encontré Claude Code en esta PC. Volvé a abrir «Instalar Sala de Edicion.bat» y tocá Instalar.'}</p>}
-          {esperando && <p role="status">Se abrió una ventana y tu navegador: iniciá sesión con tu cuenta de Claude. Esta pantalla se actualiza sola.</p>}
+          {esperando && <p role="status">Se abrió una pestaña en tu navegador: iniciá sesión con tu cuenta de Claude. Esta pantalla se actualiza sola.</p>}
+          {esperando && <CodigoClaude link={claude?.linkSesion} />}
           {error && <p className="conexion-error" role="alert">{error}</p>}
-          {claude?.conectado && claude.publica && <p className="conexion-nota">Probalo: en Claude, abrí una conversación nueva en la pestaña de código y escribí «procesá la cola de la Sala» o «quiero crear un estilo».</p>}
+          {claude?.conectado && claude.publica && <p className="conexion-nota">Probalo: agregá una marca o un guion y Claude empieza a trabajar solo. El avance se ve en «Cola del editor».</p>}
         </div>
-        {claude && claude.instalado && !claude.conectado && <button className="btn" onClick={conectar}><Plug size={16} /> {esperando ? 'Volver a abrir la ventana' : 'Conectar Claude'}</button>}
+        {claude && claude.instalado && !claude.conectado && <button className="btn" onClick={conectar}><Plug size={16} /> {esperando ? 'Volver a intentar' : 'Conectar Claude'}</button>}
       </section>
 
       <section className="card">

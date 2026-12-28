@@ -42,5 +42,13 @@
   {
     "id": "2026-12-claro-oscuro",
     "texto": "Modo claro y oscuro, con el botón de sol y luna de arriba a la izquierda."
+  },
+  {
+    "id": "2026-12-trabajo-de-fondo",
+    "texto": "Claude trabaja solo, sin abrir ventanas: agregás una marca, un guion o un estilo y ves el avance en el panel. Si tiene una duda, te la pregunta ahí."
+  },
+  {
+    "id": "2026-12-dos-caminos",
+    "texto": "Editar tiene dos caminos claros: escribir el guion (con avatar o motion graphics) o subir tu video filmado, que se transcribe y se subtitula solo."
   }
 ]

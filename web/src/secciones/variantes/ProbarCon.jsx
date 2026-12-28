@@ -65,7 +65,7 @@ export default function ProbarCon({ proyecto, pieza, version, onPedido }) {
     try {
       await api.pedirVariante(proyecto.id, pieza.id, { version, cambios, nota });
       setEstilo(IGUAL); setAvatar(IGUAL); setVoz(IGUAL); setVozNota(''); setMusica(''); setNota('');
-      setMensaje('Prueba agregada a la cola. Procesala desde «Cola del editor» → Procesar cola.');
+      setMensaje('Prueba pedida. Claude empieza solo; el avance se ve en «Cola del editor».');
       cargar();
       onPedido?.();
     } catch (e) {

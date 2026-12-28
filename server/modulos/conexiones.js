@@ -1,13 +1,13 @@
 // Conexión con el Claude de la persona y estado de sus herramientas externas (conectores MCP).
 //
 // - «Conectar Claude»: copia las skills de la Sala a ~/.claude/skills (las leen Claude Code y la app de
-//   escritorio) y, si hace falta, abre la ventana para iniciar sesión.
+//   escritorio) y, si hace falta, abre el navegador para iniciar sesión.
 // - Herramientas: se leen de `claude mcp list`. La Sala nunca ve claves ni entra a esas cuentas.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { ejecutableClaude } from './preguntas.js';
+import { ejecutableClaude } from './trabajo.js';
 import { PUBLICA, RAIZ_SALA } from './ajustes.js';
 
 const SKILLS = path.join(RAIZ_SALA, '.claude', 'skills');
@@ -63,19 +63,40 @@ export async function estadoClaude() {
   const conSesion = instalado && await sesion();
   const skills = nombresSkills();
   const conoceSala = !PUBLICA || (skills.length > 0 && skills.every((n) => instalada(n) === textoSkill(n)));
-  return { publica: PUBLICA, instalado, sesion: conSesion, conoceSala, conectado: instalado && conSesion && conoceSala };
+  return { publica: PUBLICA, instalado, sesion: conSesion, conoceSala, conectado: instalado && conSesion && conoceSala, linkSesion: conSesion ? null : login?.link || null };
 }
 
-let loginAbierto = 0;
+// Inicio de sesión sin ventana: Claude Code abre el navegador. Si no se abre, la pantalla muestra el link;
+// y si la página da un código, se pega en la Sala.
+let login = null; // { hijo, link }
+function abrirLogin() {
+  login?.hijo.kill();
+  const claude = ejecutableClaude();
+  const porShell = /\.cmd$/i.test(claude);
+  const mio = { hijo: spawn(porShell ? `"${claude}"` : claude, ['auth', 'login'], { cwd: os.homedir(), windowsHide: true, shell: porShell }), link: null };
+  login = mio;
+  let salida = '';
+  const leer = (d) => { salida = (salida + d).slice(-8000); mio.link ||= salida.match(/https:\/\/(?:claude\.(?:ai|com)|platform\.claude\.com|console\.anthropic\.com)\/\S+(?=\s)/)?.[0] || null; };
+  mio.hijo.stdout.setEncoding('utf8').on('data', leer);
+  mio.hijo.stderr.setEncoding('utf8').on('data', leer);
+  mio.hijo.stdin.on('error', () => {});
+  const fin = () => { clearTimeout(reloj); if (login === mio) login = null; };
+  const reloj = setTimeout(() => mio.hijo.kill(), 10 * 60_000);
+  mio.hijo.on('error', fin).on('close', fin);
+}
+export function codigoLogin(codigo) {
+  if (!login) throw new Error('El inicio de sesión se cerró. Tocá «Conectar Claude» de nuevo.');
+  codigo = String(codigo || '').trim();
+  if (!codigo || /\s/.test(codigo)) throw new Error('Pegá el código tal como aparece en la página.');
+  login.hijo.stdin.write(`${codigo}\n`);
+  return { ok: true };
+}
 export async function conectarClaude() {
   const claude = ejecutableClaude();
   if (!claude) throw new Error('No encontré Claude Code en esta PC. Volvé a abrir «Instalar Sala de Edicion.bat» y tocá Instalar.');
   if (PUBLICA) copiarSkills();
   const e = await estadoClaude();
-  if (!e.sesion && Date.now() - loginAbierto > 20_000) {
-    loginAbierto = Date.now();
-    spawn('cmd.exe', ['/c', 'start', '"Iniciar sesión en Claude"', `"${claude}"`, 'auth', 'login'], { detached: true, stdio: 'ignore', windowsVerbatimArguments: true }).unref();
-  }
+  if (!e.sesion) abrirLogin();
   return { ...e, esperandoSesion: !e.sesion };
 }
 

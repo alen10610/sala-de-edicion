@@ -7,7 +7,7 @@ import { ESTADOS, leerRevision, cambiarEstado, agregarComentario, borrarComentar
 import { leerCola, agregarPedido } from './modulos/cola.js';
 import { miniatura } from './modulos/medios.js';
 import * as biblioteca from './modulos/biblioteca.js';
-import { explorar, dentroDeRaices, archivoPermitido } from './modulos/archivos.js';
+import { explorar, dentroDeRaices, archivoPermitido, recordarElegidos } from './modulos/archivos.js';
 import { crearPedidoDesdeCrudo } from './modulos/pedidos.js';
 import { crearProyecto } from './modulos/proyectos.js';
 import { cancelarPedido } from './modulos/cola.js';
@@ -22,6 +22,7 @@ import * as preguntas from './modulos/preguntas.js';
 import * as variantes from './modulos/variantes.js';
 import * as arranque from './modulos/arranque.js';
 import * as equipo from './modulos/equipo.js';
+import * as trabajo from './modulos/trabajo.js';
 import * as versiones from './modulos/versiones.js';
 import * as conexiones from './modulos/conexiones.js';
 
@@ -44,7 +45,7 @@ app.get('/api/config', (req, res) => res.json({ ...leerConfig(), carpetas: carpe
 // Primer arranque de una instalación nueva (programas de la PC y carpeta de trabajo).
 app.get('/api/arranque', async (req, res) => res.json(await arranque.estado()));
 app.post('/api/arranque', (req, res) => { try { res.json(arranque.completar(req.body || {})); } catch (e) { res.status(400).json({ error: e.message }); } });
-app.post('/api/elegir-archivos', async (req, res) => { try { res.json(await arranque.elegirArchivos(req.body || {})); } catch (e) { res.status(400).json({ error: e.message }); } });
+app.post('/api/elegir-archivos', async (req, res) => { try { const r = await arranque.elegirArchivos(req.body || {}); if (r.rutas.length) recordarElegidos(r.rutas); res.json(r); } catch (e) { res.status(400).json({ error: e.message }); } });
 app.post('/api/elegir-carpeta', async (req, res) => { try { res.json(await arranque.elegirCarpeta(req.body || {})); } catch (e) { res.status(400).json({ error: e.message }); } });
 // Modo equipo (datos compartidos por Supabase; ver modulos/equipo.js).
 const conEquipo = (fn) => async (req, res) => { try { res.json(await fn(req.body || {}, req)); } catch (e) { res.status(e.status === 401 ? 401 : 400).json({ error: e.message }); } };
@@ -122,7 +123,7 @@ app.get('/api/marcas', responder(() => biblioteca.listarMarcas()));
 app.put('/api/marcas/:id', responder((req) => biblioteca.guardarFichaMarca(req.params.id, req.body)));
 app.post('/api/marcas', responder((req) => biblioteca.crearMarca(req.body)));
 app.post('/api/marcas/:id/manual', responder((req) => biblioteca.cargarManual(req.params.id, req.body)));
-app.post('/api/marcas/:id/imagen', responder((req) => biblioteca.subirImagenMarca(req.params.id, req.body)));
+app.post('/api/marcas/:id/imagen', responder((req) => { trabajo.demorar(); return biblioteca.subirImagenMarca(req.params.id, req.body); }));
 app.post('/api/marcas-escanear', responder((req) => biblioteca.escanearCarpeta(req.body.carpeta)));
 app.put('/api/marcas/:id/archivos', responder((req) => biblioteca.guardarArchivosMarca(req.params.id, req.body)));
 app.put('/api/marcas/:id/preferencias', responder((req) => biblioteca.guardarPreferencias(req.params.id, req.body)));
@@ -131,13 +132,16 @@ app.get('/api/estilos', responder(() => biblioteca.listarEstilos()));
 app.post('/api/estilos', responder((req) => biblioteca.registrarEstilo(req.body)));
 app.post('/api/estilos/:id/cambios', responder((req) => biblioteca.pedirCambioEstilo(req.params.id, req.body.cambios)));
 app.post('/api/estilos-nuevo', responder((req) => biblioteca.pedirEstiloNuevo(req.body)));
+// Cambiar de versión reinicia la Sala: no mientras Claude trabaja.
+const sinTrabajo = () => { if (trabajo.trabajando()) throw new Error('Claude está trabajando en un pedido. Esperá a que termine o detenelo desde «Cola del editor».'); };
 app.get('/api/versiones', responder(() => versiones.estado()));
 app.post('/api/versiones/guardar', responder((req) => versiones.guardar(req.body.nombre)));
-app.post('/api/versiones/volver', responder((req) => versiones.volver(req.body.destino)));
-app.post('/api/versiones/actualizar', responder(() => versiones.actualizar()));
+app.post('/api/versiones/volver', responder((req) => { sinTrabajo(); return versiones.volver(req.body.destino); }));
+app.post('/api/versiones/actualizar', responder(() => { sinTrabajo(); return versiones.actualizar(); }));
 app.post('/api/versiones/buscar', responder(() => versiones.buscarActualizaciones()));
 app.get('/api/actualizacion', responder(() => versiones.novedades()));
 app.get('/api/conexiones/claude', conEquipo(() => conexiones.estadoClaude()));
+app.post('/api/conexiones/claude-codigo', conEquipo((b) => conexiones.codigoLogin(b.codigo)));
 app.post('/api/conexiones/claude', conEquipo(() => conexiones.conectarClaude()));
 app.get('/api/conexiones/herramientas', conEquipo((_, req) => conexiones.herramientas({ forzar: req.query.forzar === '1' })));
 app.get('/api/herramientas', responder(() => biblioteca.HERRAMIENTAS));
@@ -190,11 +194,13 @@ app.get('/crudo', (req, res) => {
 app.post('/api/proyectos/:proyecto/pedidos', responder((req) => crearPedidoDesdeCrudo(req.params.proyecto, req.body)));
 app.delete('/api/cola/:id', responder((req) => cancelarPedido(req.params.id)));
 
-// ---------- Preguntas del editor y botón «Procesar cola» ----------
+// ---------- Preguntas del editor y trabajo de Claude de fondo ----------
 app.post('/api/cola/:id/preguntas', responder((req) => preguntas.preguntar(req.params.id, req.body)));
 app.post('/api/cola/:id/respuestas', responder((req) => preguntas.responder(req.params.id, req.body)));
-app.get('/api/cola-procesar', responder(() => preguntas.estadoProcesar()));
-app.post('/api/cola-procesar', responder(() => preguntas.procesarCola()));
+app.get('/api/cola-procesar', responder(() => trabajo.estado()));
+app.post('/api/cola-procesar', responder((req) => trabajo.procesar(req.body?.pedido)));
+app.post('/api/cola-detener', responder(() => trabajo.detener()));
+app.put('/api/cola-ajustes', responder((req) => trabajo.ajustar(req.body)));
 
 // ---------- Desde guion (etapa 4) ----------
 app.get('/api/catalogos', responder(() => guion.catalogos()));
@@ -262,4 +268,4 @@ const DIST = path.resolve(import.meta.dirname, '../dist');
 app.use(express.static(DIST));
 app.get('*', (req, res) => res.sendFile(path.join(DIST, 'index.html')));
 
-app.listen(PUERTO, '127.0.0.1', () => { console.log(`Sala de Edición → http://localhost:${PUERTO}`); equipo.iniciar(); conexiones.refrescarSkills(); versiones.vigilar(); });
+app.listen(PUERTO, '127.0.0.1', () => { console.log(`Sala de Edición → http://localhost:${PUERTO}`); equipo.iniciar(); trabajo.iniciar(); conexiones.refrescarSkills(); versiones.vigilar(); });

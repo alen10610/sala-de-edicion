@@ -338,7 +338,7 @@ export function listarEstilos() {
 const slug = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
 
-export function pedirEstiloNuevo({ nombre, descripcion, referencias, formato, adaptable } = {}) {
+export function pedirEstiloNuevo({ nombre, descripcion, referencias, formato, adaptable, esperar } = {}) {
   nombre = String(nombre || '').trim();
   if (!nombre) throw new Error('Ponele un nombre al estilo');
   if (!String(descripcion || '').trim() && !(referencias || []).length) throw new Error('Contá cómo es el estilo o sumá al menos una referencia');
@@ -348,7 +348,7 @@ export function pedirEstiloNuevo({ nombre, descripcion, referencias, formato, ad
     tipo: 'estilo', origen: 'estilos', nombre: `Estilo nuevo: ${nombre}`, estilo: { id, nombre },
     descripcion: String(descripcion || '').trim(),
     referencias: (referencias || []).map((r) => String(r).trim()).filter(Boolean),
-    formato: FORMATOS.includes(formato) ? formato : 'vertical', adaptable: adaptable !== false,
+    formato: FORMATOS.includes(formato) ? formato : 'vertical', adaptable: adaptable !== false, ...(esperar ? { esperar: true } : {}),
   });
 }
 

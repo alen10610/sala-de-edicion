@@ -6,7 +6,7 @@ import './carruseles.css';
 const ESTILOS = [
   ['proponer', 'Que Claude elija', 'Según el tema.'],
   ['clasico', 'Clásico', 'Blanco, Inter, azul #549EFF.'],
-  ['alma', 'Alma editorial', 'Papel, serif, fotos de Alen y naturaleza.'],
+  ['alma', 'Alma editorial', 'Papel, serif, fotos tuyas y de naturaleza.'],
   ['comparativa', 'Comparativa', '"Primero… / Después…", objetos recortados.'],
 ];
 

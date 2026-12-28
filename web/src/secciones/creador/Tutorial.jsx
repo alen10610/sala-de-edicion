@@ -35,7 +35,7 @@ export default function Tutorial({ onCrear, onMios, onConexiones }) {
       <section className="card tutorial-intro">
         <h2>Un estilo es la forma de editar, no el video</h2>
         <p>Define cómo entran los textos, el ritmo, los gráficos y el sonido. Después lo usás con cualquier guion y con cualquier marca.</p>
-        <p>Lo pedís acá y lo arma tu Claude en una ventana aparte. La muestra, las correcciones y el estilo terminado vuelven a esta pantalla. Antes de empezar, revisá que tu Claude esté conectado en <button className="enlace" onClick={onConexiones}>Conexiones</button>.</p>
+        <p>Lo pedís acá y lo arma tu Claude de fondo, sin abrir nada. El avance, la muestra y las correcciones se ven en esta pantalla. Antes de empezar, revisá que tu Claude esté conectado en <button className="enlace" onClick={onConexiones}>Conexiones</button>.</p>
       </section>
 
       <Paso n={1} titulo="Juntá de 2 a 5 videos del mismo estilo">
@@ -75,7 +75,7 @@ export default function Tutorial({ onCrear, onMios, onConexiones }) {
       <Paso n={4} titulo="Pedilo y dejá que Claude trabaje">
         <ol>
           <li>Completá <button className="enlace" onClick={onCrear}>Crear un estilo</button> y tocá «Crear con mi Claude».</li>
-          <li>Se abre una ventana de Claude Code. Aprobá los permisos que te pida y dejala abierta.</li>
+          <li>Claude empieza solo. En «Mis estilos» ves qué está haciendo; podés seguir usando la Sala. Dejá la PC prendida.</li>
           <li>Claude mira las referencias cuadro por cuadro, escribe la ficha del estilo, lo programa y arma un video de muestra.</li>
           <li>Si tiene una duda, te la deja en «Cola del editor» y la contestás ahí.</li>
         </ol>

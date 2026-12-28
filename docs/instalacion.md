@@ -54,7 +54,7 @@ El paquete no trae música ni efectos (los originales tienen licencias que no se
 
 1. **Marcas** → «Nueva marca»: elegí la carpeta del cliente (o la tuya) dentro de CLIENTES y armá el brand book.
 2. **Editar**: pegá un guion, elegí estilo y marca, y mandalo a la cola.
-3. **Cola del editor** → «Procesar cola»: se abre Claude Code y edita. Los permisos los aprobás vos en esa ventana.
+3. Claude empieza solo, sin abrir ventanas. El avance se ve en **Cola del editor**, abajo a la izquierda; si tiene una duda, te la pregunta ahí. Dejá la PC prendida hasta que termine.
 4. **Revisar**: mirá la versión, comentá en el tiempo y aprobá (o pedí que la rehaga).
 
 ## Actualizar

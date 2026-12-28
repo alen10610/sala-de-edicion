@@ -6,6 +6,8 @@ import crypto from 'node:crypto';
 import { enDatos } from './ajustes.js';
 const COLA = enDatos('cola.json');
 
+export const alAgregar = []; // funciones que se enteran de cada pedido nuevo (trabajo.js)
+
 export function leerCola() {
   if (!fs.existsSync(COLA)) return [];
   return JSON.parse(fs.readFileSync(COLA, 'utf8'));
@@ -25,6 +27,7 @@ export function agregarPedido(pedido) {
   const nuevo = { id: crypto.randomUUID(), estado: 'pendiente', fecha: new Date().toISOString(), ...pedido };
   resto.push(nuevo);
   fs.writeFileSync(COLA, JSON.stringify(resto, null, 2), 'utf8');
+  for (const avisar of alAgregar) avisar(nuevo);
   return nuevo;
 }
 

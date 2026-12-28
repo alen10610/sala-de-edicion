@@ -1,9 +1,10 @@
 // Panel «Cola del editor» (se abre desde el pie del riel): preguntas que dejó el editor mientras edita,
-// para contestarlas con un botón de opción, texto o nota de voz, y el botón «Procesar cola».
+// para contestarlas con un botón de opción, texto o nota de voz, y el avance de Claude, que trabaja de fondo.
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Play, Mic, Square, Loader2, MessageCircleQuestion, Send } from 'lucide-react';
 import { api, editar } from '../../api.js';
+import { AvancePedido, useTrabajo } from './Trabajo.jsx';
 import './cola.css';
 
 const leerBase64 = (blob) => new Promise((ok, mal) => {
@@ -13,7 +14,6 @@ const leerBase64 = (blob) => new Promise((ok, mal) => {
   r.readAsDataURL(blob);
 });
 const nombrePedido = (p) => p.nombre || p.pieza || `${p.tipo || 'pedido'} · ${p.proyecto || ''}`;
-const ESTADO = { pendiente: 'Pendiente', 'en proceso': 'Editándose', 'esperando-respuesta': 'Esperando tu respuesta' };
 
 /** Respuesta de una pregunta: opciones como botones, texto libre y nota de voz. */
 function Respuesta({ pregunta, valor, onValor }) {
@@ -104,7 +104,7 @@ function PedidoConPreguntas({ pedido, onListo }) {
       <header>
         <MessageCircleQuestion size={16} />
         <strong>{nombrePedido(pedido)}</strong>
-        <span className="chip">{pedido.proyecto}</span>
+        {pedido.proyecto && <span className="chip">{pedido.proyecto}</span>}
       </header>
       {abiertas.map((q) => (
         <Respuesta key={q.id} pregunta={q} valor={respuestas[q.id] || {}} onValor={(v) => setRespuestas((r) => ({ ...r, [q.id]: v }))} />
@@ -121,14 +121,11 @@ function PedidoConPreguntas({ pedido, onListo }) {
 
 export default function ColaEditor({ onCerrar }) {
   const [cola, setCola] = useState([]);
-  const [procesar, setProcesar] = useState({ disponible: true });
-  const [aviso, setAviso] = useState('');
-  const [abriendo, setAbriendo] = useState(false);
+  const { trabajo, error, seguir, detener, ajustar } = useTrabajo();
 
   const cargar = () => api.cola().then(setCola).catch(() => {});
   useEffect(() => {
     cargar();
-    api.estadoProcesar().then(setProcesar).catch(() => {});
     const t = setInterval(cargar, 5000);
     const esc = (e) => e.key === 'Escape' && onCerrar();
     window.addEventListener('keydown', esc);
@@ -136,21 +133,8 @@ export default function ColaEditor({ onCerrar }) {
   }, []);
 
   const conPreguntas = cola.filter((p) => p.estado === 'esperando-respuesta');
-  const activos = cola.filter((p) => p.estado === 'pendiente' || p.estado === 'en proceso');
-  const pendientes = cola.filter((p) => p.estado === 'pendiente').length;
-
-  const lanzar = async () => {
-    setAbriendo(true);
-    setAviso('');
-    try {
-      const r = await api.procesarCola();
-      setAviso(`Se abrió una ventana de Claude Code con ${r.pendientes} ${r.pendientes === 1 ? 'pedido' : 'pedidos'}. Los permisos los aprobás ahí.`);
-    } catch (e) {
-      setAviso(e.message);
-    } finally {
-      setAbriendo(false);
-    }
-  };
+  const activos = trabajo.pedidos.filter((p) => p.cola !== 'esperando-respuesta');
+  const quietos = activos.filter((p) => p.cola === 'pendiente' && p.estado !== 'fila' && p.estado !== 'corriendo').length;
 
   // Va fuera del riel: el riel es «sticky» y dentro de él el panel quedaría debajo del contenido.
   return createPortal(
@@ -162,17 +146,12 @@ export default function ColaEditor({ onCerrar }) {
         </header>
 
         <section className="cola-procesar pozo">
-          <button className="btn" disabled={!pendientes || !procesar.disponible || abriendo} onClick={lanzar}>
-            {abriendo ? <Loader2 size={16} className="gira" /> : <Play size={16} />} Procesar cola
-          </button>
-          <span className="sub">
-            {!procesar.disponible
-              ? 'No encontré Claude Code en esta PC.'
-              : pendientes
-                ? `Abre Claude Code en una ventana nueva y edita ${pendientes === 1 ? 'el pedido pendiente' : `los ${pendientes} pedidos pendientes`}.`
-                : 'No hay pedidos pendientes.'}
-          </span>
-          {aviso && <span className="aviso">{aviso}</span>}
+          {!trabajo.disponible && <span className="aviso">No encontré Claude Code en esta PC. Volvé a abrir «Instalar Sala de Edicion.bat» y tocá Instalar.</span>}
+          {trabajo.frenada && <span className="aviso" role="alert">{trabajo.frenada}</span>}
+          {quietos > 0 && <button className="btn" disabled={!trabajo.disponible} onClick={() => seguir()}><Play size={16} /> {quietos === 1 ? 'Procesar el pedido' : `Procesar los ${quietos} pedidos`}</button>}
+          <span className="sub">Claude trabaja de fondo, un pedido a la vez, con tu cuenta y tus créditos. Podés seguir usando la Sala; solo hace falta que la PC quede prendida.</span>
+          <label className="cola-solo"><input type="checkbox" checked={trabajo.solo} onChange={(e) => ajustar({ solo: e.target.checked })} /> Empezar solo cuando agrego un pedido</label>
+          {error && <span className="aviso" role="alert">{error}</span>}
         </section>
 
         {conPreguntas.length > 0 && (
@@ -184,14 +163,8 @@ export default function ColaEditor({ onCerrar }) {
 
         <section className="cola-bloque">
           <h3>En la cola</h3>
-          {!activos.length && <p className="sub">No hay pedidos pendientes ni editándose.</p>}
-          {activos.map((p) => (
-            <div key={p.id} className="cola-fila">
-              <span className={`punto ${p.estado === 'en proceso' ? 'vivo' : ''}`} />
-              <span className="cola-nombre" title={nombrePedido(p)}>{nombrePedido(p)}</span>
-              <span className="chip">{ESTADO[p.estado] || p.estado}</span>
-            </div>
-          ))}
+          {!activos.length && <p className="sub">No hay nada en curso.</p>}
+          {activos.map((p) => <AvancePedido key={p.id} p={p} seguir={seguir} detener={detener} />)}
         </section>
       </aside>
     </div>,

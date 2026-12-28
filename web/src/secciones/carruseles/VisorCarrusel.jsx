@@ -61,7 +61,7 @@ export default function VisorCarrusel({ proyecto, piezaId, estados, onVolver }) 
     try {
       await api.rehacer(proyecto.id, piezaId, version);
       setRevision(await api.revision(proyecto.id, piezaId));
-      avisar('Agregado a la cola. Cuando quieras, decile a Claude: "procesá la cola".');
+      avisar('Pedido enviado. Claude empieza solo; el avance se ve en «Cola del editor».');
     } catch (e) { avisar(e.message); }
   };
   const aprobar = async () => {

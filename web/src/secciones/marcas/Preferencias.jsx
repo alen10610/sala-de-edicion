@@ -45,7 +45,7 @@ export default function Preferencias({ marca, onCambio }) {
       <section className="card bloque-marca">
         <h3>Música, entrega y notas</h3>
         <div className="dos-campos">
-          <label>Música<input type="text" value={p.musica} placeholder="Ej.: música (ADS) de la carpeta de Alen" onChange={(e) => cambiar('musica', e.target.value)} /></label>
+          <label>Música<input type="text" value={p.musica} placeholder="Ej.: música tranquila de fondo" onChange={(e) => cambiar('musica', e.target.value)} /></label>
           <label>Carpeta de entrega<input type="text" value={p.entregas} placeholder={`${marca.carpeta}/ENTREGADOS`} onChange={(e) => cambiar('entregas', e.target.value)} /></label>
         </div>
         <label>Notas para el editor<textarea rows={4} value={p.notas} placeholder="Cualquier indicación para todos los videos de esta marca" onChange={(e) => cambiar('notas', e.target.value)} /></label>

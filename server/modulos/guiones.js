@@ -12,7 +12,8 @@ import { limpiarIndicaciones } from './indicaciones.js';
 import { listarMotion } from './motion.js';
 import { catalogos } from './guion.js';
 
-import { enDatos } from './ajustes.js';
+import { PUBLICA, enDatos } from './ajustes.js';
+const QUIEN = PUBLICA ? 'Vos' : 'Alen';
 const RUTA = enDatos('guiones.json');
 const ESTADOS = ['sin-asignar', 'en-edicion', 'editado'];
 const texto = (v) => String(v ?? '').trim();
@@ -31,6 +32,9 @@ function leer() {
       cambio = true;
     }
   }
+  // Un video filmado cancelado no deja un guion vacío en la lista: se vuelve a mandar desde Editar.
+  const sobran = lista.filter((g) => g.deVideo && g.estado === 'sin-asignar');
+  if (sobran.length) { for (const g of sobran) lista.splice(lista.indexOf(g), 1); cambio = true; }
   if (cambio) escribir(lista);
   return lista;
 }
@@ -65,7 +69,7 @@ export async function crearGuion({ titulo, texto: cuerpo, archivo, autor, notas 
     id: crypto.randomUUID().slice(0, 8),
     titulo: texto(titulo) || nombreArchivo || contenido.split('\n')[0].slice(0, 60),
     texto: contenido,
-    autor: texto(autor) || 'Alen',
+    autor: texto(autor) || QUIEN,
     notas: texto(notas),
     fecha: new Date().toISOString(),
     estado: 'sin-asignar',
@@ -121,9 +125,14 @@ function proyectoSinMarca() {
 }
 
 // Guion + estilo + marca → pedido para el agente editor. El editor elige herramientas según la ficha del estilo.
-export function crearEdicion({ guion: guionId, estilo, marca: marcaId, notas, autor, crudos: crudosPedidos, usoCrudo, motion: motionPedido, motionResto, indicaciones: indicacionesPedidas, estilosMotion: estilosMotionPedidos, avatar: avatarPedido, stock: stockPedido, musica: musicaPedida, voz: vozPedida, vozNota: vozNotaPedida }) {
+export function crearEdicion({ guion: guionId, estilo, marca: marcaId, notas, autor, crudos: crudosPedidos, usoCrudo, motion: motionPedido, motionResto, indicaciones: indicacionesPedidas, estilosMotion: estilosMotionPedidos, avatar: avatarPedido, stock: stockPedido, musica: musicaPedida, voz: vozPedida, vozNota: vozNotaPedida, camino, tituloVideo, guionVideo, presenta }) {
   const lista = leer();
-  const guion = lista.find((g) => g.id === guionId);
+  // Dos caminos: «guion» (texto → voz, avatar o motion) y «video» (la persona ya se filmó: se transcribe y se subtitula).
+  const video = camino === 'video';
+  if (video && !crudosPedidos?.length) throw new Error('Elegí tu video');
+  const guion = video
+    ? { id: crypto.randomUUID().slice(0, 8), titulo: texto(tituloVideo) || path.basename(String(crudosPedidos[0]), path.extname(String(crudosPedidos[0]))), texto: texto(guionVideo), autor: texto(autor) || QUIEN, notas: '', fecha: new Date().toISOString(), estado: 'sin-asignar', deVideo: true }
+    : lista.find((g) => g.id === guionId);
   if (!guion) throw new Error('Elegí un guion de la bandeja');
   if (guion.estado !== 'sin-asignar') throw new Error('Ese guion ya se mandó a editar');
   const sinMarca = marcaId === SIN_MARCA;
@@ -138,7 +147,7 @@ export function crearEdicion({ guion: guionId, estilo, marca: marcaId, notas, au
   // Crudo grabado a cámara (opcional): archivos elegidos del disco, sin copiarlos.
   const crudos = (Array.isArray(crudosPedidos) ? crudosPedidos : []).map(archivoPermitido);
   if (crudos.some((c) => !c)) throw new Error('Algún crudo no existe o está fuera de las carpetas permitidas');
-  const uso = crudos.length ? (usoCrudo === 'partes' ? 'partes' : 'continua') : null;
+  const uso = crudos.length ? (!video && usoCrudo === 'partes' ? 'partes' : 'continua') : null;
 
   // Motion (opcional): recurso del catálogo por frase del guion. El resto lo propone el editor o va sin motion.
   const disponibles = new Map(listarMotion().map((r) => [r.id, r]));
@@ -174,6 +183,8 @@ export function crearEdicion({ guion: guionId, estilo, marca: marcaId, notas, au
     tipo: 'crear',
     origen: 'editar',
     modo: 'guion',
+    // transcribir: el texto y los subtítulos salen del video; si vino un guion, es solo para escribir bien los nombres.
+    ...(video ? { transcribir: true } : ['avatar', 'motion'].includes(presenta) ? { presenta } : {}),
     espacio: proyecto.espacio,
     proyecto: proyecto.id,
     // marca null + sinMarca: colores y letras del ejemplo del estilo elegido (nunca su logo, nombre ni datos).
@@ -184,9 +195,9 @@ export function crearEdicion({ guion: guionId, estilo, marca: marcaId, notas, au
     nombre: guion.titulo,
     estilo: estiloId,
     // Voz y avatar: los que eligió la marca en Preferencias; si no eligió, los propone el editor.
-    motorVoz: vozVideo ? 'elevenlabs' : prefs.motorVoz || 'proponer',
-    voz: vozVideo ? vozVideo : prefs.motorVoz === 'elevenlabs' && prefs.vozElevenlabs ? prefs.vozElevenlabs : prefs.motorVoz === 'heygen' ? 'heygen' : prefs.motorVoz === 'propia' ? 'propia' : 'proponer',
-    avatar: avatarVideo || prefs.avatarHeygen || 'proponer',
+    motorVoz: video ? 'propia' : vozVideo ? 'elevenlabs' : prefs.motorVoz || 'proponer',
+    voz: video ? 'propia' : vozVideo ? vozVideo : prefs.motorVoz === 'elevenlabs' && prefs.vozElevenlabs ? prefs.vozElevenlabs : prefs.motorVoz === 'heygen' ? 'heygen' : prefs.motorVoz === 'propia' ? 'propia' : 'proponer',
+    avatar: video || presenta === 'motion' ? 'ninguno' : presenta === 'avatar' && (avatarVideo || prefs.avatarHeygen) === 'ninguno' ? 'proponer' : avatarVideo || prefs.avatarHeygen || 'proponer',
     vozNota: vozVideo ? [texto(vozNotaPedida), 'Voz elegida en Editar para este video (ElevenLabs v4).'].filter(Boolean).join(' · ') : prefs.voz || '',
     avatarNota: prefs.avatar || '',
     // Colores y letras de la marca para los estilos con roles (Marcas → Preferencias). Vacío = los del estilo.
@@ -207,8 +218,9 @@ export function crearEdicion({ guion: guionId, estilo, marca: marcaId, notas, au
     referencia: null,
     indicaciones,
     pedidosExtra: [texto(notas), textoIndicaciones].filter(Boolean).join(' · '),
-    pedidoPor: texto(autor) || 'Alen',
+    pedidoPor: texto(autor) || QUIEN,
   });
+  if (video) lista.push(guion);
   guion.estado = 'en-edicion';
   guion.edicion = { pedido: pedido.id, estilo: estiloId, marca: marca?.id || SIN_MARCA, proyecto: proyecto.id, fecha: pedido.fecha, notas: texto(notas), indicaciones, crudos, usoCrudo: uso, motion, motionResto: restoMotion, estilosMotion, voz: vozVideo || undefined, avatar: avatarVideo || undefined, stock: stockVideo || undefined, musica: musicaVideo || undefined };
   escribir(lista);

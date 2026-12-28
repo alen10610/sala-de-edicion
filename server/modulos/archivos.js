@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { leerConfig } from './proyectos.js';
+import { enDatos } from './ajustes.js';
 
 const VIDEO = ['.mp4', '.mov', '.mkv', '.webm', '.avi', '.m4v'];
 const AUDIO = ['.wav', '.mp3', '.m4a', '.aac'];
@@ -52,6 +53,13 @@ export function explorar(ruta) {
   return { ruta: normal(ruta), padre, raices: raices(), carpetas: carpetas.sort(orden), archivos: archivos.sort(orden) };
 }
 
+// Archivos que la persona eligió en la ventana de Windows: valen aunque estén fuera de las carpetas de la Sala (p. ej. Descargas).
+const ELEGIDOS = enDatos('archivos-elegidos.json');
+const elegidos = () => { try { return JSON.parse(fs.readFileSync(ELEGIDOS, 'utf8')); } catch { return []; } };
+export function recordarElegidos(rutas) {
+  fs.writeFileSync(ELEGIDOS, JSON.stringify([...new Set([...rutas.map(normal), ...elegidos()])].slice(0, 500), null, 2), 'utf8');
+}
+
 export function archivoPermitido(ruta) {
-  return ruta && dentroDeRaices(ruta) && fs.existsSync(ruta) && fs.statSync(ruta).isFile() ? normal(ruta) : null;
+  return ruta && (dentroDeRaices(ruta) || elegidos().includes(normal(ruta))) && fs.existsSync(ruta) && fs.statSync(ruta).isFile() ? normal(ruta) : null;
 }

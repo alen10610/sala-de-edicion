@@ -29,7 +29,7 @@ export default function Creador({ onEstilo, onConexiones }) {
       </nav>
       {parte === 'tutorial' && <Tutorial onCrear={() => setParte('crear')} onMios={() => setParte('mios')} onConexiones={onConexiones} />}
       {parte === 'crear' && <NuevoEstilo onListo={() => { cargar(); setParte('mios'); }} onTutorial={() => setParte('tutorial')} />}
-      {parte === 'mios' && <MisEstilos pedidos={pedidos} estilos={estilos} onCambio={cargar} onEstilo={onEstilo} onCrear={() => setParte('crear')} />}
+      {parte === 'mios' && <MisEstilos estilos={estilos} onCambio={cargar} onEstilo={onEstilo} onCrear={() => setParte('crear')} />}
     </div>
   );
 }

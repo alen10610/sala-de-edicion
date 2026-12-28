@@ -41,12 +41,14 @@ Voz (ElevenLabs), avatar (HeyGen) e imágenes (Magnific, Meshy) se usan con los 
 
 ## Cola («procesá la cola»)
 
-`datos/cola.json` → pedidos con `estado: "pendiente"`. El botón «Procesar cola» abre Claude Code en la carpeta de trabajo con esta instrucción.
+`datos/cola.json` → pedidos con `estado: "pendiente"`. La Sala los manda sola a Claude Code, de fondo y de a uno; la persona ve en el panel las frases cortas que escribís mientras trabajás.
 
 Para cada pedido: ponerlo en `"en proceso"`, leer lo que manda (arriba), editar, exportar y dejar la pieza en «Para revisar»; al terminar, `"hecho"`.
 
 - **Nombre de los videos:** cada versión se guarda como `<nombre de la pieza> vN.mp4` en `<carpeta del proyecto>/piezas/<id>/versiones/`, con `pieza.json` (`{"nombre", "serie", "estilo"}`) y `revision.json` en «Para revisar» con una nota de qué se hizo.
 - **`modo: "guion"`** (pantalla Editar): `marca`, `guion`, `estilo` (`"proponer"` = elegilo y explicá por qué), `voz` y `avatar` (`"proponer"` = elegí según la marca y el estilo), `crudos` + `usoCrudo` (`continua`: se edita sobre esa toma; `partes`: tomas que se intercalan), `stock.carpetas` (carpetas de la PC o links de Google Drive: bajar ese material con el conector de Drive), `musica` (`{ archivo }` = usarlo sí o sí; `{ nota }` = preferencia), `tema` (colores y letras de la marca para los estilos adaptables), `sinMarca: true` (no eligió marca: usar los colores y las letras del ejemplo del estilo, o sea `tema` vacío en el motor; nunca el logo, el nombre ni los datos que aparezcan en ese ejemplo), `estilosMotion` e `indicaciones` (mandan sobre lo elegido en los pasos; si hay `audio` sin texto, transcribirlo).
+- **`transcribir: true`** (Editar → «Subir mi video»): la persona ya se filmó. Transcribir el crudo con Whisper, corregir la transcripción (si vino texto en `piezas[0].guion`, usarlo solo para escribir bien nombres y términos: los subtítulos dicen lo que se dijo, no lo que decía el guion), sacar silencios largos y tomas repetidas, y editar sobre esa toma con el estilo elegido y subtítulos sincronizados. La voz y la imagen son las reales: nada de avatar ni voz generada.
+- **`presenta`** (Editar → «Escribir el guion»): `"avatar"` = lo cuenta un avatar con voz generada; `"motion"` = voz en off con motion graphics, sin persona en cámara. Si no viene, elegir según el estilo, el guion y la marca.
 - **`tipo: "variante"`** (Revisar → «Probar con…»): misma pieza cambiando solo lo pedido (`cambios`: estilo, avatar, voz, música). Exportar como versión siguiente y anotar en `pieza.json` → `usado.<N>` = `{ estilo, voz, avatar, musica }`.
 - **`tipo: "rehacer"`**: leer los comentarios ✗ de la versión (y los ✓ como cosas a conservar), corregir y exportar la versión siguiente.
 - **`modo: "manual"`** (Marcas → «Armar brand book»): leer el manual, el brief, el logo y las fotos de la marca y completar su `marca.json` (colores, letras, tono, cliente ideal, qué no decir). Lo que no se sepa, marcarlo «para confirmar». Si el pedido trae `instagram`, seguí la skill `manual-instagram` (`.claude/skills/manual-instagram/SKILL.md`): el manual sale de los últimos 30 posteos y reels.

@@ -32,14 +32,15 @@ export default function NuevoEstilo({ onListo, onTutorial }) {
 
   const enviar = async (ahora) => {
     setError(''); setEnviando(true);
+    let pedido;
     const descripcion = [`Persona: ${d.persona}.`, `Ritmo: ${d.ritmo}.`, ...TEXTOS.filter(([k]) => d[k].trim()).map(([k, t]) => `${t}: ${d[k].trim()}`)].join('\n');
     try {
-      await biblioteca.pedirEstiloNuevo({ nombre: d.nombre, descripcion, referencias, formato: d.formato, adaptable: d.adaptable });
+      pedido = await biblioteca.pedirEstiloNuevo({ nombre: d.nombre, descripcion, referencias, formato: d.formato, adaptable: d.adaptable, esperar: !ahora });
       setD(VACIO);
       localStorage.removeItem('sala-edicion:editar:estiloNuevo');
     } catch (e) { setError(e.message); setEnviando(false); return; }
-    // El pedido ya quedó guardado: si la ventana no abre, se puede abrir después desde «Mis estilos».
-    if (ahora) await api.procesarCola().catch((e) => window.alert(`El pedido quedó guardado, pero no se abrió Claude: ${e.message}`));
+    // El pedido ya quedó guardado: si no arranca, «Mis estilos» muestra por qué y deja empezarlo.
+    if (ahora) await api.procesarCola(pedido.id).catch(() => {});
     onListo();
   };
 

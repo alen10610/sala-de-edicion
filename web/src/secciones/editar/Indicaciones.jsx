@@ -116,7 +116,7 @@ export default function Indicaciones({ lista, onLista }) {
           : (
             <textarea
               rows={2}
-              placeholder="Ej.: usá el avatar de Gustavo solo en el hook; nada de música épica; cerrá con el logo grande…"
+              placeholder="Ej.: usá el avatar solo en el comienzo; nada de música épica; cerrá con el logo grande…"
               value={texto}
               onChange={(e) => setTexto(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviarTexto(); } }}

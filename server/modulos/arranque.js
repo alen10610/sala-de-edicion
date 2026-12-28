@@ -5,7 +5,7 @@ import { execFile } from 'node:child_process';
 import { leerConfig } from './proyectos.js';
 import { enDatos, RAIZ_SALA } from './ajustes.js';
 import { FFMPEG } from './medios.js';
-import { ejecutableClaude } from './preguntas.js';
+import { ejecutableClaude } from './trabajo.js';
 
 // La instalación está lista cuando tiene una carpeta de trabajo habilitada.
 export const listo = (config = leerConfig()) => (config.raicesArchivos || []).length > 0 && !!config.carpetas?.trabajo;

@@ -131,3 +131,21 @@
 .paso-recursos .nota-voz { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--texto-suave); }
 .paso-recursos .nota-voz input { width: 100%; }
 .paso-recursos .elegir-voz .buscador-marca { width: 100%; max-width: 480px; }
+
+/* Elegir camino: escribir el guion o subir el video */
+.caminos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 800px) { .caminos { grid-template-columns: 1fr; } }
+.camino { display: flex; align-items: flex-start; gap: 16px; padding: 22px; text-align: left; font: inherit; color: var(--texto); cursor: pointer; border-radius: 28px !important; }
+.camino:hover { border-color: var(--velo-5); }
+.camino.elegida { border-color: color-mix(in srgb, var(--acento) 70%, transparent); background: color-mix(in srgb, var(--acento) 9%, var(--pozo)); }
+.camino-icono { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: var(--acento); background: color-mix(in srgb, var(--acento) 14%, transparent); }
+.camino-texto { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.5; color: var(--texto-2); }
+.camino-texto strong { font-size: 1.15rem; font-weight: 500; letter-spacing: -0.02em; color: var(--texto); }
+.presenta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.presenta button { padding: 9px 6px; font: inherit; font-size: 12.5px; line-height: 1.25; color: var(--texto-2); cursor: pointer; border-radius: 14px !important; }
+.presenta button.elegida { color: var(--texto); border-color: color-mix(in srgb, var(--acento) 70%, transparent); background: color-mix(in srgb, var(--acento) 9%, var(--pozo)); }
+.paso-video { overflow-y: auto; }
+.paso-video .fila-sub { white-space: normal; margin: 0; line-height: 1.5; }
+.paso-video label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--texto-2); }
+.paso-video textarea { min-height: 110px; }
+.usos-crudo { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }

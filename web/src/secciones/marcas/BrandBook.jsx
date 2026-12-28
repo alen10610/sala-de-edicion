@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Sparkles, Plus, X, Loader, Play } from 'lucide-react';
-import { api, biblioteca } from '../../api.js';
+import { Sparkles, Plus, X, Loader } from 'lucide-react';
+import { biblioteca } from '../../api.js';
+import { AvancePedido, useTrabajo } from '../cola/Trabajo.jsx';
 import { FUENTES } from './catalogo.js';
 import { ListaPorLineas } from '../biblioteca/comunes.jsx';
 
 const ESTADO_PEDIDO = {
-  pendiente: 'En la cola: tu Claude lo arma cuando toques «Armarlo ahora» o le digas «procesá la cola».',
+  pendiente: 'En la cola: tu Claude lo arma de fondo.',
   'en proceso': 'Claude está leyendo el material y armando el brand book…',
 };
 
@@ -31,10 +32,8 @@ export default function BrandBook({ marca, onCambio, onIrArchivos }) {
     try { onCambio(await biblioteca.pedirBrandBook(marca.id, { indicaciones, instagram })); setIndicaciones(''); } catch (e) { setAviso(e.message); } finally { setPidiendo(false); }
   };
 
-  const armarAhora = async () => {
-    setPidiendo(true);
-    try { await api.procesarCola(); setAviso('Se abrió una ventana de Claude Code: seguí ahí y aprobá los permisos que pida. Esta pantalla se actualiza sola.'); } catch (e) { setAviso(e.message); } finally { setPidiendo(false); }
-  };
+  const { trabajo, error, seguir, detener } = useTrabajo();
+  const enTrabajo = trabajo.pedidos.find((p) => p.marca === marca.id && p.nombre.startsWith('Brand book'));
 
   const vacio = !ficha.colores.length && !ficha.tipografias.length && !ficha.tono;
   const material = [marca.tieneManual && 'el manual', marca.manualCarpeta && 'la carpeta del manual', marca.tieneBrief && 'el brief', marca.preferencias.stock.length && 'las fotos'].filter(Boolean);
@@ -42,8 +41,9 @@ export default function BrandBook({ marca, onCambio, onIrArchivos }) {
   return (
     <div className="brandbook">
       {marca.pedidoManual ? (
-        <div className="card aviso-marca azul"><Loader size={17} className="girando" /> <div className="aviso-marca-texto"><span>{marca.instagram && `Instagram @${marca.instagram}. `}{ESTADO_PEDIDO[marca.pedidoManual] || ESTADO_PEDIDO.pendiente}</span>{aviso && <span className="fila-sub" role="status">{aviso}</span>}</div>
-          {marca.pedidoManual === 'pendiente' && <button className="btn chico" disabled={pidiendo} onClick={armarAhora}><Play size={14} /> Armarlo ahora</button>}
+        <div className="card aviso-marca azul trabajo">
+          {enTrabajo ? <AvancePedido p={enTrabajo} seguir={seguir} detener={detener} /> : <><Loader size={17} className="girando" /> <span>{ESTADO_PEDIDO[marca.pedidoManual] || ESTADO_PEDIDO.pendiente}</span></>}
+          {error && <span className="aviso" role="alert">{error}</span>}
         </div>
       ) : (
         <div className={`card aviso-marca ${vacio ? 'destacado' : ''}`}>

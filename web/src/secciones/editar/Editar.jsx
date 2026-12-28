@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { FileText, Upload, Check, Sparkles, Send, Trash2, Inbox, Video, X } from 'lucide-react';
+import { FileText, Upload, Check, Sparkles, Send, Trash2, Inbox, Video } from 'lucide-react';
 import { biblioteca, editar, motion as apiMotion, urlLogo, urlMiniaturaEstilo } from '../../api.js';
 import { VistaMotion } from '../motion/Motion.jsx';
-import ExploradorArchivos from '../crudo/ExploradorArchivos.jsx';
+import { ElegirCamino, ElegirVideos, PasoVideo, PRESENTA } from './Camino.jsx';
 import PasoRecursos from './PasoRecursos.jsx';
 import PasoMotion from './PasoMotion.jsx';
 import Indicaciones, { useIndicaciones } from './Indicaciones.jsx';
@@ -24,7 +24,7 @@ const leerBase64 = (archivo) => new Promise((ok, mal) => {
   r.readAsDataURL(archivo);
 });
 
-function Paso({ n, titulo, hecho, children, extra }) {
+export function Paso({ n, titulo, hecho, children, extra }) {
   return (
     <section className={`card paso ${hecho ? 'hecho' : ''}`}>
       <header className="paso-cabecera">
@@ -38,7 +38,7 @@ function Paso({ n, titulo, hecho, children, extra }) {
 }
 
 // ---------- 1. Guion ----------
-function PasoGuion({ guiones, elegido, onElegir, onCreado, onBorrar }) {
+function PasoGuion({ guiones, elegido, onElegir, onCreado, onBorrar, presenta, onPresenta }) {
   const sinAsignar = guiones.filter((g) => g.estado === 'sin-asignar');
   const [titulo, setTitulo] = useBorrador('tituloGuion', '');
   const [texto, setTexto] = useBorrador('textoGuion', '');
@@ -64,17 +64,21 @@ function PasoGuion({ guiones, elegido, onElegir, onCreado, onBorrar }) {
   return (
     <Paso n={1} titulo="Guion" hecho={Boolean(actual)} extra={
       <div className="segmentos">
-        <button className={modo === 'bandeja' ? 'activo' : ''} onClick={() => setModo('bandeja')}>Bandeja · {sinAsignar.length}</button>
-        <button className={modo === 'cargar' ? 'activo' : ''} onClick={() => setModo('cargar')}>+ Cargar</button>
+        <button className={modo === 'cargar' ? 'activo' : ''} onClick={() => setModo('cargar')}>Escribir</button>
+        <button className={modo === 'bandeja' ? 'activo' : ''} onClick={() => setModo('bandeja')}>Guardados · {sinAsignar.length}</button>
       </div>
     }>
+      <div className="presenta" role="group" aria-label="Quién lo cuenta">
+        {PRESENTA.map(([k, t, d]) => <button key={k} className={`pozo ${presenta === k ? 'elegida' : ''}`} aria-pressed={presenta === k} title={d} onClick={() => onPresenta(k)}>{t}</button>)}
+      </div>
+      <p className="ayuda-estilo">{PRESENTA.find(([k]) => k === presenta)[2]}</p>
       {modo === 'bandeja' && (
         <div className="lista-paso">
           {!sinAsignar.length && (
             <div className="vacio-paso">
               <Inbox size={22} strokeWidth={1.5} />
-              <p>No hay guiones esperando.<br />Cargalo vos o pedíselo a Shakespeare.</p>
-              <button className="btn-ghost chico" onClick={() => setModo('cargar')}>+ Cargar guion</button>
+              <p>No tenés guiones guardados.</p>
+              <button className="btn-ghost chico" onClick={() => setModo('cargar')}>Escribir un guion</button>
             </div>
           )}
           {sinAsignar.map((g) => (
@@ -90,15 +94,15 @@ function PasoGuion({ guiones, elegido, onElegir, onCreado, onBorrar }) {
           {actual && (
             <div className="guion-vista pozo">
               <div className="guion-vista-texto">{actual.texto}</div>
-              <button className="btn-ghost chico peligro" onClick={() => onBorrar(actual.id)}><Trash2 size={14} /> Borrar de la bandeja</button>
+              <button className="btn-ghost chico peligro" onClick={() => onBorrar(actual.id)}><Trash2 size={14} /> Borrar guion</button>
             </div>
           )}
         </div>
       )}
       {modo === 'cargar' && (
         <div className="cargar-guion">
-          <input type="text" placeholder="Título (ej. Mi marca · Obra parada)" value={titulo} onChange={(e) => setTitulo(e.target.value)} />
-          <textarea rows={9} placeholder="Pegá el guion acá…" value={texto} onChange={(e) => setTexto(e.target.value)} />
+          <input type="text" placeholder="Título (ej.: Promo de verano)" value={titulo} onChange={(e) => setTitulo(e.target.value)} />
+          <textarea rows={9} placeholder="Pegá o escribí el guion acá: es lo que se va a decir en el video…" value={texto} onChange={(e) => setTexto(e.target.value)} />
           <button
             className={`soltar pozo ${archivo ? 'con-archivo' : ''}`}
             onClick={() => entrada.current?.click()}
@@ -112,7 +116,7 @@ function PasoGuion({ guiones, elegido, onElegir, onCreado, onBorrar }) {
           <div className="pie-paso">
             {aviso && <span className="aviso">{aviso}</span>}
             <button className="btn chico" disabled={guardando || (!texto.trim() && !archivo)} onClick={guardar}>
-              {guardando ? 'Guardando…' : 'Guardar en la bandeja'}
+              {guardando ? 'Guardando…' : 'Usar este guion'}
             </button>
           </div>
         </div>
@@ -250,16 +254,15 @@ function PasoMarca({ marcas, reglas, elegido, onElegir }) {
 
 // ---------- Crudo grabado (opcional) ----------
 const USOS_CRUDO = [
-  ['', 'Sin crudo', 'Se arma solo con el guion (voz, avatar o stock).'],
-  ['continua', 'Toma continua a cámara', 'Grabé el guion entero a cámara: se edita sobre esa toma.'],
-  ['partes', 'Partes grabadas', 'Tengo tomas a cámara que se intercalan con el resto del video.'],
+  ['', 'Sin tomas mías', 'El video se arma con la voz, el avatar, los gráficos y el stock.'],
+  ['partes', 'Sumar tomas mías', 'Tengo tomas filmadas que se intercalan con el resto del video.'],
 ];
 function PasoCrudo({ uso, onUso, crudos, onCrudos }) {
   return (
     <section className={`card paso-crudo entrada ${uso && crudos.length ? 'hecho' : ''}`}>
       <header className="paso-cabecera">
         <span className="paso-numero">{uso && crudos.length ? <Check size={15} strokeWidth={2.5} /> : <Video size={14} />}</span>
-        <h2>Crudo grabado <span className="opcional">opcional</span></h2>
+        <h2>Tomas filmadas <span className="opcional">opcional</span></h2>
       </header>
       <div className="usos-crudo">
         {USOS_CRUDO.map(([k, titulo, detalle]) => (
@@ -271,17 +274,7 @@ function PasoCrudo({ uso, onUso, crudos, onCrudos }) {
       </div>
       {uso && (
         <div className="crudo-elegir">
-          <p className="fila-sub">Elegí el archivo del disco (no se copia ni se sube: el editor lo usa desde su carpeta). Podés elegir varios si la toma quedó partida.</p>
-          <ExploradorArchivos seleccion={crudos} onChange={onCrudos} tipos={['video', 'audio']} />
-          {crudos.length > 0 && (
-            <ul className="crudos-elegidos">
-              {crudos.map((c) => (
-                <li key={c} className="pozo"><Video size={14} /><span title={c}>{c.split('/').pop()}</span>
-                  <button className="quitar-crudo" onClick={() => onCrudos(crudos.filter((x) => x !== c))} aria-label="Quitar"><X size={14} /></button>
-                </li>
-              ))}
-            </ul>
-          )}
+          <ElegirVideos videos={crudos} onVideos={onCrudos} />
         </div>
       )}
     </section>
@@ -295,6 +288,10 @@ export default function Editar({ onVerTablero }) {
   const [marcas, setMarcas] = useState([]);
   const [reglas, setReglas] = useState([]);
   const [guion, setGuion] = useBorrador('guion', null);
+  const [camino, setCamino] = useBorrador('camino', guion ? 'guion' : ''); // 'guion' (texto → avatar o motion) | 'video' (ya filmado)
+  const [presenta, setPresenta] = useBorrador('presenta', '');
+  const [video, setVideo] = useBorrador('video', { archivos: [], titulo: '', guion: '' });
+  const esVideo = camino === 'video';
   const [estilo, setEstilo] = useBorrador('estilo', null);
   const [marcaElegida, setMarca] = useBorrador('marca', null);
   const [marcasListas, setMarcasListas] = useState(false);
@@ -333,21 +330,22 @@ export default function Editar({ onVerTablero }) {
   const faltaCrudo = Boolean(usoCrudo) && !crudos.length;
   const transcribiendo = indicaciones.some((m) => m.cargando);
   const hayEstilo = Boolean(estilo || estilosMotion.length);
-  const listo = guion && hayEstilo && marca && !faltaCrudo && !transcribiendo;
+  const listo = (esVideo ? video.archivos.length > 0 : guion && !faltaCrudo) && hayEstilo && marca && !transcribiendo;
 
   const mandar = async () => {
     setAviso(''); setEnviando(true);
     try {
-      const r = await editar.mandar({ guion, estilo, marca, notas, crudos: usoCrudo ? crudos : [], usoCrudo: usoCrudo || undefined, motion, motionResto, estilosMotion, voz: recursos.voz || undefined, vozNota: recursos.voz ? recursos.vozNota || undefined : undefined, avatar: recursos.avatar || undefined, stock: recursos.stock, musica: recursos.musica || undefined, indicaciones: indicaciones.filter((m) => !m.cargando).map(({ texto, audio }) => ({ texto, audio })) });
-      setEnviado({ ...nombres, crudo: usoCrudo ? crudos.length : 0 });
-      setGuion(null); setEstilo(null); setMarca(null); setNotas(''); setUsoCrudo(''); setCrudos([]); setMotion([]); setMotionResto('proponer'); setIndicaciones([]); setEstilosMotion([]); setRecursos({});
+      const r = await editar.mandar({ ...(esVideo ? { camino, crudos: video.archivos, tituloVideo: video.titulo, guionVideo: video.guion } : { guion, presenta: presenta || undefined, crudos: usoCrudo ? crudos : [], usoCrudo: usoCrudo || undefined }), estilo, marca, notas, motion, motionResto, estilosMotion, voz: recursos.voz || undefined, vozNota: recursos.voz ? recursos.vozNota || undefined : undefined, avatar: recursos.avatar || undefined, stock: recursos.stock, musica: recursos.musica || undefined, indicaciones: indicaciones.filter((m) => !m.cargando).map(({ texto, audio }) => ({ texto, audio })) });
+      setEnviado({ ...nombres, ...(esVideo ? { guion: r.guion.titulo } : {}), crudo: !esVideo && usoCrudo ? crudos.length : 0 });
+      window.dispatchEvent(new Event('sala:trabajo'));
+      setGuion(null); setEstilo(null); setMarca(null); setNotas(''); setUsoCrudo(''); setCrudos([]); setMotion([]); setMotionResto('proponer'); setIndicaciones([]); setEstilosMotion([]); setRecursos({}); setVideo({ archivos: [], titulo: '', guion: '' }); setPresenta(''); setCamino('');
       await cargarGuiones();
       return r;
     } catch (e) { setAviso(e.message); } finally { setEnviando(false); }
   };
 
   const borrar = async (id) => {
-    if (!confirm('¿Borrar este guion de la bandeja?')) return;
+    if (!confirm('¿Borrar este guion?')) return;
     await editar.borrarGuion(id);
     setGuion(null);
     cargarGuiones();
@@ -357,10 +355,10 @@ export default function Editar({ onVerTablero }) {
   useEffect(() => {
     if (guiones && guion && !guiones.some((g) => g.id === guion && g.estado === 'sin-asignar')) { setGuion(null); setMotion([]); }
   }, [guiones, guion]);
-  const hayBorrador = Boolean(guion || estilo || marcaElegida || estilosMotion.length || usoCrudo || motion.length || indicaciones.length
+  const hayBorrador = Boolean(guion || video.archivos.length || video.titulo || estilo || marcaElegida || estilosMotion.length || usoCrudo || motion.length || indicaciones.length
     || localStorage.getItem('sala-edicion:editar:textoGuion')?.length > 2);
   const empezarDeCero = () => {
-    if (!confirm('¿Borrar todo lo cargado en Editar (guion pegado, elecciones, crudo, motion e indicaciones)?')) return;
+    if (!confirm('¿Borrar todo lo cargado en Editar (guion, video, elecciones e indicaciones)?')) return;
     borrarBorrador();
     location.reload();
   };
@@ -373,7 +371,7 @@ export default function Editar({ onVerTablero }) {
       <div className="pagina-titulo entrada">
         <div>
           <h1>Editar</h1>
-          <p>Cargá el guion, elegí el estilo y la marca. El agente editor arma el video con el brand book y las reglas del cliente.</p>
+          <p>Escribí un guion o subí tu video, elegí el estilo y la marca, y Claude lo edita.</p>
         </div>
         {hayBorrador && (
           <div className="borrador-editar">
@@ -386,33 +384,39 @@ export default function Editar({ onVerTablero }) {
       {enviado && (
         <div className="card enviado entrada">
           <Check size={18} strokeWidth={2.25} />
-          <span><strong>{enviado.guion}</strong> se mandó a edición · {enviado.estilo} · {enviado.marca}{enviado.crudo ? ` · con ${enviado.crudo} ${enviado.crudo === 1 ? 'crudo' : 'crudos'}` : ''}. Cuando esté listo aparece en Revisar.</span>
+          <span><strong>{enviado.guion}</strong> se mandó a edición · {enviado.estilo} · {enviado.marca}{enviado.crudo ? ` · con ${enviado.crudo} ${enviado.crudo === 1 ? 'toma tuya' : 'tomas tuyas'}` : ''}. Claude empieza solo: mirá el avance en «Cola del editor». Cuando esté listo aparece en Revisar.</span>
           <button className="btn-ghost chico" onClick={() => setEnviado(null)}>Listo</button>
         </div>
       )}
 
+      <ElegirCamino camino={camino} onCamino={setCamino} />
+
+      {camino && <>
       <div className="pasos">
-        <PasoGuion guiones={guiones} elegido={guion} onElegir={(id) => { setGuion(id); setMotion([]); }} onCreado={(g) => { setGuiones((l) => [g, ...l]); setGuion(g.id); }} onBorrar={borrar} />
+        {esVideo ? <PasoVideo video={video} onVideo={setVideo} /> : <PasoGuion presenta={presenta} onPresenta={setPresenta} guiones={guiones} elegido={guion} onElegir={(id) => { setGuion(id); setMotion([]); }} onCreado={(g) => { setGuiones((l) => [g, ...l]); setGuion(g.id); }} onBorrar={borrar} />}
         <PasoEstilo estilos={estilos} elegido={estilo} onElegir={setEstilo} recursosMotion={recursosMotion} estilosMotion={estilosMotion} onEstilosMotion={setEstilosMotion} />
         <PasoMarca marcas={marcas} reglas={reglas} elegido={marca} onElegir={(id) => { if (id !== marca) setRecursos({}); setMarca(id); }} />
       </div>
 
-      <PasoRecursos marca={marca === SIN_MARCA.id ? SIN_MARCA : marcas.find((m) => m.id === marca)} valor={recursos} onValor={setRecursos} />
+      <PasoRecursos marca={marca === SIN_MARCA.id ? SIN_MARCA : marcas.find((m) => m.id === marca)} valor={recursos} onValor={setRecursos} filmado={esVideo} sinAvatar={presenta === 'motion'} />
 
       <Indicaciones lista={indicaciones} onLista={setIndicaciones} />
 
-      <PasoMotion textoGuion={guiones.find((g) => g.id === guion)?.texto || ''} asignados={motion} onAsignados={setMotion} resto={motionResto} onResto={setMotionResto} />
+      {(!esVideo || video.guion.trim()) && <PasoMotion textoGuion={esVideo ? video.guion : guiones.find((g) => g.id === guion)?.texto || ''} asignados={motion} onAsignados={setMotion} resto={motionResto} onResto={setMotionResto} />}
 
-      <PasoCrudo uso={usoCrudo} onUso={(k) => { setUsoCrudo(k); if (!k) setCrudos([]); }} crudos={crudos} onCrudos={setCrudos} />
+      {!esVideo && <PasoCrudo uso={usoCrudo} onUso={(k) => { setUsoCrudo(k); if (!k) setCrudos([]); }} crudos={crudos} onCrudos={setCrudos} />}
 
       <div className="card mandar entrada" style={{ '--retraso': '120ms' }}>
         <div className="mandar-resumen">
-          <span className={`chip ${guion ? 'azul' : ''}`}><span className="punto" />{nombres.guion || 'Falta el guion'}</span>
+          {esVideo
+            ? <span className={`chip ${video.archivos.length ? 'azul' : ''}`}><span className="punto" />{video.archivos.length ? `Mi video: ${video.titulo || video.archivos[0].split('/').pop()}` : 'Falta elegir tu video'}</span>
+            : <span className={`chip ${guion ? 'azul' : ''}`}><span className="punto" />{nombres.guion || 'Falta el guion'}</span>}
+          {!esVideo && presenta && <span className="chip azul"><span className="punto" />{PRESENTA.find(([k]) => k === presenta)[1]}</span>}
           {(estilo || !estilosMotion.length) && <span className={`chip ${estilo ? 'azul' : ''}`}><span className="punto" />{nombres.estilo || 'Falta el estilo'}</span>}
           <span className={`chip ${marca ? 'azul' : ''}`}><span className="punto" />{nombres.marca || 'Falta la marca'}</span>
           {estilosMotion.length > 0 && <span className="chip azul"><span className="punto" />Motion: {estilosMotion.join(' · ')}</span>}
           {motion.length > 0 && <span className="chip azul"><span className="punto" />{motion.length} {motion.length === 1 ? 'frase' : 'frases'} con motion</span>}
-          {usoCrudo && <span className={`chip ${crudos.length ? 'azul' : ''}`}><span className="punto" />{crudos.length ? `${crudos.length} ${crudos.length === 1 ? 'crudo' : 'crudos'} · ${usoCrudo === 'continua' ? 'toma continua' : 'partes'}` : 'Falta elegir el crudo'}</span>}
+          {!esVideo && usoCrudo && <span className={`chip ${crudos.length ? 'azul' : ''}`}><span className="punto" />{crudos.length ? `${crudos.length} ${crudos.length === 1 ? 'toma tuya' : 'tomas tuyas'}` : 'Falta elegir las tomas'}</span>}
           {(recursos.voz || recursos.avatar || recursos.stock || recursos.musica) && <span className="chip azul"><span className="punto" />{[recursos.voz && 'voz', recursos.avatar && 'avatar', recursos.stock && 'stock', recursos.musica && 'música'].filter(Boolean).join(', ')} de este video</span>}
           {indicaciones.length > 0 && <span className="chip azul"><span className="punto" />{indicaciones.length} {indicaciones.length === 1 ? 'indicación' : 'indicaciones'}</span>}
         </div>
@@ -422,9 +426,11 @@ export default function Editar({ onVerTablero }) {
         </div>
       </div>
 
+      </>}
+
       {enCurso.length > 0 && (
         <section className="en-curso">
-          <h3>Guiones mandados</h3>
+          <h3>Mandados a edición</h3>
           <div className="card lista-en-curso">
             {enCurso.slice(0, 12).map((g) => {
               const [texto, tono] = ESTADO[g.estado];

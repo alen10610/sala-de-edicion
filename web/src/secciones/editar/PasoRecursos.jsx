@@ -11,7 +11,7 @@ const nombre = (r) => (r ? r.split('/').pop() : '');
 
 // Voz, avatar, stock y música de ESTE video. Arranca con lo que definió la marca (Marcas → Preferencias / Archivos);
 // lo que se elige acá cambia solo este pedido, no la marca.
-export default function PasoRecursos({ marca, valor, onValor }) {
+export default function PasoRecursos({ marca, valor, onValor, filmado = false, sinAvatar = false }) {
   const [cat, setCat] = useState(null);
   const [abierto, setAbierto] = useState(null); // 'voz' | 'avatar' | 'stock' | 'drive' | 'musica'
   const [sel, setSel] = useState([]);
@@ -34,8 +34,8 @@ export default function PasoRecursos({ marca, valor, onValor }) {
   if (!marca) {
     return (
       <section className="card paso-crudo paso-recursos entrada">
-        <div className="paso-cabecera"><span className="paso-numero"><Layers size={14} /></span><h2>Voz, avatar, stock y música <span className="opcional">de este video</span></h2></div>
-        <p className="sub">Elegí la marca: se cargan su voz, su avatar, sus carpetas de stock y su música, y acá podés cambiarlos solo para este video.</p>
+        <div className="paso-cabecera"><span className="paso-numero"><Layers size={14} /></span><h2>{filmado ? 'Stock y música' : sinAvatar ? 'Voz, stock y música' : 'Voz, avatar, stock y música'} <span className="opcional">de este video</span></h2></div>
+        <p className="sub">Elegí la marca: se cargan sus preferencias, y acá podés cambiarlas solo para este video.</p>
       </section>
     );
   }
@@ -44,12 +44,13 @@ export default function PasoRecursos({ marca, valor, onValor }) {
     <section className={`card paso-crudo paso-recursos entrada ${propio ? 'hecho' : ''}`}>
       <div className="paso-cabecera">
         <span className="paso-numero">{propio ? <Check size={15} strokeWidth={2.5} /> : <Layers size={14} />}</span>
-        <h2>Voz, avatar, stock y música <span className="opcional">de este video</span></h2>
+        <h2>{filmado ? 'Stock y música' : sinAvatar ? 'Voz, stock y música' : 'Voz, avatar, stock y música'} <span className="opcional">de este video</span></h2>
       </div>
-      <p className="sub">{marca.id === 'estilo' ? 'Sin marca elegida: si no cambiás nada, el editor elige voz, avatar y música.' : <>Viene lo de la marca <strong>{marca.nombre}</strong>. Lo que cambies acá vale solo para este video.</>}</p>
+      <p className="sub">{marca.id === 'estilo' ? 'Sin marca elegida: si no cambiás nada, los elige el editor.' : <>Viene lo de la marca <strong>{marca.nombre}</strong>. Lo que cambies acá vale solo para este video.</>}</p>
 
       <div className="recursos-filas">
-        {/* Voz de ElevenLabs */}
+        {/* Voz de ElevenLabs (con un video filmado, la voz es la de la persona) */}
+        {!filmado && <>
         <div className="pozo recurso-fila">
           <Mic size={18} />
           <div className="fila-texto">
@@ -70,7 +71,10 @@ export default function PasoRecursos({ marca, valor, onValor }) {
             </>
           : <span className="sub">Cargando voces…</span>)}
 
+        </>}
+
         {/* Avatar */}
+        {!filmado && !sinAvatar && <>
         <div className="pozo recurso-fila">
           <UserRound size={18} />
           <div className="fila-texto">
@@ -86,6 +90,8 @@ export default function PasoRecursos({ marca, valor, onValor }) {
         {abierto === 'avatar' && (cat
           ? <AvataresHeygen avatares={cat.avatares.avatares} valor={avatarId} onChange={(id) => { cambiar('avatar', id === p.avatarHeygen ? '' : id); setAbierto(null); }} onCatalogo={(lista) => setCat((c) => ({ ...c, avatares: { ...c.avatares, avatares: lista } }))} />
           : <span className="sub">Cargando avatares…</span>)}
+
+        </>}
 
         {/* Stock */}
         <div className="pozo recurso-fila">
@@ -123,7 +129,7 @@ export default function PasoRecursos({ marca, valor, onValor }) {
           <Music size={18} />
           <div className="fila-texto">
             <span className="fila-titulo">Música</span>
-            <span className="fila-sub">{valor.musica ? <>{nombre(valor.musica)} · elegida para este video</> : p.musica ? `${p.musica} · la de la marca` : 'La elige el editor (carpeta de música de Alen)'}</span>
+            <span className="fila-sub">{valor.musica ? <>{nombre(valor.musica)} · elegida para este video</> : p.musica ? `${p.musica} · la de la marca` : 'La elige el editor (de tu carpeta de música)'}</span>
           </div>
           {valor.musica && <button className="btn-ghost chico" onClick={() => cambiar('musica', '')}>Volver a la de la marca</button>}
           <button className="btn-ghost chico" onClick={() => abrir('musica')}>{abierto === 'musica' ? 'Cerrar' : 'Elegir tema'}</button>

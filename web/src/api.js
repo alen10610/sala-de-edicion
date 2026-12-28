@@ -16,6 +16,7 @@ async function pedir(url, opciones = {}) {
 
 export const conexiones = {
   claude: () => pedir('/api/conexiones/claude'),
+  codigoClaude: (codigo) => pedir('/api/conexiones/claude-codigo', { method: 'POST', body: { codigo } }),
   conectarClaude: () => pedir('/api/conexiones/claude', { method: 'POST' }),
   herramientas: (forzar) => pedir(`/api/conexiones/herramientas${forzar ? '?forzar=1' : ''}`),
 };
@@ -62,7 +63,9 @@ export const api = {
   cola: () => pedir('/api/cola'),
   responderPreguntas: (id, respuestas) => pedir(`/api/cola/${id}/respuestas`, { method: 'POST', body: { respuestas } }),
   estadoProcesar: () => pedir('/api/cola-procesar'),
-  procesarCola: () => pedir('/api/cola-procesar', { method: 'POST' }),
+  procesarCola: (pedido) => pedir('/api/cola-procesar', { method: 'POST', body: { pedido } }),
+  detenerCola: () => pedir('/api/cola-detener', { method: 'POST' }),
+  ajustarCola: (ajustes) => pedir('/api/cola-ajustes', { method: 'PUT', body: ajustes }),
 };
 
 const json = (metodo, body) => ({ method: metodo, body });

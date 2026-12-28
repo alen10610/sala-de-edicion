@@ -81,7 +81,7 @@ export default function Tablero({ proyecto, estados, onAbrir, onNuevaPieza, onNu
                     <span className="etiqueta">PEDIDO · {MODO_PEDIDO[p.modo] || p.modo}</span>
                     <div className="tarjeta-nombre">{p.nombre}</div>
                     <div className="fila-pedido">
-                      <span>{p.estado === 'pendiente' ? 'Esperando "procesá la cola"' : 'Claude lo está editando'}</span>
+                      <span>{p.estado === 'pendiente' ? 'En la cola del editor' : 'Claude lo está editando'}</span>
                       {p.estado === 'pendiente' && <button onClick={() => cancelar(p.id)}>Cancelar</button>}
                     </div>
                   </div>

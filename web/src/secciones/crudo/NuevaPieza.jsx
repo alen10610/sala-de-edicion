@@ -150,7 +150,7 @@ export default function NuevaPieza({ proyecto, onCerrar }) {
             {aviso && <span className="mensaje-corto error">{aviso}</span>}
             <button className="boton-guardar" disabled={enviando} onClick={crear}>{enviando ? 'Creando…' : 'Crear pedido'}</button>
           </div>
-          <p className="ayuda">El pedido queda en la cola. Cuando quieras, decile a Claude: "procesá la cola".</p>
+          <p className="ayuda">Claude empieza solo cuando mandes el pedido. El avance se ve en «Cola del editor».</p>
         </section>
       </div>
     </main>

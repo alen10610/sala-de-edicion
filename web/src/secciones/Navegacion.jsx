@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Clapperboard, MonitorPlay, Palette, Layers, ScrollText, Sparkles, Users, History, Plug, WandSparkles } from 'lucide-react';
 import { api, editar } from '../api.js';
 import ColaEditor from './cola/ColaEditor.jsx';
+import { useTrabajo } from './cola/Trabajo.jsx';
 import BotonTema from '../BotonTema.jsx';
 import Avisos from './conexiones/Avisos.jsx';
 import { useNovedades } from './versiones/Novedades.jsx';
@@ -50,6 +51,9 @@ export default function Navegacion({ vista, onVista }) {
   const [preguntas, setPreguntas] = useState(0);
   const [colaAbierta, setColaAbierta] = useState(false);
   const nueva = useNovedades();
+  const { trabajo } = useTrabajo();
+  const enCurso = trabajo.pedidos.find((p) => p.id === trabajo.trabajando);
+  const conFalla = trabajo.pedidos.some((p) => p.cola === 'pendiente' && p.estado === 'fallo');
 
   useEffect(() => {
     const actualizar = () => {
@@ -87,7 +91,7 @@ export default function Navegacion({ vista, onVista }) {
           ))}
         </nav>
         <Avisos nueva={nueva} onConexiones={() => onVista('conexiones')} />
-        <button className="riel-pie" onClick={() => setColaAbierta(true)} title="Ver la cola, contestar preguntas del editor y procesarla">
+        <button className="riel-pie" onClick={() => setColaAbierta(true)} title="Ver la cola, contestar preguntas del editor y seguir el avance">
           <span className={`punto ${pendientes || enProceso || preguntas ? 'vivo' : ''}`} />
           <div>
             <strong>Cola del editor</strong>
@@ -95,6 +99,8 @@ export default function Navegacion({ vista, onVista }) {
               {pendientes} {pendientes === 1 ? 'pendiente' : 'pendientes'}
               {enProceso > 0 && ` · ${enProceso} editándose`}
             </div>
+            {enCurso && <span className="trabajo-paso">{enCurso.paso}</span>}
+            {!enCurso && conFalla && <span className="preguntas-aviso">Un pedido necesita que lo mires</span>}
             {preguntas > 0 && <span className="preguntas-aviso">{preguntas === 1 ? '1 pedido con preguntas para vos' : `${preguntas} pedidos con preguntas para vos`}</span>}
           </div>
         </button>

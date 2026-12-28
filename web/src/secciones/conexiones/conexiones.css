@@ -31,3 +31,7 @@
 .novedades h3 { margin: 0 0 8px; font-size: 14px; }
 .novedades ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5; }
 .conexion-acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.conexion-codigo { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 8px; }
+.conexion-codigo label { display: flex; flex-direction: column; gap: 6px; }
+.conexion-codigo input { min-width: 260px; padding: 9px 12px; border: 1px solid var(--borde); border-radius: 12px; background: var(--pozo); color: var(--texto); font: inherit; }

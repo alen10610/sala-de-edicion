@@ -80,7 +80,7 @@ export default function PrimerArranque({ onListo }) {
             ))}
           </ul>
         )}
-        <p className="arranque-nota">ElevenLabs, HeyGen, Magnific y Meshy se conectan dentro de tu Claude (Configuración → Conectores), con tus cuentas. La Sala no guarda claves.</p>
+        <p className="arranque-nota">ElevenLabs, HeyGen, Magnific y Higgsfield se conectan dentro de tu Claude (Configuración → Conectores), con tus cuentas. La Sala no guarda claves.</p>
       </section>
 
       <form onSubmit={guardar}>

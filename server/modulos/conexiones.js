@@ -15,11 +15,13 @@ const DESTINO = path.join(os.homedir(), '.claude', 'skills');
 
 // «reconoce» mira el nombre y la dirección del conector, porque cada persona le puede cambiar el nombre.
 const HERRAMIENTAS = [
-  { id: 'heygen', nombre: 'HeyGen', para: 'Avatares que hablan', reconoce: /heygen/i, ignora: /hyperframes/i, buscar: 'HeyGen' },
+  { id: 'heygen', nombre: 'HeyGen', para: 'Avatares que hablan e imágenes (Nano Banana)', reconoce: /heygen/i, ignora: /hyperframes/i, buscar: 'HeyGen' },
   { id: 'elevenlabs', nombre: 'ElevenLabs', para: 'Voz en off', reconoce: /elevenlabs/i, buscar: 'ElevenLabs' },
-  { id: 'magnific', nombre: 'Magnific (Freepik)', para: 'Imágenes para cada video', reconoce: /magnific|freepik/i, buscar: 'Magnific' },
-  { id: 'meshy', nombre: 'Meshy', para: 'Imágenes y objetos 3D', reconoce: /meshy/i, url: 'https://mcp.meshy.ai/mcp' },
+  { id: 'magnific', nombre: 'Magnific (Freepik)', para: 'Imágenes; tiene cupo gratis por día', reconoce: /magnific|freepik/i, buscar: 'Magnific' },
+  { id: 'higgsfield', nombre: 'Higgsfield', para: 'Imágenes (Nano Banana) y tomas de video con IA', reconoce: /higgsfield/i, buscar: 'Higgsfield' },
+  { id: 'artlist', nombre: 'Artlist', para: 'Música, efectos y tomas de stock con licencia', reconoce: /artlist/i, buscar: 'Artlist' },
   { id: 'drive', nombre: 'Google Drive', para: 'Traer material de las marcas', reconoce: /google drive|drivemcp/i, buscar: 'Google Drive' },
+  { id: 'canva', nombre: 'Canva', para: 'Traer logos y diseños que ya tenés en Canva', reconoce: /canva\b/i, ignora: /zoom/i, buscar: 'Canva' },
 ];
 
 function correr(args, limite = 60_000) {

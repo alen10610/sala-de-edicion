@@ -6,7 +6,7 @@ La Sala es gratis. Las cuentas de Claude y de las herramientas de IA que quieras
 
 - Una PC con **Windows 10 u 11** (en Mac todavía no funciona), con internet y varios GB libres.
 - Una cuenta de **Claude con un plan que incluya Claude Code**.
-- Para voces, avatares e imágenes: tus cuentas de ElevenLabs, HeyGen, Magnific o Meshy. Cada generación usa tus créditos.
+- Para voces, avatares e imágenes: tus cuentas de ElevenLabs, HeyGen, Magnific o Higgsfield. Cada generación usa tus créditos.
 - Los videos se arman con **Remotion**, gratis para personas y equipos chicos. Si tu empresa es más grande, revisá su licencia: https://www.remotion.dev/license
 
 ## 1. Descargar y descomprimir

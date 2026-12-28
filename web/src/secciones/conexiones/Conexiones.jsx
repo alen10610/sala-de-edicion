@@ -96,7 +96,7 @@ export default function Conexiones() {
             ))}
           </ul>
         )}
-        <p className="conexion-nota">Todas son opcionales: conectá solo las que uses. La Sala no guarda tus claves.</p>
+        <p className="conexion-nota">Todas son opcionales: conectá solo las que uses. Para las imágenes, Claude usa la mejor que tengas conectada y con créditos; si una falta, pasa a la siguiente. La Sala no guarda tus claves.</p>
         <a className="btn-ghost conexion-link" href={CONECTORES} target="_blank" rel="noreferrer">Abrir los conectores de Claude <ExternalLink size={14} /></a>
       </section>
     </div>

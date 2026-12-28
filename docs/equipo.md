@@ -9,7 +9,7 @@ Con el modo equipo, varias personas trabajan sobre los mismos clientes. Cada una
 - **Rutas:** lo que está dentro de la carpeta del equipo se guarda como `{EQUIPO}/...` y cada PC lo arma con su propia ruta. No importa que en una PC sea `G:/Mi unidad/SALA EQUIPO` y en otra `H:/Mi unidad/SALA EQUIPO`.
 - **Si dos personas cambian lo mismo a la vez:** queda el cambio que llegó primero. El otro se guarda en `datos/respaldos/conflictos/` y la sección Equipo muestra el aviso.
 - **Lo que no se comparte:** las carpetas de trabajo y música de cada PC, los programas, la sesión y las miniaturas.
-- **Cuentas de IA:** cada uno conecta en su Claude las cuentas que use (ElevenLabs, HeyGen, Magnific, Meshy). Pueden ser las mismas del dueño o las de cada uno.
+- **Cuentas de IA:** cada uno conecta en su Claude las cuentas que use (ElevenLabs, HeyGen, Magnific, Higgsfield). Pueden ser las mismas del dueño o las de cada uno.
 
 ## Dueño del equipo (una sola vez)
 

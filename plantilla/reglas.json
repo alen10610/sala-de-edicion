@@ -158,6 +158,16 @@
       "activa": true,
       "origen": "Reglas generales de la Sala",
       "texto": "Zona segura de anuncios (todas las ediciones, porque el 90 % del contenido va a anuncios): subtítulos, listas, títulos y cualquier texto siempre entre y=270 e y=1250 en 1080x1920 (14 % de arriba y 35 % de abajo libres, ahí van el perfil, el texto del anuncio y el botón). Nada importante a la derecha de x=960. Se controla con scripts/revisar_video.py antes de entregar."
+    },
+    {
+      "id": "img-orden",
+      "alcance": {
+        "tipo": "general"
+      },
+      "activa": true,
+      "origen": "Reglas generales de la Sala",
+      "texto": "Generar imágenes con IA, orden por calidad (todos los estilos): 1) Nano Banana 3 en HeyGen; 2) Nano Banana 3 en Higgsfield; 3) Magnific, con el mejor modelo que incluya el plan (Nano Banana 3 si es pago; el cupo diario si es gratis); 4) Hugging Face (FLUX), gratis. Se usa la primera que esté conectada y con saldo. Si no está conectada, no tiene créditos o falla dos veces, se pasa sola a la siguiente, sin frenar el video. Mirar el saldo antes de empezar: si HeyGen también hace la voz o el avatar de ese video, reservar esos créditos y generar las imágenes con la siguiente. Todas las imágenes de un mismo video salen de la misma herramienta, salvo que se corte a mitad de camino, y siempre con la receta del estilo. Si la receta edita sobre una imagen de referencia, el reemplazo tiene que aceptar referencias. Si ninguna sirve, dejar una pregunta en el pedido.",
+      "tema": "imagen"
     }
   ],
   "descartadas": []

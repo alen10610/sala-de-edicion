@@ -31,9 +31,18 @@ Las carpetas de esta PC están en `datos/config.json` → `carpetas` (`trabajo`,
 - **Efectos y música:** el paquete no trae sonidos. Se usan los de `motor/public/anuncios/comun/sfx/` y la carpeta de música de la instalación (`carpetas.musica`). Si faltan, avisar en una pregunta del pedido.
 - **Recursos visuales por guion:** el estilo pone la línea (composición, movimiento, tratamiento, colores de la marca); el guion pone el contenido. Cada pieza arma su propio kit: primero material real de la marca (sus carpetas de stock), si falta se genera con IA siguiendo la «Receta de recursos» de la ficha. Anotar cada recurso en `recursos.json` de la pieza (`{frase, concepto, tipo, prompt, archivo, origen}`).
 
+## Imágenes con IA: qué herramienta usar
+
+Generar imágenes con IA, orden por calidad (todos los estilos): 1) Nano Banana 3 en HeyGen; 2) Nano Banana 3 en Higgsfield; 3) Magnific, con el mejor modelo que incluya el plan (Nano Banana 3 si es pago; el cupo diario si es gratis); 4) Hugging Face (FLUX), gratis. Se usa la primera que esté conectada y con saldo. Si no está conectada, no tiene créditos o falla dos veces, se pasa sola a la siguiente, sin frenar el video. Mirar el saldo antes de empezar: si HeyGen también hace la voz o el avatar de ese video, reservar esos créditos y generar las imágenes con la siguiente. Todas las imágenes de un mismo video salen de la misma herramienta, salvo que se corte a mitad de camino, y siempre con la receta del estilo. Si la receta edita sobre una imagen de referencia, el reemplazo tiene que aceptar referencias. Si ninguna sirve, dejar una pregunta en el pedido.
+
+En `recursos.json` anotar en cada recurso `herramienta` (cuál se usó) y, si se cambió, por qué. Al terminar, decir en la nota de la versión con qué se generaron las imágenes. Si la persona cambió esta regla en Sala → Reglas, manda la suya.
+
 ## Herramientas externas (conectores de Claude, con la cuenta de cada uno)
 
-Voz (ElevenLabs), avatar (HeyGen) e imágenes (Magnific, Meshy) se usan con los conectores de Claude. Ver `docs/conectores.md`.
+Voz (ElevenLabs), avatar (HeyGen), imágenes (ver arriba) y tomas de video con IA (Higgsfield) se usan con los conectores de Claude. Usar solo los que la persona tenga conectados. Ver `docs/conectores.md`.
+- Higgsfield: para tomas o imágenes que falten en el material real; ver el costo antes de generar.
+- Artlist: música, efectos y stock con licencia, cuando la persona no puso archivos propios.
+- Canva: para traer logos y diseños que la persona ya tiene; no para armar el video.
 - HeyGen: mandar siempre el motor de voz explícito (`voiceSettings.engine_settings`), nunca dejarlo sin indicar.
 - ElevenLabs: modelo `eleven_v4`.
 - Todo texto visible en imágenes o videos generados: en español real y legible; si no hace falta texto, pedir que no haya ninguno.

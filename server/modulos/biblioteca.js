@@ -300,6 +300,7 @@ export const HERRAMIENTAS = [
   { id: 'remotion', nombre: 'Remotion', tipo: 'Armado', detalle: 'Motion, placas, subtítulos y render del video.' },
   { id: 'heygen', nombre: 'HeyGen', tipo: 'Avatar', detalle: 'Avatar que habla. Motor de voz siempre explícito (HeyGen Voice).' },
   { id: 'elevenlabs', nombre: 'ElevenLabs', tipo: 'Voz', detalle: 'Voz en off. Siempre eleven_v4.' },
+  { id: 'imagenes', nombre: 'Imágenes con IA', tipo: 'Imagen IA', detalle: 'Nano Banana en HeyGen o Higgsfield; si no hay, Magnific o Hugging Face (orden en Reglas).' },
   { id: 'higgsfield', nombre: 'Higgsfield', tipo: 'Video IA', detalle: 'Tomas generadas con IA.' },
   { id: 'magnific', nombre: 'Magnific', tipo: 'Imagen IA', detalle: 'Imágenes generadas, escalado y stock de Freepik.' },
   { id: 'flow', nombre: 'Flow (Veo)', tipo: 'Video IA', detalle: 'Tomas generadas con Veo.' },

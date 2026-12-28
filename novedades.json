@@ -5,7 +5,7 @@
   },
   {
     "id": "2026-12-herramientas",
-    "texto": "Panel de herramientas: te muestra si HeyGen, ElevenLabs, Magnific, Meshy y Google Drive están conectados en tu Claude."
+    "texto": "Panel de herramientas: te muestra si HeyGen, ElevenLabs, Magnific, Higgsfield y Google Drive están conectados en tu Claude."
   },
   {
     "id": "2026-12-actualizaciones",
@@ -54,5 +54,13 @@
   {
     "id": "2026-12-mi-video-grabado",
     "texto": "En Editar, «Mi video grabado» está al lado de Avatar y Motion graphics: cargás el crudo y sale transcripto, subtitulado y editado."
+  },
+  {
+    "id": "2026-12-higgsfield-canva",
+    "texto": "Conexiones: se suman Higgsfield (imágenes y tomas de video con IA), Artlist (música y stock con licencia) y Canva (tus logos y diseños)."
+  },
+  {
+    "id": "2026-12-orden-imagenes",
+    "texto": "Imágenes con IA: Claude usa la mejor herramienta que tengas conectada (Nano Banana en HeyGen o Higgsfield, después Magnific) y pasa sola a la siguiente si falta o no tiene créditos."
   }
 ]

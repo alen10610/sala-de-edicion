@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Clapperboard, MonitorPlay, Palette, Layers, ScrollText, Sparkles, Users, History, Plug, WandSparkles } from 'lucide-react';
 import { api, editar } from '../api.js';
 import ColaEditor from './cola/ColaEditor.jsx';
-import { useTrabajo } from './cola/Trabajo.jsx';
+import { BarraAvance, useTrabajo } from './cola/Trabajo.jsx';
 import BotonTema from '../BotonTema.jsx';
 import Avisos from './conexiones/Avisos.jsx';
 import { useNovedades } from './versiones/Novedades.jsx';
@@ -100,6 +100,7 @@ export default function Navegacion({ vista, onVista }) {
               {enProceso > 0 && ` · ${enProceso} editándose`}
             </div>
             {enCurso && <span className="trabajo-paso">{enCurso.paso}</span>}
+            {enCurso && <BarraAvance p={enCurso} compacta />}
             {!enCurso && conFalla && <span className="preguntas-aviso">Un pedido necesita que lo mires</span>}
             {preguntas > 0 && <span className="preguntas-aviso">{preguntas === 1 ? '1 pedido con preguntas para vos' : `${preguntas} pedidos con preguntas para vos`}</span>}
           </div>

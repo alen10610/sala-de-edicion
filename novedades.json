@@ -62,5 +62,9 @@
   {
     "id": "2026-12-orden-imagenes",
     "texto": "Imágenes con IA: Claude usa la mejor herramienta que tengas conectada (Nano Banana en HeyGen o Higgsfield, después Magnific) y pasa sola a la siguiente si falta o no tiene créditos."
+  },
+  {
+    "id": "2026-12-barra-avance",
+    "texto": "Barra de progreso en cada video que se está editando, con el porcentaje y un estimado de cuánto falta."
   }
 ]

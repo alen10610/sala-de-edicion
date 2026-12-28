@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api, crudo, entregas, urlMiniatura } from '../api.js';
+import { BarraAvance, useTrabajo } from './cola/Trabajo.jsx';
 
 const MODO_PEDIDO = { corta: 'Pieza corta', variantes: 'Variantes de hooks', mentoria: 'Mentoría larga', guion: 'Desde guion', fragmentos: 'Fragmentos de la semana', carrusel: 'Carrusel' };
 
@@ -16,6 +17,10 @@ export default function Tablero({ proyecto, estados, onAbrir, onNuevaPieza, onNu
   const [serie, setSerie] = useState('Todas');
   const [error, setError] = useState('');
   const [pedidos, setPedidos] = useState([]);
+  const { trabajo } = useTrabajo();
+  const avanceDe = (id) => trabajo.pedidos.find((p) => p.id === id);
+  // Correcciones y pruebas de una pieza que ya existe.
+  const cambioDe = (pieza) => trabajo.pedidos.find((p) => p.proyecto === proyecto.id && p.pieza === pieza && p.tipo !== 'crear');
 
   useEffect(() => {
     setPiezas(null);
@@ -84,6 +89,7 @@ export default function Tablero({ proyecto, estados, onAbrir, onNuevaPieza, onNu
                       <span>{p.estado === 'pendiente' ? 'En la cola del editor' : 'Claude lo está editando'}</span>
                       {p.estado === 'pendiente' && <button onClick={() => cancelar(p.id)}>Cancelar</button>}
                     </div>
+                    {avanceDe(p.id) && <BarraAvance p={avanceDe(p.id)} />}
                   </div>
                 ))}
                 {enEstado.map((p) => {
@@ -102,6 +108,7 @@ export default function Tablero({ proyecto, estados, onAbrir, onNuevaPieza, onNu
                           {p.estilo && <span>{p.estilo}</span>}
                           {p.comentarios > 0 && <span>{p.comentarios} coment.</span>}
                         </div>
+                        {cambioDe(p.id) && <BarraAvance p={cambioDe(p.id)} />}
                         {ultima && (p.estado === 'Aprobado' || p.estado === 'Entregado') && (
                           // span y no button: la tarjeta entera ya es un botón (abre el visor).
                           <span

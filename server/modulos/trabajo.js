@@ -11,13 +11,14 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { alAgregar, guardarCola, leerCola } from './cola.js';
 import { carpetasConfig, leerConfig } from './proyectos.js';
+import { INSTRUCCION, anotar, leerMarca, pausar, recordar, resumir } from './avance.js';
 import { DATOS, PUBLICA, PUERTO, RAIZ_SALA, enDatos } from './ajustes.js';
 
 const RUTA = enDatos('trabajo.json');
 const ESPERA = 6000; // al agregar un pedido, un margen para que termine de cargarse (p. ej. las capturas)
 const MAX_CORTES = 3;
 
-let datos = { solo: true, frenada: '', pedidos: {} };
+let datos = { solo: true, frenada: '', pedidos: {}, historial: [] };
 try { datos = { ...datos, ...JSON.parse(fs.readFileSync(RUTA, 'utf8')) }; } catch { /* primera vez */ }
 const guardar = () => { fs.mkdirSync(DATOS, { recursive: true }); fs.writeFileSync(RUTA, JSON.stringify(datos, null, 2), 'utf8'); };
 
@@ -44,6 +45,7 @@ const nombreDe = (p) => p.nombre || p.pieza || `${p.tipo || 'pedido'} ${p.proyec
 
 function instruccion(p, retoma) {
   const comun = 'Mientras trabajás, antes de cada etapa escribí una sola frase corta, en español y sin palabras técnicas ni rutas, que diga qué estás haciendo: la persona la ve en el panel. '
+    + INSTRUCCION
     + `Si te falta algo que solo la persona puede resolver, dejalo como pregunta con POST http://localhost:${PUERTO}/api/cola/${p.id}/preguntas y terminá: cuando conteste, se retoma esta misma conversación. `
     + 'No abras ventanas ni programas en su pantalla. No termines hasta que el trabajo esté completo (esperá los renders) y el pedido quede en "hecho" o con preguntas. '
     + 'Si algo te impide seguir, no lo esquives: explicá en una frase simple qué falta.';
@@ -99,7 +101,12 @@ function correr(p) {
       if (e.session_id && t.sesion !== e.session_id) { t.sesion = e.session_id; guardar(); }
       if (e.type === 'assistant' && !e.parent_tool_use_id) {
         const texto = (e.message?.content || []).filter((c) => c.type === 'text').map((c) => c.text.trim()).filter(Boolean).pop();
-        if (texto) { t.paso = texto.replace(/[*`#]/g, '').replace(/\s+/g, ' ').slice(0, 280); guardar(); }
+        if (texto) {
+          const { texto: frase, marca } = leerMarca(texto.replace(/[*`#]/g, ''));
+          if (frase) t.paso = frase.slice(0, 280);
+          anotar(t, marca);
+          guardar();
+        }
       } else if (e.type === 'system' && e.subtype === 'permission_denied') frenadas.push(String(e.tool_name || ''));
       else if (e.type === 'result') final = e;
     }
@@ -109,10 +116,11 @@ function correr(p) {
     if (cerrado) return;
     cerrado = true;
     actual = null;
+    pausar(t);
     const pedido = leerCola().find((x) => x.id === p.id);
     const texto = [final?.is_error ? final.result || final.subtype : '', (final?.errors || []).join(' '), final ? '' : errores, errorArranque || ''].join(' ');
     if (t.estado === 'fila') { /* contestaron las preguntas antes de que terminara: ya está en la fila */ }
-    else if (!pedido || pedido.estado === 'hecho') t.estado = 'listo';
+    else if (!pedido || pedido.estado === 'hecho') { t.estado = 'listo'; if (pedido) recordar(datos.historial, pedido, t); }
     else if (pedido.estado === 'esperando-respuesta') t.estado = 'preguntas';
     else {
       cambiarEnCola(p.id, 'pendiente');
@@ -120,7 +128,7 @@ function correr(p) {
       else if (/no conversation found/i.test(texto) && t.sesion) Object.assign(t, { estado: 'fila', sesion: '' }); // la sesión vieja ya no está: empieza de nuevo
       else {
         const f = fallo(texto);
-        const dicho = !final?.is_error && final?.result ? String(final.result).replace(/[*`#]/g, '').replace(/\s+/g, ' ').slice(0, 400) : '';
+        const dicho = !final?.is_error && final?.result ? leerMarca(String(final.result)).texto.replace(/[*`#]/g, '').replace(/\s+/g, ' ').slice(0, 400) : '';
         Object.assign(t, { estado: 'fallo', mensaje: f?.mensaje || dicho || 'Claude no pudo terminar este pedido. Tocá «Seguir» para que lo intente de nuevo.',
           detalle: [texto.trim(), frenadas.length ? `Acciones frenadas por seguridad: ${frenadas.join(', ')}` : ''].filter(Boolean).join('\n').slice(0, 2000) });
         if (f?.frena) datos.frenada = f.mensaje;
@@ -195,7 +203,7 @@ export const trabajando = () => !!actual;
 export function estado() {
   const pedidos = leerCola().filter((p) => p.estado !== 'hecho').map((p) => {
     const t = datos.pedidos[p.id] || {};
-    return { id: p.id, nombre: nombreDe(p), tipo: p.tipo, marca: p.marca || null, cola: p.estado, estado: t.estado || null, paso: t.paso || '', mensaje: t.mensaje || '', detalle: t.detalle || '', inicio: t.inicio || null };
+    return { id: p.id, nombre: nombreDe(p), tipo: p.tipo, marca: p.marca || null, proyecto: p.proyecto || null, pieza: p.pieza || null, avance: resumir(p, t, datos.historial), cola: p.estado, estado: t.estado || null, paso: t.paso || '', mensaje: t.mensaje || '', detalle: t.detalle || '', inicio: t.inicio || null };
   });
   return { disponible: !!ejecutableClaude(), solo: datos.solo, frenada: datos.frenada, trabajando: actual?.id || null, pedidos };
 }

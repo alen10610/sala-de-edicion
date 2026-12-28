@@ -1,14 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { Clapperboard, MonitorPlay, Palette, Layers, ScrollText, Sparkles, Users, History, Plug } from 'lucide-react';
+import { Clapperboard, MonitorPlay, Palette, Layers, ScrollText, Sparkles, Users, History, Plug, WandSparkles } from 'lucide-react';
 import { api, editar } from '../api.js';
 import ColaEditor from './cola/ColaEditor.jsx';
+import BotonTema from '../BotonTema.jsx';
 import Avisos from './conexiones/Avisos.jsx';
+import { useNovedades } from './versiones/Novedades.jsx';
 
 export const SECCIONES = [
   { id: 'editar', texto: 'Editar', icono: Clapperboard, ayuda: 'Guion + estilo + marca' },
   { id: 'revisar', texto: 'Revisar', icono: MonitorPlay, ayuda: 'Videos para ver y aprobar' },
   { id: 'marcas', texto: 'Marcas', icono: Palette, ayuda: 'Brand book y reglas de cada cliente' },
   { id: 'estilos', texto: 'Estilos', icono: Layers, ayuda: 'Catálogo de estilos de edición' },
+  { id: 'creador', texto: 'Creador de estilos', icono: WandSparkles, ayuda: 'Creá tus propios estilos' },
   { id: 'motion', texto: 'Motion', icono: Sparkles, ayuda: 'Recursos de motion para cada guion' },
   { id: 'reglas', texto: 'Reglas', icono: ScrollText, ayuda: 'Reglas generales de la app' },
   { id: 'conexiones', texto: 'Conexiones', icono: Plug, ayuda: 'Tu Claude y tus herramientas' },
@@ -46,6 +49,7 @@ export default function Navegacion({ vista, onVista }) {
   const [guionesNuevos, setGuionesNuevos] = useState(0);
   const [preguntas, setPreguntas] = useState(0);
   const [colaAbierta, setColaAbierta] = useState(false);
+  const nueva = useNovedades();
 
   useEffect(() => {
     const actualizar = () => {
@@ -70,6 +74,7 @@ export default function Navegacion({ vista, onVista }) {
             <div className="nombre">Digitalia</div>
             <div className="sub">Sala de Edición</div>
           </div>
+          <BotonTema />
         </div>
         <nav aria-label="Secciones">
           {SECCIONES.map(({ id, texto, icono: Icono }) => (
@@ -77,10 +82,11 @@ export default function Navegacion({ vista, onVista }) {
               <Icono size={18} strokeWidth={1.75} />
               {texto}
               {id === 'editar' && guionesNuevos > 0 && <span className="insignia" title="Guiones en la bandeja sin asignar">{guionesNuevos}</span>}
+              {id === 'versiones' && nueva && <span className="punto-novedad" role="img" aria-label="Hay una actualización" />}
             </button>
           ))}
         </nav>
-        <Avisos onConexiones={() => onVista('conexiones')} />
+        <Avisos nueva={nueva} onConexiones={() => onVista('conexiones')} />
         <button className="riel-pie" onClick={() => setColaAbierta(true)} title="Ver la cola, contestar preguntas del editor y procesarla">
           <span className={`punto ${pendientes || enProceso || preguntas ? 'vivo' : ''}`} />
           <div>

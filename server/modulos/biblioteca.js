@@ -4,12 +4,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { leerConfig, buscarProyecto, listarPiezas } from './proyectos.js';
+import { leerConfig, buscarProyecto, listarPiezas, carpetasConfig } from './proyectos.js';
 import { leerRevision } from './revision.js';
 import { archivoPermitido, dentroDeRaices, esLinkDrive } from './archivos.js';
-import { leerCola, agregarPedido } from './cola.js';
+import { leerCola, guardarCola, agregarPedido } from './cola.js';
 
-import { DATOS, RAIZ_SALA } from './ajustes.js';
+import { DATOS, PLANTILLA, PUBLICA, RAIZ_SALA } from './ajustes.js';
 const leerJson = (ruta, porDefecto) => (fs.existsSync(ruta) ? JSON.parse(fs.readFileSync(ruta, 'utf8')) : porDefecto);
 const escribirJson = (ruta, datos) => fs.writeFileSync(ruta, JSON.stringify(datos, null, 2) + '\n', 'utf8');
 
@@ -45,6 +45,7 @@ export function listarMarcas() {
     manualCarpeta: m.manualCarpeta || null,
     brief: m.brief || null,
     logo: m.logo || null,
+    instagram: m.instagram || null,
     carpeta: path.dirname(m.ficha).replace(/\\/g, '/'),
     preferencias: { ...PREFERENCIAS_VACIAS, ...(m.preferencias || {}) },
     // pedido a Claude para armar el brand book (si todavía no se hizo)
@@ -113,37 +114,93 @@ const carpetaValida = (c) => c && dentroDeRaices(c) && fs.existsSync(c) && fs.st
 // Stock de la marca: carpeta de la PC o link de Google Drive (carpeta o archivo compartido).
 const stockValido = (c) => (esLinkDrive(c) ? String(c).trim() : carpetaValida(c));
 
+// «@marca», «marca» o el link del perfil → usuario de Instagram.
+export function usuarioInstagram(v) {
+  const t = String(v || '').trim();
+  const u = (t.match(/instagram\.com\/([A-Za-z0-9._]+)/i)?.[1] || t.replace(/^@/, '')).replace(/\.+$/, '');
+  if (!/^[A-Za-z0-9._]{1,30}$/.test(u) || ['p', 'reel', 'reels', 'stories', 'explore'].includes(u.toLowerCase())) throw new Error('Poné el usuario de Instagram (por ejemplo @tumarca) o el link del perfil');
+  return u.toLowerCase();
+}
+const nuevaCarpetaMarca = (nombre) => {
+  const base = carpetasConfig().clientes;
+  if (!base || !dentroDeRaices(base)) throw new Error('Falta la carpeta de clientes (config.json → carpetas.clientes)');
+  const limpio = nombre.trim().replace(/[<>:"/\\|?*\x00-\x1f]/g, ' ').replace(/\s+/g, ' ').replace(/[. ]+$/, '').trim() || 'Marca';
+  let carpeta = path.join(base, limpio);
+  for (let n = 2; fs.existsSync(carpeta); n++) carpeta = path.join(base, `${limpio} ${n}`);
+  fs.mkdirSync(carpeta, { recursive: true });
+  return carpeta.replace(/\\/g, '/');
+};
+const HEX = /^#[0-9a-f]{6}$/i;
+const limpiarFicha = (f = {}) => ({
+  rubro: String(f.rubro || '').trim(), tono: String(f.tono || '').trim(),
+  colores: (f.colores || []).filter((c) => HEX.test(c?.hex)).map((c) => ({ nombre: String(c.nombre || ''), hex: c.hex.toUpperCase(), uso: String(c.uso || '') })),
+  tipografias: (f.tipografias || []).filter((t) => t?.nombre).map((t) => ({ nombre: String(t.nombre), uso: String(t.uso || '') })),
+});
+const limpiarTema = (t) => Object.fromEntries(Object.entries(t).filter(([k, v]) => (/^fuente(Titulo|Texto|Subtitulo)$/.test(k) && typeof v === 'string') || (/^(fondo|brillo|principal|claro|neutro|texto)$/.test(k) && HEX.test(v))));
+
+// Imagen subida desde la app: el logo de la marca o una captura de su Instagram (carpeta «instagram» de la marca).
+const IMAGEN_SUBIDA = { jpg: [0xff, 0xd8], jpeg: [0xff, 0xd8], png: [0x89, 0x50], webp: [0x52, 0x49] };
+export function subirImagenMarca(id, { tipo, nombre, base64 }) {
+  const marcas = registroMarcas();
+  const m = marcas.find((x) => x.id === id);
+  if (!m) throw new Error('Marca no encontrada');
+  const ext = path.extname(String(nombre || '')).slice(1).toLowerCase();
+  const datos = Buffer.from(String(base64 || ''), 'base64');
+  if (!IMAGEN_SUBIDA[ext] || !IMAGEN_SUBIDA[ext].every((b, i) => datos[i] === b)) throw new Error('Subí una imagen JPG, PNG o WebP');
+  const dir = path.join(path.dirname(m.ficha), ...(tipo === 'captura' ? ['instagram'] : []));
+  fs.mkdirSync(dir, { recursive: true });
+  const base = tipo === 'captura' ? `captura-${String(fs.readdirSync(dir).length + 1).padStart(2, '0')}` : 'logo';
+  const ruta = path.join(dir, `${base}.${ext}`).replace(/\\/g, '/');
+  if (tipo !== 'captura') respaldar(ruta);
+  fs.writeFileSync(ruta, datos);
+  if (tipo !== 'captura') { m.logo = ruta; guardarRegistro(marcas); }
+  return listarMarcas().find((x) => x.id === id);
+}
+
 // Marca nueva (onboarding): la ficha (marca.json) se guarda en la carpeta del cliente, como las demás.
 // Con manual y/o brief se deja el pedido para que Claude arme el brand book.
-export function crearMarca({ nombre, espacio, carpeta, manual, brief, logo, stock, armarBrandBook }) {
+// metodo: 'carpeta' (ya tiene carpeta de trabajo) | 'instagram' (Claude arma el manual mirando el perfil) | 'cero' (colores y letras elegidos en la app).
+// En los dos últimos la carpeta se crea sola dentro de la carpeta de clientes.
+export function crearMarca({ metodo, nombre, espacio, carpeta, manual, brief, logo, stock, armarBrandBook, instagram, ficha: fichaInicial, tema }) {
   if (!String(nombre || '').trim()) throw new Error('Poné el nombre de la marca');
+  const perfil = metodo === 'instagram' ? usuarioInstagram(instagram) : null;
+  if (metodo === 'instagram' || metodo === 'cero') carpeta = nuevaCarpetaMarca(nombre);
   if (!carpetaValida(carpeta)) throw new Error('Elegí la carpeta del cliente');
   const marcas = registroMarcas();
   let id = slugMarca(nombre);
   for (let n = 2; marcas.some((m) => m.id === id); n++) id = `${slugMarca(nombre)}-${n}`;
   const ficha = path.join(carpeta, 'marca.json').replace(/\\/g, '/');
-  if (!fs.existsSync(ficha)) escribirJson(ficha, FICHA_VACIA);
+  if (!fs.existsSync(ficha)) escribirJson(ficha, { ...FICHA_VACIA, ...(metodo === 'cero' ? limpiarFicha(fichaInicial) : {}) });
   const espacios = leerConfig().espacios.map((e) => e.id);
   marcas.push({
-    id, nombre: nombre.trim(), espacio: espacios.includes(espacio) ? espacio : 'sims', ficha,
+    id, nombre: nombre.trim(), espacio: espacios.includes(espacio) ? espacio : espacios[0], ficha,
+    ...(perfil ? { instagram: perfil } : {}),
     manual: archivoPermitido(manual) || null, brief: archivoPermitido(brief) || null, logo: archivoPermitido(logo) || null,
-    preferencias: { ...PREFERENCIAS_VACIAS, stock: (stock || []).map(stockValido).filter(Boolean) },
+    preferencias: { ...PREFERENCIAS_VACIAS, stock: (stock || []).map(stockValido).filter(Boolean), ...(metodo === 'cero' && tema ? { tema: limpiarTema(tema) } : {}) },
   });
   guardarRegistro(marcas);
-  if (armarBrandBook) pedirBrandBook(id);
+  if (armarBrandBook || perfil) pedirBrandBook(id, { instagram: perfil });
   return listarMarcas().find((x) => x.id === id);
 }
 
 // Pedido a Claude para armar o completar el brand book con lo que haya: manual, brief, logo y fotos.
-export function pedirBrandBook(id, { indicaciones } = {}) {
-  const m = registroMarcas().find((x) => x.id === id);
+// Con `instagram`, el manual sale de los últimos 30 posteos y reels del perfil (o de las capturas que haya en su carpeta).
+export const POSTEOS_INSTAGRAM = 30;
+export function pedirBrandBook(id, { indicaciones, instagram } = {}) {
+  const marcas = registroMarcas();
+  const m = marcas.find((x) => x.id === id);
   if (!m) throw new Error('Marca no encontrada');
-  const previo = leerCola().find((p) => p.modo === 'manual' && p.marca === id && p.estado === 'pendiente');
+  const perfil = String(instagram || '').trim() ? usuarioInstagram(instagram) : null;
+  if (perfil && m.instagram !== perfil) { m.instagram = perfil; guardarRegistro(marcas); }
+  const datosInstagram = perfil && { usuario: perfil, link: `https://www.instagram.com/${perfil}/`, posteos: POSTEOS_INSTAGRAM, capturas: path.join(path.dirname(m.ficha), 'instagram').replace(/\\/g, '/') };
+  const cola = leerCola();
+  const previo = cola.find((p) => p.modo === 'manual' && p.marca === id && p.estado === 'pendiente');
+  if (previo && datosInstagram) { previo.instagram = datosInstagram; guardarCola(cola); }
   if (!previo) {
     agregarPedido({
       tipo: 'crear', origen: 'manual', modo: 'manual', espacio: m.espacio, marca: id, nombre: `Brand book: ${m.nombre}`,
       manual: existe(m.manual) ? m.manual : null, manualCarpeta: m.manualCarpeta || null, brief: existe(m.brief) ? m.brief : null,
-      logo: existe(m.logo) ? m.logo : null, fotos: m.preferencias?.stock || [], indicaciones: String(indicaciones || '').trim(),
+      logo: existe(m.logo) ? m.logo : null, fotos: m.preferencias?.stock || [], instagram: datosInstagram || null, indicaciones: String(indicaciones || '').trim(),
     });
   }
   return listarMarcas().find((x) => x.id === id);
@@ -295,6 +352,15 @@ export function pedirEstiloNuevo({ nombre, descripcion, referencias, formato, ad
   });
 }
 
+// Cambio pedido desde el Creador sobre un estilo que ya existe (propio o del paquete).
+export function pedirCambioEstilo(id, cambios) {
+  const e = registroEstilos().find((x) => x.id === id);
+  if (!e) throw new Error('Estilo no encontrado');
+  cambios = String(cambios || '').trim();
+  if (!cambios) throw new Error('Contá qué cambiarías');
+  return agregarPedido({ tipo: 'estilo', origen: 'estilos', nombre: `Cambio en «${e.nombre}»`, estilo: { id, nombre: e.nombre }, cambios });
+}
+
 // Lo usa Claude al terminar un estilo: guarda la ficha en datos/estilos-fichas/ y lo suma a los propios.
 export function registrarEstilo({ id, nombre, resumen, formato, ficha, muestras, miniatura, herramientas, adaptable } = {}) {
   id = slug(id || nombre);
@@ -425,6 +491,35 @@ export function borrarRegla(id) {
   datos.reglas = datos.reglas.filter((x) => x.id !== id);
   escribirJson(RUTA_REGLAS, datos);
   return datos;
+}
+
+// ---------- Copias de las reglas (modo desarrollador → Versiones) ----------
+const DIR_PUNTOS = path.join(DATOS, 'respaldos', 'reglas');
+const DE_MARCA_O_ESTILO = (r) => ['marca', 'estilo'].includes(r.alcance.tipo);
+export function puntosReglas() {
+  const archivos = fs.existsSync(DIR_PUNTOS) ? fs.readdirSync(DIR_PUNTOS).filter((f) => /^\d+\.json$/.test(f)) : [];
+  const puntos = archivos.map((f) => ({ id: f.slice(0, -5), fecha: new Date(Number(f.slice(0, -5))).toISOString(), activas: leerJson(path.join(DIR_PUNTOS, f), { reglas: [] }).reglas.filter((r) => r.activa).length }));
+  return { hayOriginal: PUBLICA, puntos: puntos.sort((a, b) => b.id - a.id).slice(0, 20) };
+}
+// Guarda una copia si algo cambió desde la última.
+export function guardarPuntoReglas() {
+  const actual = JSON.stringify(leerReglas(), null, 2) + '\n';
+  const ultimo = puntosReglas().puntos[0];
+  if (!ultimo || fs.readFileSync(path.join(DIR_PUNTOS, `${ultimo.id}.json`), 'utf8') !== actual) {
+    fs.mkdirSync(DIR_PUNTOS, { recursive: true });
+    fs.writeFileSync(path.join(DIR_PUNTOS, `${Date.now()}.json`), actual, 'utf8');
+  }
+  return puntosReglas();
+}
+export function volverReglas(id) {
+  const ruta = id === 'original' ? path.join(PLANTILLA, 'reglas.json') : path.join(DIR_PUNTOS, `${/^\d+$/.test(id) ? id : 'x'}.json`);
+  if ((id === 'original' && !PUBLICA) || !fs.existsSync(ruta)) throw new Error('No encontré esa versión de las reglas');
+  const elegidas = leerJson(ruta, null);
+  const ahora = leerReglas();
+  guardarPuntoReglas();
+  // Las originales reemplazan solo las generales; las de tus marcas y estilos quedan.
+  escribirJson(RUTA_REGLAS, id === 'original' ? { ...ahora, reglas: [...elegidas.reglas.filter((r) => !DE_MARCA_O_ESTILO(r)), ...ahora.reglas.filter(DE_MARCA_O_ESTILO)] } : elegidas);
+  return puntosReglas();
 }
 
 // Comentarios marcados "que sea regla" que todavía no se aceptaron ni descartaron.

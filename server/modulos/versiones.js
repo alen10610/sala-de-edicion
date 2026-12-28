@@ -120,10 +120,15 @@ export function novedades() {
   const oficial = hayOrigen() ? refOficial() : null;
   if (!oficial || !Number(git(['rev-list', '--count', `HEAD..${oficial}`], { permitirError: true }).salida)) return { disponible: false };
   const leer = (ref, archivo) => { try { return JSON.parse(git(['show', `${ref}:${archivo}`], { permitirError: true }).salida); } catch { return []; } };
+  // Estilos que ya tenías y cambiaron (ficha, muestra o miniatura).
+  const tocados = new Set(git(['diff', '--name-only', `HEAD...${oficial}`, '--', 'estilos'], { permitirError: true }).salida.split('\n').map((f) => f.split('/')[1]));
+  const ya = new Set(leer('HEAD', 'estilos/catalogo.json').map((e) => e.id));
+  const mejorados = leer(oficial, 'estilos/catalogo.json').filter((e) => ya.has(e.id) && tocados.has(e.id));
   const nuevos = (archivo) => { const ya = new Set(leer('HEAD', archivo).map((x) => x.id)); return leer(oficial, archivo).filter((x) => !ya.has(x.id)); };
   return {
     disponible: true,
     estilos: nuevos('estilos/catalogo.json').map((e) => ({ nombre: e.nombre, resumen: e.resumen })),
+    mejorados: mejorados.map((e) => ({ nombre: e.nombre })),
     novedades: nuevos('novedades.json').map((n) => n.texto),
   };
 }

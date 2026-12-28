@@ -1,0 +1,46 @@
+.creador, .tutorial, .creador-form { display: flex; flex-direction: column; gap: 18px; }
+.tutorial, .creador-form { max-width: 860px; }
+.creador .cuenta { margin-left: 4px; }
+.tutorial-paso, .tutorial-intro { padding: 26px; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.6; color: var(--texto-2); }
+.tutorial h2 { margin: 0; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; color: var(--texto); display: flex; align-items: center; gap: 10px; }
+.tutorial h3 { margin: 8px 0 0; font-size: 15px; font-weight: 600; color: var(--texto); }
+.tutorial p { margin: 0; max-width: 68ch; }
+.tutorial strong { color: var(--texto); font-weight: 600; }
+.tutorial ul, .tutorial ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 68ch; }
+.tutorial .bien { color: var(--ok); flex: none; }
+.tutorial .mal { color: var(--mal); flex: none; }
+.tutorial-comparar { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.tutorial-comparar figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.tutorial-comparar figcaption { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+.tutorial-comparar figcaption svg, .tutorial-comparar blockquote svg { margin-top: 3px; }
+.tutorial-fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tutorial-fotos img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; display: block; }
+.tutorial-comparar blockquote { margin: 0; padding: 16px; border-radius: 16px; background: var(--pozo); display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-content: start; }
+.tutorial-comparar blockquote footer { grid-column: 2; font-size: 13px; color: var(--texto-suave); }
+.tutorial-anatomia { display: grid; grid-template-columns: 250px 1fr; gap: 28px; align-items: center; }
+@media (max-width: 720px) { .tutorial-anatomia { grid-template-columns: 1fr; } }
+.anatomia-foto { position: relative; max-width: 250px; }
+.anatomia-foto img { width: 100%; border-radius: 18px; display: block; }
+.anatomia-punto { position: absolute; transform: translate(-50%, -50%); width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; background: #1f6fe0; color: #fff; font-size: 14px; font-weight: 700; box-shadow: 0 0 0 3px #ffffffd9; }
+.tutorial-anatomia ol { gap: 14px; }
+.tutorial-preguntas { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px 24px; }
+.tutorial dt { font-weight: 600; color: var(--texto); }
+.tutorial dd { margin: 2px 0 0; }
+.tutorial-problemas { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.tutorial .tutorial-chequeo { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); max-width: none; }
+.tutorial-chequeo li { display: flex; gap: 8px; align-items: center; }
+.tutorial-empezar, .creador-lanzar, .elegir-videos { align-self: flex-start; }
+.creador-archivos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.creador-archivos li { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 14px; font-size: 14px; }
+.creador-archivos span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bloque-marca label.creador-casilla { flex-direction: row; align-items: center; align-self: end; min-height: 42px; }
+.creador-enviar { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-wrap: wrap; padding: 16px 20px; }
+.creador-enviar .sub { flex: 1; min-width: 200px; }
+.creador-pedido { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+.creador-pedido .fila-texto { flex: 1; min-width: 0; }
+.creador-pedido .fila-sub { white-space: normal; }
+.creador-propios { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.creador-propios article { padding: 12px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.creador-propios video, .creador-propios img { width: 100%; aspect-ratio: 9 / 16; object-fit: contain; background: #000; border-radius: 12px; }
+.creador-propios .fila-sub { white-space: normal; }
+.creador p .enlace, .creador li .enlace { display: inline; padding: 0; margin: 0; min-height: 0; font: inherit; }

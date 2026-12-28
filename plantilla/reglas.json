@@ -127,7 +127,7 @@
       },
       "activa": true,
       "origen": "Reglas generales de la Sala",
-      "tema": "texto",
+      "tema": "textos",
       "texto": "Nunca dejar una letra o palabra colgada: ningún titular o texto en pantalla se corta dejando una letra o una palabra sola abajo (p. ej. «5 ANUNCIO / S»). Si no entra, se achica para que entre en una línea o se parte a mano en renglones con sentido. Código: tamanoQueEntra() en remotion-collage/src/lote/comun.tsx + whiteSpace nowrap."
     },
     {

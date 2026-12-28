@@ -10,5 +10,37 @@
   {
     "id": "2026-12-actualizaciones",
     "texto": "La Sala te avisa cuando hay estilos nuevos o mejoras y las instala con un botón."
+  },
+  {
+    "id": "2026-12-elegir-carpeta",
+    "texto": "En la bienvenida, las carpetas se eligen con un clic, sin escribir la ruta."
+  },
+  {
+    "id": "2026-12-icono",
+    "texto": "La Sala tiene su propio ícono en la pestaña del navegador."
+  },
+  {
+    "id": "2026-12-novedades-en-versiones",
+    "texto": "En Versiones ves el aviso de cada actualización con la lista completa de lo que trae."
+  },
+  {
+    "id": "2026-12-marcas-tres-formas",
+    "texto": "Marcas: agregás una desde su carpeta, desde su Instagram (tu Claude arma el manual con los últimos 30 posteos y reels) o desde cero, con 20 paletas y 12 combinaciones de letras."
+  },
+  {
+    "id": "2026-12-sin-marca",
+    "texto": "Podés editar sin tener una marca cargada: el video usa los colores y las letras del ejemplo del estilo."
+  },
+  {
+    "id": "2026-12-creador-de-estilos",
+    "texto": "Creador de estilos: un tutorial paso a paso con ejemplos, un formulario que te guía y el seguimiento de cada estilo que creás."
+  },
+  {
+    "id": "2026-12-modo-desarrollador",
+    "texto": "Reglas: vienen bloqueadas y se cambian con el modo desarrollador. Si algo no te gusta, volvés atrás desde Versiones."
+  },
+  {
+    "id": "2026-12-claro-oscuro",
+    "texto": "Modo claro y oscuro, con el botón de sol y luna de arriba a la izquierda."
   }
 ]

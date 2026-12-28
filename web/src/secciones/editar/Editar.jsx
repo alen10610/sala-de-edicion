@@ -200,12 +200,22 @@ function PasoEstilo({ estilos, elegido, onElegir, recursosMotion, estilosMotion,
 }
 
 // ---------- 3. Marca ----------
+// Sin marca: el video sale con los colores y las letras del ejemplo del estilo elegido.
+const SIN_MARCA = { id: 'estilo', nombre: 'Sin marca', preferencias: {}, ficha: {} };
 function PasoMarca({ marcas, reglas, elegido, onElegir }) {
   const actual = marcas.find((m) => m.id === elegido);
   const reglasMarca = (id) => reglas.filter((r) => r.activa && r.alcance.tipo === 'marca' && r.alcance.ref === id);
   return (
-    <Paso n={3} titulo="Marca" hecho={Boolean(actual)}>
+    <Paso n={3} titulo="Marca" hecho={Boolean(elegido)}>
       <div className="lista-paso">
+        <button className={`fila pozo ${elegido === SIN_MARCA.id ? 'elegida' : ''}`} onClick={() => onElegir(elegido === SIN_MARCA.id && marcas.length ? null : SIN_MARCA.id)}>
+          <span className="logo-marca inicial"><Sparkles size={16} /></span>
+          <span className="fila-texto">
+            <span className="fila-titulo">Sin marca</span>
+            <span className="fila-sub">Usa los colores y las letras del ejemplo del estilo</span>
+          </span>
+          {elegido === SIN_MARCA.id && <Check size={17} className="fila-check" />}
+        </button>
         {marcas.map((m) => (
           <button key={m.id} className={`fila pozo ${m.id === elegido ? 'elegida' : ''}`} onClick={() => onElegir(m.id === elegido ? null : m.id)}>
             {m.tieneLogo ? <img className="logo-marca" src={urlLogo(m.id)} alt="" /> : <span className="logo-marca inicial">{m.nombre[0]}</span>}
@@ -286,7 +296,8 @@ export default function Editar({ onVerTablero }) {
   const [reglas, setReglas] = useState([]);
   const [guion, setGuion] = useBorrador('guion', null);
   const [estilo, setEstilo] = useBorrador('estilo', null);
-  const [marca, setMarca] = useBorrador('marca', null);
+  const [marcaElegida, setMarca] = useBorrador('marca', null);
+  const [marcasListas, setMarcasListas] = useState(false);
   const [notas, setNotas] = useBorrador('notas', '');
   const [indicaciones, setIndicaciones] = useIndicaciones();
   const [recursosMotion, setRecursosMotion] = useState([]);
@@ -304,17 +315,20 @@ export default function Editar({ onVerTablero }) {
   useEffect(() => {
     cargarGuiones();
     biblioteca.estilos().then(setEstilos);
-    biblioteca.marcas().then(setMarcas);
+    biblioteca.marcas().then((m) => { setMarcas(m); setMarcasListas(true); });
     biblioteca.reglas().then((d) => setReglas(d.reglas));
     apiMotion.listar().then(setRecursosMotion).catch(() => setRecursosMotion([]));
     const t = setInterval(cargarGuiones, 8000); // los agentes pueden cargar guiones mientras la pantalla está abierta
     return () => clearInterval(t);
   }, []);
 
+  // Si todavía no cargó ninguna marca, va directo con la del estilo.
+  const marca = marcaElegida || (marcasListas && !marcas.length ? SIN_MARCA.id : null);
+
   const nombres = useMemo(() => ({
     guion: guiones?.find((g) => g.id === guion)?.titulo,
     estilo: estilo === 'proponer' ? 'Que elija el editor' : estilos.find((e) => e.id === estilo)?.nombre,
-    marca: marcas.find((m) => m.id === marca)?.nombre,
+    marca: marca === SIN_MARCA.id ? 'Sin marca: la del estilo' : marcas.find((m) => m.id === marca)?.nombre,
   }), [guion, estilo, marca, guiones, estilos, marcas]);
   const faltaCrudo = Boolean(usoCrudo) && !crudos.length;
   const transcribiendo = indicaciones.some((m) => m.cargando);
@@ -343,7 +357,7 @@ export default function Editar({ onVerTablero }) {
   useEffect(() => {
     if (guiones && guion && !guiones.some((g) => g.id === guion && g.estado === 'sin-asignar')) { setGuion(null); setMotion([]); }
   }, [guiones, guion]);
-  const hayBorrador = Boolean(guion || estilo || marca || estilosMotion.length || usoCrudo || motion.length || indicaciones.length
+  const hayBorrador = Boolean(guion || estilo || marcaElegida || estilosMotion.length || usoCrudo || motion.length || indicaciones.length
     || localStorage.getItem('sala-edicion:editar:textoGuion')?.length > 2);
   const empezarDeCero = () => {
     if (!confirm('¿Borrar todo lo cargado en Editar (guion pegado, elecciones, crudo, motion e indicaciones)?')) return;
@@ -383,7 +397,7 @@ export default function Editar({ onVerTablero }) {
         <PasoMarca marcas={marcas} reglas={reglas} elegido={marca} onElegir={(id) => { if (id !== marca) setRecursos({}); setMarca(id); }} />
       </div>
 
-      <PasoRecursos marca={marcas.find((m) => m.id === marca)} valor={recursos} onValor={setRecursos} />
+      <PasoRecursos marca={marca === SIN_MARCA.id ? SIN_MARCA : marcas.find((m) => m.id === marca)} valor={recursos} onValor={setRecursos} />
 
       <Indicaciones lista={indicaciones} onLista={setIndicaciones} />
 
@@ -419,7 +433,7 @@ export default function Editar({ onVerTablero }) {
                   <span className="fila-titulo">{g.titulo}</span>
                   <span className="fila-sub">
                     {estilos.find((e) => e.id === g.edicion?.estilo)?.nombre || (g.edicion?.estilo === 'proponer' ? 'Elige el editor' : g.edicion?.estilo === 'motion' ? `Motion: ${(g.edicion?.estilosMotion || []).join(' · ')}` : '—')}
-                    {' · '}{marcas.find((m) => m.id === g.edicion?.marca)?.nombre || '—'} · {fecha(g.edicion?.fecha || g.fecha)}
+                    {' · '}{(g.edicion?.marca === SIN_MARCA.id ? 'Sin marca' : marcas.find((m) => m.id === g.edicion?.marca)?.nombre) || '—'} · {fecha(g.edicion?.fecha || g.fecha)}
                   </span>
                   <span className={`chip ${tono}`}><span className="punto" />{texto}</span>
                   {g.estado === 'editado' && <button className="btn-ghost chico" onClick={() => onVerTablero(g.edicion?.proyecto)}>Ver</button>}

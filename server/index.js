@@ -44,6 +44,8 @@ app.get('/api/config', (req, res) => res.json({ ...leerConfig(), carpetas: carpe
 // Primer arranque de una instalación nueva (programas de la PC y carpeta de trabajo).
 app.get('/api/arranque', async (req, res) => res.json(await arranque.estado()));
 app.post('/api/arranque', (req, res) => { try { res.json(arranque.completar(req.body || {})); } catch (e) { res.status(400).json({ error: e.message }); } });
+app.post('/api/elegir-archivos', async (req, res) => { try { res.json(await arranque.elegirArchivos(req.body || {})); } catch (e) { res.status(400).json({ error: e.message }); } });
+app.post('/api/elegir-carpeta', async (req, res) => { try { res.json(await arranque.elegirCarpeta(req.body || {})); } catch (e) { res.status(400).json({ error: e.message }); } });
 // Modo equipo (datos compartidos por Supabase; ver modulos/equipo.js).
 const conEquipo = (fn) => async (req, res) => { try { res.json(await fn(req.body || {}, req)); } catch (e) { res.status(e.status === 401 ? 401 : 400).json({ error: e.message }); } };
 app.get('/api/equipo', conEquipo(() => equipo.estado()));
@@ -120,12 +122,14 @@ app.get('/api/marcas', responder(() => biblioteca.listarMarcas()));
 app.put('/api/marcas/:id', responder((req) => biblioteca.guardarFichaMarca(req.params.id, req.body)));
 app.post('/api/marcas', responder((req) => biblioteca.crearMarca(req.body)));
 app.post('/api/marcas/:id/manual', responder((req) => biblioteca.cargarManual(req.params.id, req.body)));
+app.post('/api/marcas/:id/imagen', responder((req) => biblioteca.subirImagenMarca(req.params.id, req.body)));
 app.post('/api/marcas-escanear', responder((req) => biblioteca.escanearCarpeta(req.body.carpeta)));
 app.put('/api/marcas/:id/archivos', responder((req) => biblioteca.guardarArchivosMarca(req.params.id, req.body)));
 app.put('/api/marcas/:id/preferencias', responder((req) => biblioteca.guardarPreferencias(req.params.id, req.body)));
 app.post('/api/marcas/:id/brandbook', responder((req) => biblioteca.pedirBrandBook(req.params.id, req.body)));
 app.get('/api/estilos', responder(() => biblioteca.listarEstilos()));
 app.post('/api/estilos', responder((req) => biblioteca.registrarEstilo(req.body)));
+app.post('/api/estilos/:id/cambios', responder((req) => biblioteca.pedirCambioEstilo(req.params.id, req.body.cambios)));
 app.post('/api/estilos-nuevo', responder((req) => biblioteca.pedirEstiloNuevo(req.body)));
 app.get('/api/versiones', responder(() => versiones.estado()));
 app.post('/api/versiones/guardar', responder((req) => versiones.guardar(req.body.nombre)));
@@ -142,6 +146,9 @@ app.put('/api/estilos/:id/ficha', responder((req) => biblioteca.guardarFichaEsti
 app.put('/api/estilos/:id/parametros/:clave', responder((req) => biblioteca.guardarParametrosEstilo(req.params.id, req.params.clave, req.body.valor)));
 app.get('/api/reglas', responder(() => biblioteca.listarReglas()));
 app.post('/api/reglas', responder((req) => biblioteca.crearRegla(req.body)));
+app.get('/api/reglas-puntos', responder(() => biblioteca.puntosReglas()));
+app.post('/api/reglas-puntos', responder(() => biblioteca.guardarPuntoReglas()));
+app.post('/api/reglas-volver', responder((req) => biblioteca.volverReglas(String(req.body.id))));
 app.put('/api/reglas/:id', responder((req) => biblioteca.actualizarRegla(req.params.id, req.body)));
 app.delete('/api/reglas/:id', responder((req) => biblioteca.borrarRegla(req.params.id)));
 app.get('/api/propuestas', responder(() => biblioteca.listarPropuestas()));

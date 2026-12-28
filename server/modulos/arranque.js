@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { leerConfig } from './proyectos.js';
-import { enDatos } from './ajustes.js';
+import { enDatos, RAIZ_SALA } from './ajustes.js';
 import { FFMPEG } from './medios.js';
 import { ejecutableClaude } from './preguntas.js';
 
@@ -38,13 +38,34 @@ export async function estado() {
   return { listo: listo(config), carpetas: config.carpetas || {}, chequeos: await chequeos() };
 }
 
+// Abre la ventana de Windows para elegir una carpeta. Devuelve { ruta } ('' si se cancela).
+let eligiendo = false;
+export const elegirCarpeta = (datos) => abrirSelector(datos).then((r) => ({ ruta: r[0] || '' }));
+export const elegirArchivos = (datos) => abrirSelector(datos, true).then((rutas) => ({ rutas }));
+async function abrirSelector({ titulo, inicio } = {}, archivos = false) {
+  if (process.platform !== 'win32') throw new Error('Escribí la ruta de la carpeta.');
+  if (eligiendo) throw new Error('Ya hay una ventana abierta para elegir. Fijate si quedó detrás de otra ventana.');
+  eligiendo = true;
+  const args = ['-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass', '-File', path.join(RAIZ_SALA, 'server', 'modulos', 'elegir-carpeta.ps1')];
+  if (titulo) args.push('-Titulo', String(titulo));
+  if (archivos) args.push('-Archivos');
+  if (inicio && esCarpeta(inicio)) args.push('-Inicio', path.resolve(String(inicio)));
+  return new Promise((ok, mal) => {
+    execFile('powershell.exe', args, { timeout: 10 * 60_000, windowsHide: true, encoding: 'utf8' }, (err, salida) => {
+      eligiendo = false;
+      if (err) mal(new Error('No se pudo abrir la ventana para elegir. Escribí la ruta.'));
+      else ok(salida.split(/\r?\n/).filter((l) => l.trim()).map(normal));
+    });
+  });
+}
+
 const normal = (r) => path.resolve(String(r || '').trim()).replace(/\\/g, '/');
 const esCarpeta = (r) => { try { return fs.statSync(r).isDirectory(); } catch { return false; } };
 
 // Guarda la carpeta de trabajo (y la de música, opcional) y el nombre del espacio.
 // Dentro de la carpeta de trabajo se crean CLIENTES y MUSICA si no existen.
 export function completar({ trabajo, musica, nombreEspacio }) {
-  if (!String(trabajo || '').trim()) throw new Error('Escribí la carpeta de trabajo');
+  if (!String(trabajo || '').trim()) throw new Error('Elegí la carpeta de trabajo');
   const base = normal(trabajo);
   if (!esCarpeta(base)) throw new Error(`No encuentro la carpeta ${base}`);
   const clientes = path.posix.join(base, 'CLIENTES');

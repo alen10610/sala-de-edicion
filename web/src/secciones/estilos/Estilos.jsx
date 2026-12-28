@@ -5,7 +5,6 @@ import Configuracion from './Configuracion.jsx';
 import Herramientas from './Herramientas.jsx';
 import ReglasEstilo from './ReglasEstilo.jsx';
 import Muestras from './Muestras.jsx';
-import NuevoEstilo from './NuevoEstilo.jsx';
 import '../marcas/marcas.css';
 import './estilos.css';
 
@@ -14,7 +13,7 @@ export const FORMATOS = { vertical: 'Vertical 9:16', horizontal: 'Horizontal 16:
 export const codigoEstilo = (e) => (e.familia === 'clientes' ? `${e.id} · ` : '');
 
 // Catálogo único de estilos + página "Editar estilo" (ficha, configuración, herramientas, reglas y muestras).
-export default function Estilos() {
+export default function Estilos({ onCrear }) {
   const [estilos, setEstilos] = useState(null);
   const [catalogo, setCatalogo] = useState([]);
   const [reglas, setReglas] = useState([]);
@@ -22,7 +21,6 @@ export default function Estilos() {
   const [busqueda, setBusqueda] = useState('');
   const [elegido, setElegido] = useState(() => new URLSearchParams(location.search).get('estilo'));
   const [pestana, setPestana] = useState(() => new URLSearchParams(location.search).get('pestana') || 'ficha');
-  const [creando, setCreando] = useState(false);
 
   useEffect(() => {
     biblioteca.estilos().then(setEstilos);
@@ -87,8 +85,6 @@ export default function Estilos() {
     );
   }
 
-  if (creando) return <div className="catalogo-estilos"><NuevoEstilo onCerrar={() => { setCreando(false); biblioteca.estilos().then(setEstilos); }} /></div>;
-
   const texto = busqueda.trim().toLowerCase();
   const visibles = estilos.filter((e) => (familia === 'todos' || e.familia === familia)
     && (!texto || `${e.id} ${e.nombre} ${e.resumen}`.toLowerCase().includes(texto)));
@@ -104,7 +100,7 @@ export default function Estilos() {
           ))}
         </nav>
         <label className="buscar-estilo"><Search size={15} /><input type="search" placeholder="Buscar estilo" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} /></label>
-        <button className="btn chico" onClick={() => setCreando(true)}><Plus size={14} /> Crear estilo</button>
+        <button className="btn chico" onClick={onCrear}><Plus size={14} /> Crear estilo</button>
       </div>
       <div className="grilla-estilos-panel">
         {visibles.map((e, i) => (

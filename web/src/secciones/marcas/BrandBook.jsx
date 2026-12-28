@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Sparkles, Plus, X, Loader } from 'lucide-react';
-import { biblioteca } from '../../api.js';
+import { Sparkles, Plus, X, Loader, Play } from 'lucide-react';
+import { api, biblioteca } from '../../api.js';
+import { FUENTES } from './catalogo.js';
 import { ListaPorLineas } from '../biblioteca/comunes.jsx';
 
 const ESTADO_PEDIDO = {
-  pendiente: 'En la cola: Claude va a armar el brand book con el manual, el brief y las fotos (decile "procesá la cola").',
+  pendiente: 'En la cola: tu Claude lo arma cuando toques «Armarlo ahora» o le digas «procesá la cola».',
   'en proceso': 'Claude está leyendo el material y armando el brand book…',
 };
 
@@ -14,6 +15,7 @@ export default function BrandBook({ marca, onCambio, onIrArchivos }) {
   const [aviso, setAviso] = useState('');
   const [indicaciones, setIndicaciones] = useState('');
   const [pidiendo, setPidiendo] = useState(false);
+  const [instagram, setInstagram] = useState(marca.instagram ? `@${marca.instagram}` : '');
   useEffect(() => { setFicha(structuredClone(marca.ficha)); }, [marca.id, marca.pedidoManual]);
 
   const cambiar = (campo, valor) => setFicha((f) => ({ ...f, [campo]: valor }));
@@ -26,7 +28,12 @@ export default function BrandBook({ marca, onCambio, onIrArchivos }) {
   };
   const pedir = async () => {
     setPidiendo(true);
-    try { onCambio(await biblioteca.pedirBrandBook(marca.id, { indicaciones })); setIndicaciones(''); } catch (e) { setAviso(e.message); } finally { setPidiendo(false); }
+    try { onCambio(await biblioteca.pedirBrandBook(marca.id, { indicaciones, instagram })); setIndicaciones(''); } catch (e) { setAviso(e.message); } finally { setPidiendo(false); }
+  };
+
+  const armarAhora = async () => {
+    setPidiendo(true);
+    try { await api.procesarCola(); setAviso('Se abrió una ventana de Claude Code: seguí ahí y aprobá los permisos que pida. Esta pantalla se actualiza sola.'); } catch (e) { setAviso(e.message); } finally { setPidiendo(false); }
   };
 
   const vacio = !ficha.colores.length && !ficha.tipografias.length && !ficha.tono;
@@ -35,7 +42,9 @@ export default function BrandBook({ marca, onCambio, onIrArchivos }) {
   return (
     <div className="brandbook">
       {marca.pedidoManual ? (
-        <div className="card aviso-marca azul"><Loader size={17} className="girando" /> {ESTADO_PEDIDO[marca.pedidoManual] || ESTADO_PEDIDO.pendiente}</div>
+        <div className="card aviso-marca azul"><Loader size={17} className="girando" /> <div className="aviso-marca-texto"><span>{marca.instagram && `Instagram @${marca.instagram}. `}{ESTADO_PEDIDO[marca.pedidoManual] || ESTADO_PEDIDO.pendiente}</span>{aviso && <span className="fila-sub" role="status">{aviso}</span>}</div>
+          {marca.pedidoManual === 'pendiente' && <button className="btn chico" disabled={pidiendo} onClick={armarAhora}><Play size={14} /> Armarlo ahora</button>}
+        </div>
       ) : (
         <div className={`card aviso-marca ${vacio ? 'destacado' : ''}`}>
           <Sparkles size={17} />
@@ -45,6 +54,7 @@ export default function BrandBook({ marca, onCambio, onIrArchivos }) {
               {material.length ? `Claude lo arma o completa con ${material.join(', ')}. No pisa lo que ya cargaste.` : 'No hay manual ni brief cargados: Claude lo propone desde el logo y las fotos. Podés sumar el material en '}
               {!material.length && <button className="enlace" onClick={onIrArchivos}>Archivos</button>}
             </span>
+            <input type="text" aria-label="Instagram de la marca" placeholder="Instagram (opcional): @tumarca. Se miran los últimos 30 posteos y reels" value={instagram} onChange={(e) => setInstagram(e.target.value)} />
             <input type="text" placeholder="Indicaciones (opcional): ej. el cliente quiere un tono más cercano" value={indicaciones} onChange={(e) => setIndicaciones(e.target.value)} />
           </div>
           <button className="btn chico" disabled={pidiendo} onClick={pedir}>{vacio ? 'Armar brand book' : 'Pedir actualización'}</button>
@@ -81,11 +91,12 @@ export default function BrandBook({ marca, onCambio, onIrArchivos }) {
           <h3 className="separado">Tipografías</h3>
           {ficha.tipografias.map((t, i) => (
             <div key={i} className="fila-tipo pozo">
-              <input className="sin-borde fuerte" placeholder="Fuente" value={t.nombre} onChange={(e) => cambiarEnLista('tipografias', i, 'nombre', e.target.value)} />
+              <input className="sin-borde fuerte" placeholder="Fuente" list="fuentes-google" value={t.nombre} onChange={(e) => cambiarEnLista('tipografias', i, 'nombre', e.target.value)} />
               <input className="sin-borde" placeholder="Uso" value={t.uso} onChange={(e) => cambiarEnLista('tipografias', i, 'uso', e.target.value)} />
               <button className="quitar-chico" onClick={() => quitar('tipografias', i)} aria-label="Quitar tipografía"><X size={14} /></button>
             </div>
           ))}
+          <datalist id="fuentes-google">{FUENTES.map((f) => <option key={f} value={f} />)}</datalist>
           <button className="btn-ghost chico" onClick={() => cambiar('tipografias', [...ficha.tipografias, { nombre: '', uso: '' }])}><Plus size={14} /> Tipografía</button>
         </section>
 

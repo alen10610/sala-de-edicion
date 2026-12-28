@@ -1,0 +1,25 @@
+/* Modo claro: los mismos componentes con otros valores (se activa con data-tema="claro" en <html>, ver BotonTema.jsx). */
+:root { color-scheme: dark; }
+:root[data-tema='claro'] {
+  color-scheme: light;
+  --fondo: #f3f4f7; --superficie: #ffffff; --superficie-2: #eceef2; --borde: rgba(15, 18, 28, 0.13);
+  --texto: #15161a; --texto-2: #3a3c45; --texto-suave: #5d606b;
+  --acento: #1f6fe0; --acento-suave: #1f6fe01a; --bien: #0c8757; --ok: #0c7a4f; --mal: #c92c42; --alerta: #8a5700;
+  --pozo: #f4f5f8; --velo: rgba(15, 18, 28, 0.04);
+  --velo-1: #0f121c05; --velo-2: #0f121c0a; --velo-3: #0f121c14; --velo-4: #0f121c1f; --velo-5: #0f121c38;
+  --sup-a: #ffffff; --sup-b: #fbfbfd; --reflejo: #ffffff; --sombra: #1a254026;
+  --superficie-degrade: #ffffff;
+  --sombra-tarjeta: 0 18px 40px -26px rgba(26, 37, 64, 0.35);
+}
+[data-tema='claro'] .barra { background: rgba(255, 255, 255, 0.85); }
+[data-tema='claro'] .boton-aprobar, [data-tema='claro'] .ok .arranque-icono, [data-tema='claro'] .miniplaca .punto.bien { color: #fff; }
+[data-tema='claro'] .app-panel ::placeholder { color: #6d707b; }
+[data-tema='claro'] .riel nav button[aria-current='page'] svg { filter: none; }
+[data-tema='claro'] .tema-muestras button, [data-tema='claro'] .paleta-chica span, [data-tema='claro'] .paleta-grande span { border-color: var(--borde); }
+
+.boton-tema { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; margin-left: auto; flex: none; border: 1px solid var(--borde); background: var(--velo-2); color: var(--texto-suave); cursor: pointer; }
+.boton-tema:hover { color: var(--texto); border-color: var(--acento); }
+.riel-marca { gap: 10px; padding-right: 0; }
+.riel-marca .sub { white-space: nowrap; }
+.riel-marca .marca-animada { width: 48px; }
+.riel-marca .marca-animada svg { width: 48px; height: 35px; top: 4px; }

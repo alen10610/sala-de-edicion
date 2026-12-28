@@ -3,6 +3,7 @@ import { ArrowLeft, Search, FileText, Image, Images, Sparkles, Check } from 'luc
 import { biblioteca, urlMiniaturaArchivo } from '../../api.js';
 import ExploradorArchivos from '../crudo/ExploradorArchivos.jsx';
 import { carpetas } from '../../carpetas.js';
+import { espacioInicial } from './ComoAgregar.jsx';
 import '../crudo/crudo.css';
 
 const nombreArchivo = (r) => r.split('/').pop();
@@ -10,7 +11,7 @@ const nombreArchivo = (r) => r.split('/').pop();
 // Onboarding de un cliente: nombre + carpeta → la app revisa la carpeta → se confirma qué es cada cosa → se crea la marca.
 export default function NuevaMarca({ config, onCancelar, onCreada, onAbrir }) {
   const [nombre, setNombre] = useState('');
-  const [espacio, setEspacio] = useState('sims');
+  const [espacio, setEspacio] = useState(espacioInicial(config));
   const [carpeta, setCarpeta] = useState([]);
   const [escaneo, setEscaneo] = useState(null);
   const [manual, setManual] = useState(null);
@@ -44,10 +45,10 @@ export default function NuevaMarca({ config, onCancelar, onCreada, onAbrir }) {
   const docs = escaneo?.documentos || [];
   return (
     <div className="nueva-marca entrada">
-      <button className="btn-ghost chico volver-marcas" onClick={onCancelar}><ArrowLeft size={15} /> Marcas</button>
+      <button className="btn-ghost chico volver-marcas" onClick={onCancelar}><ArrowLeft size={15} /> Cambiar de método</button>
       <div className="pagina-subtitulo">
-        <h2>Nueva marca</h2>
-        <p>Elegí la carpeta del cliente: la app busca el manual de marca, el brief, el logo y las fotos. Vos confirmás qué es cada cosa.</p>
+        <h2>Clientes y carpeta</h2>
+        <p>Elegí este método si ya tenés una carpeta de trabajo de esta marca. La app busca el manual de marca, el brief, el logo y las fotos. Vos confirmás qué es cada cosa.</p>
       </div>
 
       <section className="card bloque-marca">

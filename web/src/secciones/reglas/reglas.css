@@ -12,3 +12,13 @@
 .propuesta-panel .selector-alcance { display: flex; gap: 8px; }
 .accesos-reglas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
 .accesos-reglas a { text-decoration: none; }
+.modo-desarrollador { display: flex; align-items: center; gap: 16px; padding: 18px 22px; }
+.modo-desarrollador > div { flex: 1; min-width: 0; }
+.modo-desarrollador strong { font-weight: 500; }
+.modo-desarrollador p { margin: 3px 0 0; }
+.modo-desarrollador > svg { color: var(--texto-suave); flex: none; }
+.modo-desarrollador.activo { border-color: var(--alerta); }
+.modo-desarrollador.activo > svg, .titulo-advertencia svg { color: var(--alerta); flex: none; }
+.titulo-advertencia { display: flex; gap: 10px; align-items: flex-start; }
+.interruptor-panel:has(input:disabled) { opacity: 0.6; cursor: default; }
+.interruptor-panel input:disabled { cursor: default; }

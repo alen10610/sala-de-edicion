@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Plus, BookOpen, FolderOpen, ScrollText, SlidersHorizontal } from 'lucide-react';
 import { biblioteca, urlLogo } from '../../api.js';
-import NuevaMarca from './NuevaMarca.jsx';
+import ComoAgregar from './ComoAgregar.jsx';
 import BrandBook from './BrandBook.jsx';
 import ArchivosMarca from './ArchivosMarca.jsx';
 import ReglasMarca from './ReglasMarca.jsx';
@@ -59,7 +59,7 @@ export default function Marcas({ config }) {
   const reglasDe = (id) => reglas.filter((r) => r.alcance.tipo === 'marca' && r.alcance.ref === id);
 
   if (nueva) {
-    return <NuevaMarca config={config} onCancelar={() => setNueva(false)} onCreada={(m) => { reemplazar(m); abrir(m.id, m.pedidoManual ? 'brandbook' : 'archivos'); }} onAbrir={(id) => abrir(id)} />;
+    return <ComoAgregar config={config} onCancelar={() => setNueva(false)} onCreada={(m) => { reemplazar(m); abrir(m.id, m.pedidoManual || m.ficha.colores.length ? 'brandbook' : 'archivos'); }} onAbrir={(id) => abrir(id)} />;
   }
 
   if (marca) {
@@ -103,7 +103,7 @@ export default function Marcas({ config }) {
       <button className="card tarjeta-marca nueva entrada" onClick={() => setNueva(true)}>
         <span className="mas"><Plus size={22} strokeWidth={1.75} /></span>
         <strong>Nueva marca</strong>
-        <span className="sub">Onboarding: elegí la carpeta del cliente y la app encuentra manual, brief, logo y fotos.</span>
+        <span className="sub">Con la carpeta del cliente, desde su Instagram o desde cero.</span>
       </button>
       {marcas.map((m, i) => {
         const [estado, tono] = estadoBrandBook(m);

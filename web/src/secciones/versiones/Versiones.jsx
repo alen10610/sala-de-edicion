@@ -4,7 +4,10 @@ import React, { useEffect, useState } from 'react';
 import { Save, RotateCcw, Download, RefreshCw, Undo2 } from 'lucide-react';
 import { versiones as api } from '../../api.js';
 import { esperarReinicio } from '../conexiones/reinicio.js';
+import { ListaNovedades, useNovedades } from './Novedades.jsx';
+import VersionesReglas from './VersionesReglas.jsx';
 import '../arranque/arranque.css';
+import '../conexiones/conexiones.css';
 
 const fecha = (iso) => new Date(iso).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
@@ -14,6 +17,8 @@ export default function Versiones() {
   const [error, setError] = useState('');
   const [aviso, setAviso] = useState('');
   const [ocupado, setOcupado] = useState(false);
+  const [instalando, setInstalando] = useState(false);
+  const nueva = useNovedades();
 
   const cargar = () => api.estado().then(setEstado).catch((e) => setError(e.message));
   useEffect(() => { cargar(); }, []);
@@ -26,9 +31,17 @@ export default function Versiones() {
       if (r.reiniciando) {
         setAviso('Listo. La Sala se está reiniciando con esa versión: en unos segundos se recarga sola.');
         esperarReinicio();
-      } else { setEstado(r); if (r.aviso) setAviso(r.aviso); }
+        return true;
+      }
+      setEstado(r); if (r.aviso) setAviso(r.aviso);
     } catch (e) { setError(e.message); }
     finally { setOcupado(false); }
+  };
+
+  const buscar = () => hacer(api.buscar).then(() => window.dispatchEvent(new Event('sala:novedades')));
+  const instalar = async () => {
+    setInstalando(true);
+    if (!await hacer(api.actualizar)) setInstalando(false); // si se reinicia, el cartel queda hasta que vuelva
   };
 
   if (!estado) return <div className="arranque"><p className="arranque-sub">{error || 'Cargando…'}</p></div>;
@@ -41,10 +54,19 @@ export default function Versiones() {
         {estado.publica
           ? 'Con tu Claude podés crear y modificar estilos. Si un cambio no te gusta, volvé a un punto anterior.'
           : 'Si tu Claude cambia algo de la Sala y no te gusta, volvé a un punto anterior o a la versión original.'}
-        {' '}Tus marcas, cola, guiones y reglas no cambian con nada de esto. Los estilos que creaste se mantienen al volver a la original.
+        {' '}Tus marcas, cola y guiones no cambian con nada de esto. Los estilos que creaste se mantienen al volver a la original.
       </p>
       {error && <p className="arranque-error">{error}</p>}
       {aviso && <p className="arranque-nota">{aviso}</p>}
+
+      {nueva && (
+        <section className="hay-novedades" aria-labelledby="titulo-novedades">
+          <h2 id="titulo-novedades">Hay una nueva actualización disponible</h2>
+          <ListaNovedades nueva={nueva} />
+          <button className="boton-guardar" disabled={ocupado || instalando} onClick={instalar}><Download size={14} /> {instalando ? 'Instalando…' : 'Descargar e instalar'}</button>
+          {instalando && <p className="arranque-nota" role="status">Puede tardar unos minutos. La Sala se reinicia sola al terminar.</p>}
+        </section>
+      )}
 
       {estado.programaTocado?.length > 0 && (
         <section>
@@ -75,23 +97,22 @@ export default function Versiones() {
       <section>
         <div className="arranque-titulo">
           <h2>Versión oficial</h2>
-          <button className="arranque-revisar" disabled={ocupado} onClick={() => hacer(api.buscar)}><RefreshCw size={14} /> Buscar actualizaciones</button>
+          <button className="arranque-revisar" disabled={ocupado} onClick={buscar}><RefreshCw size={14} /> Buscar actualizaciones</button>
         </div>
         <p className="arranque-nota">
           {estado.actualizacionesDisponibles
-            ? `Hay ${estado.actualizacionesDisponibles} cambio(s) nuevos en la versión oficial (estilos o arreglos).`
-            : 'Tenés todo lo de la versión oficial.'}
+            ? 'Hay una actualización: arriba ves todo lo que trae.'
+            : 'Tenés la última versión. La Sala busca novedades al abrirse y cada 6 horas.'}
         </p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          {estado.actualizacionesDisponibles > 0 && (
-            <button className="boton-guardar" disabled={ocupado} onClick={() => hacer(api.actualizar)}><Download size={14} /> {estado.publica ? 'Descargar e instalar' : 'Actualizar (conserva tus cambios)'}</button>
-          )}
           <button className="arranque-revisar" disabled={ocupado || !estado.original}
             onClick={() => hacer(() => api.volver('original'), '¿Volver la Sala a la versión original? Lo que tenés ahora queda guardado como un punto, así que podés deshacerlo.')}>
             <RotateCcw size={14} /> Volver a la versión original
           </button>
         </div>
       </section>
+
+      <VersionesReglas />
 
       <section>
         <h2>Historial</h2>

@@ -18,10 +18,16 @@
 .conexion-estado.conectado { color: var(--ok); }
 .conexion-estado.autorizar, .conexion-estado.falla { color: var(--alerta); }
 .aviso-riel { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 12px; margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--borde); background: var(--acento-suave); color: var(--texto); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+/* Punto en «Versiones» cuando hay una actualización */
+.punto-novedad { width: 8px; height: 8px; border-radius: 999px; background: var(--acento); margin-left: auto; }
+.arranque section.hay-novedades { border-color: var(--acento); }
+.aviso-riel svg { flex: none; }
 .aviso-riel:hover { border-color: var(--acento); }
 .actualizacion { width: min(520px, calc(100vw - 32px)); max-height: min(80vh, 720px); overflow: auto; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); color: var(--texto); padding: 26px; }
 .actualizacion::backdrop { background: rgba(0, 0, 0, 0.65); }
 .actualizacion[open] { display: flex; flex-direction: column; gap: 16px; }
-.actualizacion h3 { margin: 0 0 8px; font-size: 14px; }
-.actualizacion ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5; }
+.novedades { display: flex; flex-direction: column; gap: 16px; }
+.novedades p { margin: 0; }
+.novedades h3 { margin: 0 0 8px; font-size: 14px; }
+.novedades ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5; }
 .conexion-acciones { display: flex; gap: 10px; flex-wrap: wrap; }

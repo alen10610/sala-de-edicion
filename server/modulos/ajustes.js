@@ -12,7 +12,7 @@ export const PUBLICA = fs.existsSync(path.join(RAIZ_SALA, 'novedades.json'));
 export const PUERTO = Number(process.env.SALA_PUERTO) || 4321;
 
 // Instalación nueva: copia de plantilla/ los archivos que falten (nunca pisa los existentes).
-const PLANTILLA = path.join(RAIZ_SALA, 'plantilla');
+export const PLANTILLA = path.join(RAIZ_SALA, 'plantilla');
 function sembrar(origen, destino) {
   if (!fs.existsSync(origen)) return;
   fs.mkdirSync(destino, { recursive: true });

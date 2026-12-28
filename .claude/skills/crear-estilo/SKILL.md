@@ -60,10 +60,12 @@ Leé `GET /api/reglas` (las generales mandan). Las principales:
 3. Copiá la muestra a `datos/estilos-muestras/<id>/muestra.mp4` y sacá una miniatura: `ffmpeg -ss 2 -i muestra.mp4 -frames:v 1 -vf scale=540:-2 miniatura.jpg` en la misma carpeta.
 4. Registrá el estilo: `POST http://localhost:4321/api/estilos` con JSON
    `{ "id", "nombre", "resumen" (una o dos frases), "formato", "adaptable", "ficha" (el markdown completo), "muestras": ["<ruta absoluta de la muestra>"], "miniatura": "<ruta absoluta>", "herramientas": [{ "id": "remotion", "uso": "..." }] }`.
-5. Pedido de la cola en `"hecho"` con una nota corta de qué se hizo. Avisale a la persona que lo pruebe en Sala → Estilos y que lo ajuste con comentarios o pidiéndote cambios.
+5. Pedido de la cola en `"hecho"` con una nota corta de qué se hizo. Avisale a la persona que mire la muestra en Sala → Creador de estilos → Mis estilos, que desde ahí puede pedir cambios, y que lo pruebe con un guion en Editar.
 6. Guardá un punto en Sala → Versiones (o `POST /api/versiones/guardar` con `{ "nombre": "Estilo nuevo: <nombre>" }`).
 
 ## Modificar un estilo que ya existe
+
+Desde la cola: pedido `tipo: "estilo"` con `cambios` (qué cambiar, en palabras de la persona) y `estilo.id`.
 
 1. Guardá un punto (`POST /api/versiones/guardar` con `{ "nombre": "Antes de cambiar <estilo>" }`).
 2. Si es del paquete, copiá su motor a `motor/src/mios/<id>/` y trabajá sobre esa copia. Si ya es propio, editalo ahí.

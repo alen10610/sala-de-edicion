@@ -19,5 +19,5 @@ export function useBorrador(clave, inicial) {
 
 // Borra todo el borrador (incluye el chat de indicaciones).
 export function borrarBorrador() {
-  Object.keys(localStorage).filter((k) => k.startsWith(PREFIJO) || k === 'sala-edicion:indicaciones').forEach((k) => localStorage.removeItem(k));
+  Object.keys(localStorage).filter((k) => (k.startsWith(PREFIJO) && k !== `${PREFIJO}estiloNuevo`) || k === 'sala-edicion:indicaciones').forEach((k) => localStorage.removeItem(k));
 }

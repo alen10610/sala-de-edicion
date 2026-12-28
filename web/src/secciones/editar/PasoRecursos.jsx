@@ -46,7 +46,7 @@ export default function PasoRecursos({ marca, valor, onValor }) {
         <span className="paso-numero">{propio ? <Check size={15} strokeWidth={2.5} /> : <Layers size={14} />}</span>
         <h2>Voz, avatar, stock y música <span className="opcional">de este video</span></h2>
       </div>
-      <p className="sub">Viene lo de la marca <strong>{marca.nombre}</strong>. Lo que cambies acá vale solo para este video.</p>
+      <p className="sub">{marca.id === 'estilo' ? 'Sin marca elegida: si no cambiás nada, el editor elige voz, avatar y música.' : <>Viene lo de la marca <strong>{marca.nombre}</strong>. Lo que cambies acá vale solo para este video.</>}</p>
 
       <div className="recursos-filas">
         {/* Voz de ElevenLabs */}

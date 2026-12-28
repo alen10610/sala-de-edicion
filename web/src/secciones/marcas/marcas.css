@@ -181,3 +181,39 @@ a.btn-ghost { text-decoration: none; }
 .tema-muestras { display: flex; gap: 4px; flex-wrap: wrap; max-width: 110px; }
 .tema-muestras button { width: 16px; height: 16px; border-radius: 4px; border: 1px solid #ffffff33; padding: 0; cursor: pointer; }
 .dos-campos.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Nueva marca: tres caminos */
+.caminos-marca { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.camino-marca { border-radius: 28px !important; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px; text-align: left; color: var(--texto); font: inherit; cursor: pointer; transition: border-color 0.2s; }
+.camino-marca:hover, .camino-marca:focus-visible { border-color: var(--acento); }
+.camino-marca strong { font-size: 1.1rem; font-weight: 500; }
+.camino-icono { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--acento-suave); color: var(--acento); }
+.camino-cuando { font-size: 14px; line-height: 1.5; color: var(--texto-2); }
+.subir-imagen { align-self: flex-start; cursor: pointer; }
+.bloque-marca label.subir-imagen { flex-direction: row; align-items: center; }
+.subir-imagen input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.subir-imagen:focus-within { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+.dos-campos > label:only-child { grid-column: 1 / -1; }
+
+/* Crear desde cero */
+.marca-cero { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 18px; align-items: start; }
+.marca-cero-pasos { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.marca-cero-vista { position: sticky; top: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 1000px) { .marca-cero { grid-template-columns: 1fr; } .marca-cero-vista { position: static; } }
+.grilla-paletas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.paleta-opcion, .letra-opcion { display: flex; flex-direction: column; gap: 3px; padding: 10px; text-align: left; color: var(--texto); font: inherit; cursor: pointer; border-radius: 16px !important; }
+.paleta-opcion .fila-sub, .letra-opcion .fila-sub { white-space: normal; }
+.paleta-opcion.elegida, .letra-opcion.elegida { border-color: var(--acento); box-shadow: 0 0 0 2px color-mix(in srgb, var(--acento) 30%, transparent); }
+.paleta-colores { display: flex; height: 40px; border-radius: 10px; overflow: hidden; margin-bottom: 6px; border: 1px solid var(--velo-3); }
+.paleta-colores span { flex: 1; }
+.letra-muestra { font-size: 24px; line-height: 1.2; }
+.letra-frase { font-size: 14px; color: var(--texto-2); margin-bottom: 8px; }
+.ajuste-colores { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.bloque-marca label.ajuste-color { flex-direction: row; align-items: center; gap: 10px; padding: 8px 10px; cursor: pointer; }
+.ajuste-color input { width: 34px; height: 34px; border: 0; padding: 0; background: none; cursor: pointer; flex: none; }
+.vista-placa { aspect-ratio: 9 / 14; border-radius: 16px; padding: 24px 18px; display: flex; flex-direction: column; justify-content: center; gap: 14px; text-align: center; overflow: hidden; }
+.vista-nombre { font-size: 13px; }
+.vista-titulo { font-size: 34px; line-height: 1.1; overflow-wrap: anywhere; }
+.vista-frase { font-size: 16px; line-height: 1.4; }
+.vista-subtitulo { font-size: 15px; margin-top: 18px; }

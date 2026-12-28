@@ -46,12 +46,12 @@ Voz (ElevenLabs), avatar (HeyGen) e imágenes (Magnific, Meshy) se usan con los 
 Para cada pedido: ponerlo en `"en proceso"`, leer lo que manda (arriba), editar, exportar y dejar la pieza en «Para revisar»; al terminar, `"hecho"`.
 
 - **Nombre de los videos:** cada versión se guarda como `<nombre de la pieza> vN.mp4` en `<carpeta del proyecto>/piezas/<id>/versiones/`, con `pieza.json` (`{"nombre", "serie", "estilo"}`) y `revision.json` en «Para revisar» con una nota de qué se hizo.
-- **`modo: "guion"`** (pantalla Editar): `marca`, `guion`, `estilo` (`"proponer"` = elegilo y explicá por qué), `voz` y `avatar` (`"proponer"` = elegí según la marca y el estilo), `crudos` + `usoCrudo` (`continua`: se edita sobre esa toma; `partes`: tomas que se intercalan), `stock.carpetas` (carpetas de la PC o links de Google Drive: bajar ese material con el conector de Drive), `musica` (`{ archivo }` = usarlo sí o sí; `{ nota }` = preferencia), `tema` (colores y letras de la marca para los estilos adaptables), `estilosMotion` e `indicaciones` (mandan sobre lo elegido en los pasos; si hay `audio` sin texto, transcribirlo).
+- **`modo: "guion"`** (pantalla Editar): `marca`, `guion`, `estilo` (`"proponer"` = elegilo y explicá por qué), `voz` y `avatar` (`"proponer"` = elegí según la marca y el estilo), `crudos` + `usoCrudo` (`continua`: se edita sobre esa toma; `partes`: tomas que se intercalan), `stock.carpetas` (carpetas de la PC o links de Google Drive: bajar ese material con el conector de Drive), `musica` (`{ archivo }` = usarlo sí o sí; `{ nota }` = preferencia), `tema` (colores y letras de la marca para los estilos adaptables), `sinMarca: true` (no eligió marca: usar los colores y las letras del ejemplo del estilo, o sea `tema` vacío en el motor; nunca el logo, el nombre ni los datos que aparezcan en ese ejemplo), `estilosMotion` e `indicaciones` (mandan sobre lo elegido en los pasos; si hay `audio` sin texto, transcribirlo).
 - **`tipo: "variante"`** (Revisar → «Probar con…»): misma pieza cambiando solo lo pedido (`cambios`: estilo, avatar, voz, música). Exportar como versión siguiente y anotar en `pieza.json` → `usado.<N>` = `{ estilo, voz, avatar, musica }`.
 - **`tipo: "rehacer"`**: leer los comentarios ✗ de la versión (y los ✓ como cosas a conservar), corregir y exportar la versión siguiente.
-- **`modo: "manual"`** (Marcas → «Armar brand book»): leer el manual, el brief, el logo y las fotos de la marca y completar su `marca.json` (colores, letras, tono, cliente ideal, qué no decir). Lo que no se sepa, marcarlo «para confirmar».
+- **`modo: "manual"`** (Marcas → «Armar brand book»): leer el manual, el brief, el logo y las fotos de la marca y completar su `marca.json` (colores, letras, tono, cliente ideal, qué no decir). Lo que no se sepa, marcarlo «para confirmar». Si el pedido trae `instagram`, seguí la skill `manual-instagram` (`.claude/skills/manual-instagram/SKILL.md`): el manual sale de los últimos 30 posteos y reels.
 - **Preguntas:** si aparece una duda que solo la persona puede resolver, `POST /api/cola/<id>/preguntas` `{ "preguntas": [{ "texto", "contexto"?, "opciones"?: ["A", "B"] }] }` y seguir con otro pedido. Al retomar, leer siempre `preguntas[].respuesta`.
-- **`tipo: "estilo"`** (Estilos → «Crear estilo»): crear un estilo nuevo siguiendo la skill `crear-estilo` (`.claude/skills/crear-estilo/SKILL.md`).
+- **`tipo: "estilo"`** (Creador de estilos): crear un estilo nuevo o, si trae `cambios`, modificar el que indica `estilo.id`, siguiendo la skill `crear-estilo` (`.claude/skills/crear-estilo/SKILL.md`).
 - **Entrega:** el botón «Aprobar y entregar» de la app copia la versión a la carpeta de entrega sola; no hace falta Claude.
 
 ## Catálogos de avatares y voces
@@ -60,7 +60,7 @@ Para cada pedido: ponerlo en `"en proceso"`, leer lo que manda (arriba), editar,
 
 ## Estilos propios
 
-La persona puede crear estilos nuevos desde Sala → Estilos → «Crear estilo» (queda en la cola) o pidiéndolo en el chat («creá un estilo nuevo con estos videos»). En los dos casos seguí la skill `crear-estilo`. Todo el estilo vive en `motor/src/mios/<id>/` y su ficha en `datos/estilos-fichas/`.
+La persona puede crear estilos nuevos desde Sala → Creador de estilos (queda en la cola) o pidiéndolo en el chat («creá un estilo nuevo con estos videos»). En los dos casos seguí la skill `crear-estilo`. Todo el estilo vive en `motor/src/mios/<id>/` y su ficha en `datos/estilos-fichas/`.
 
 Para **modificar un estilo del paquete**, no edites su código original: copiá su motor a `motor/src/mios/<id>/`, cambiá la copia y registrala con el mismo `id` (`POST /api/estilos`). La Sala usa la versión propia y las actualizaciones no la pisan.
 

@@ -5,6 +5,7 @@ import Editar from './secciones/editar/Editar.jsx';
 import Revisar from './secciones/Revisar.jsx';
 import Marcas from './secciones/marcas/Marcas.jsx';
 import Estilos from './secciones/estilos/Estilos.jsx';
+import Creador from './secciones/creador/Creador.jsx';
 import Reglas from './secciones/reglas/Reglas.jsx';
 import Motion from './secciones/motion/Motion.jsx';
 import Equipo from './secciones/equipo/Equipo.jsx';
@@ -14,10 +15,11 @@ import { fijarCarpetas } from './carpetas.js';
 import PrimerArranque from './secciones/arranque/PrimerArranque.jsx';
 import './secciones/biblioteca/biblioteca.css';
 
-const VISTAS = ['editar', 'revisar', 'marcas', 'estilos', 'motion', 'reglas', 'conexiones', 'versiones', 'equipo'];
+const VISTAS = ['editar', 'revisar', 'marcas', 'estilos', 'creador', 'motion', 'reglas', 'conexiones', 'versiones', 'equipo'];
 const TITULOS = {
   marcas: ['Marcas', 'Onboarding de cada cliente: brand book, archivos, reglas propias y preferencias.'],
   estilos: ['Estilos', 'Todos los estilos de edición en un solo lugar: entrá a uno para ver y cambiar su ficha, configuración, herramientas, reglas y muestras.'],
+  creador: ['Creador de estilos', 'Creá tus propios estilos de edición con tu Claude, paso a paso y sin salir de la Sala.'],
   motion: ['Motion', 'Recursos de motion para elegir en cada guion: gráficos 3D, transiciones y textos animados, con su muestra y su estado.'],
   reglas: ['Reglas', 'Lo que vale en toda edición: voz, volúmenes, imagen, textos y errores a evitar. Las de cada marca y cada estilo mandan sobre estas.'],
 };
@@ -59,7 +61,8 @@ export default function App() {
           </div>
         )}
         {vista === 'marcas' && <Marcas config={config} />}
-        {vista === 'estilos' && <Estilos />}
+        {vista === 'estilos' && <Estilos onCrear={() => setVista('creador')} />}
+        {vista === 'creador' && <Creador onConexiones={() => setVista('conexiones')} onEstilo={(id) => { const p = new URLSearchParams(location.search); p.set('estilo', id); history.replaceState(null, '', `?${p}`); setVista('estilos'); }} />}
         {vista === 'motion' && <Motion />}
         {vista === 'reglas' && <Reglas />}
         {vista === 'equipo' && <Equipo />}

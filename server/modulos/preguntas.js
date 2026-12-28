@@ -89,9 +89,11 @@ export function procesarCola() {
   const claude = ejecutableClaude();
   if (!claude) throw new Error('No encontré Claude Code en esta PC. Instalalo (claude.ai/code) y volvé a probar.');
   if (Date.now() - ultimaVez < 20_000) throw new Error('Ya se abrió una ventana hace unos segundos.');
-  const hay = leerCola().filter((p) => p.estado === 'pendiente').length;
+  const pendientes = leerCola().filter((p) => p.estado === 'pendiente');
+  const hay = pendientes.length;
+  const conInstagram = pendientes.some((p) => p.instagram); // para mirar el perfil usa el Chrome de la persona (extensión Claude in Chrome)
   if (!hay) throw new Error('No hay pedidos pendientes en la cola.');
-  const hijo = spawn('cmd.exe', ['/c', 'start', '"Sala · Procesar cola"', '/D', `"${path.win32.normalize(carpetasConfig().trabajo || os.homedir())}"`, `"${claude}"`, '--add-dir', `"${SALA}"`, ...(PUBLICA ? permisosPublica() : []), `"${INSTRUCCION}"`], {
+  const hijo = spawn('cmd.exe', ['/c', 'start', '"Sala · Procesar cola"', '/D', `"${path.win32.normalize(carpetasConfig().trabajo || os.homedir())}"`, `"${claude}"`, '--add-dir', `"${SALA}"`, ...(PUBLICA ? permisosPublica() : []), ...(conInstagram ? ['--chrome'] : []), `"${INSTRUCCION}"`], {
     detached: true, stdio: 'ignore', windowsVerbatimArguments: true, windowsHide: false,
   });
   hijo.unref();

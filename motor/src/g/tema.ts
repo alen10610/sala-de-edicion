@@ -10,6 +10,26 @@ import { loadFont as marcellus } from "@remotion/google-fonts/Marcellus";
 import { loadFont as montserrat } from "@remotion/google-fonts/Montserrat";
 import { loadFont as notoSerif } from "@remotion/google-fonts/NotoSerif";
 import { loadFont as playfair } from "@remotion/google-fonts/PlayfairDisplay";
+import { loadFont as poppins } from "@remotion/google-fonts/Poppins";
+import { loadFont as roboto } from "@remotion/google-fonts/Roboto";
+import { loadFont as openSans } from "@remotion/google-fonts/OpenSans";
+import { loadFont as lato } from "@remotion/google-fonts/Lato";
+import { loadFont as raleway } from "@remotion/google-fonts/Raleway";
+import { loadFont as nunito } from "@remotion/google-fonts/Nunito";
+import { loadFont as workSans } from "@remotion/google-fonts/WorkSans";
+import { loadFont as dmSans } from "@remotion/google-fonts/DMSans";
+import { loadFont as manrope } from "@remotion/google-fonts/Manrope";
+import { loadFont as jakarta } from "@remotion/google-fonts/PlusJakartaSans";
+import { loadFont as outfit } from "@remotion/google-fonts/Outfit";
+import { loadFont as sora } from "@remotion/google-fonts/Sora";
+import { loadFont as rubik } from "@remotion/google-fonts/Rubik";
+import { loadFont as grotesk } from "@remotion/google-fonts/SpaceGrotesk";
+import { loadFont as oswald } from "@remotion/google-fonts/Oswald";
+import { loadFont as bebas } from "@remotion/google-fonts/BebasNeue";
+import { loadFont as anton } from "@remotion/google-fonts/Anton";
+import { loadFont as archivoBlack } from "@remotion/google-fonts/ArchivoBlack";
+import { loadFont as dmSerif } from "@remotion/google-fonts/DMSerifDisplay";
+import { loadFont as merriweather } from "@remotion/google-fonts/Merriweather";
 
 export type Tema = {
   fondo: string; // lo más oscuro de la placa principal (bordes)
@@ -23,6 +43,17 @@ export type Tema = {
   fuenteSubtitulo: string; // subtítulos sobre la cámara
 };
 
+/** Letras de un solo peso (Anton, Bebas…): que el navegador no les invente una negrita. */
+const unPeso = (f: { fontFamily: string }) => {
+  if (typeof document !== "undefined" && !document.getElementById("un-peso")) {
+    const s = document.createElement("style");
+    s.id = "un-peso";
+    s.textContent = "* { font-synthesis: none; }";
+    document.head.append(s);
+  }
+  return f;
+};
+
 /** Fuentes que el estilo sabe cargar (nombre de Google Fonts → carga). Otras caen a Inter. */
 const FUENTES: Record<string, () => { fontFamily: string }> = {
   Marcellus: () => marcellus("normal", { weights: ["400"], subsets: ["latin"] }),
@@ -34,6 +65,26 @@ const FUENTES: Record<string, () => { fontFamily: string }> = {
   Lora: () => lora("normal", { weights: ["400", "600", "700"], subsets: ["latin"] }),
   "Noto Serif": () => notoSerif("normal", { weights: ["400", "700"], subsets: ["latin"] }),
   "Playfair Display": () => playfair("normal", { weights: ["400", "600", "700"], subsets: ["latin"] }),
+  Poppins: () => poppins("normal", { weights: ["400", "600", "700", "800"], subsets: ["latin"] }),
+  Roboto: () => roboto("normal", { weights: ["400", "600", "700", "800"], subsets: ["latin"] }),
+  "Open Sans": () => openSans("normal", { weights: ["400", "600", "700", "800"], subsets: ["latin"] }),
+  Lato: () => lato("normal", { weights: ["400", "700", "900"], subsets: ["latin"] }),
+  Raleway: () => raleway("normal", { weights: ["400", "600", "700", "800"], subsets: ["latin"] }),
+  Nunito: () => nunito("normal", { weights: ["400", "600", "700", "800"], subsets: ["latin"] }),
+  "Work Sans": () => workSans("normal", { weights: ["400", "600", "700", "800"], subsets: ["latin"] }),
+  "DM Sans": () => dmSans("normal", { weights: ["400", "600", "700", "800"], subsets: ["latin"] }),
+  Manrope: () => manrope("normal", { weights: ["400", "600", "700", "800"], subsets: ["latin"] }),
+  "Plus Jakarta Sans": () => jakarta("normal", { weights: ["400", "600", "700", "800"], subsets: ["latin"] }),
+  Outfit: () => outfit("normal", { weights: ["400", "600", "700", "800"], subsets: ["latin"] }),
+  Sora: () => sora("normal", { weights: ["400", "600", "700", "800"], subsets: ["latin"] }),
+  Rubik: () => rubik("normal", { weights: ["400", "600", "700", "800"], subsets: ["latin"] }),
+  "Space Grotesk": () => grotesk("normal", { weights: ["400", "600", "700"], subsets: ["latin"] }),
+  Oswald: () => oswald("normal", { weights: ["400", "600", "700"], subsets: ["latin"] }),
+  "Bebas Neue": () => unPeso(bebas("normal", { weights: ["400"], subsets: ["latin"] })),
+  Anton: () => unPeso(anton("normal", { weights: ["400"], subsets: ["latin"] })),
+  "Archivo Black": () => unPeso(archivoBlack("normal", { weights: ["400"], subsets: ["latin"] })),
+  "DM Serif Display": () => unPeso(dmSerif("normal", { weights: ["400"], subsets: ["latin"] })),
+  Merriweather: () => merriweather("normal", { weights: ["400", "700", "900"], subsets: ["latin"] }),
 };
 export const FUENTES_DISPONIBLES = Object.keys(FUENTES);
 const cargadas = new Map<string, string>();
@@ -56,4 +107,4 @@ export const TEMAS: Record<string, Tema> = {
 export const completarTema = (t?: Partial<Tema>): Tema => ({ ...TEMAS.alen, ...(t || {}) });
 
 /** Peso para títulos: las serif de un solo peso (Marcellus, Cormorant) van en 400; las demás en 700. */
-export const pesoTitulo = (nombre: string) => (["Marcellus", "Cormorant Garamond"].includes(nombre) ? 400 : 700);
+export const pesoTitulo = (nombre: string) => (["Marcellus", "Cormorant Garamond", "Bebas Neue", "Anton", "Archivo Black", "DM Serif Display"].includes(nombre) ? 400 : 700);

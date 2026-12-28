@@ -1,5 +1,6 @@
 import React from 'react';
 import { Palette, Wand2 } from 'lucide-react';
+import { FUENTES, mezclar } from './catalogo.js';
 
 // Colores y letras que usan los estilos "con roles" (p. ej. G · Placas premium): el estilo pone la forma,
 // la marca pone la paleta. Se guarda en preferencias.tema y viaja en cada pedido de Editar como pedido.tema.
@@ -16,14 +17,10 @@ const LETRAS = [
   ['fuenteTexto', 'Letra de frases'],
   ['fuenteSubtitulo', 'Letra de subtítulos'],
 ];
-// Las mismas que sabe cargar el estilo en Remotion (remotion-collage/src/g/tema.ts).
-export const FUENTES = ['Inter', 'Montserrat', 'Barlow', 'Marcellus', 'Cormorant Garamond', 'Playfair Display', 'Libre Baskerville', 'Lora', 'Noto Serif'];
 
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-const hex = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('').toUpperCase();
 const luz = (h) => { const [r, g, b] = rgb(h); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const satur = (h) => { const c = rgb(h); return Math.max(...c) - Math.min(...c); };
-const mezclar = (a, b, k) => hex(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * k));
 
 // Propuesta a partir de la paleta del brand book: lo más oscuro de fondo, lo más saturado de principal, lo más claro de texto.
 export function sugerirTema(colores, fuentes) {
@@ -78,7 +75,7 @@ export default function TemaMarca({ marca, tema = {}, onTema }) {
         ))}
       </div>
       <div className="pie-bloque">
-        <span className="sub">{completo ? 'Listo: los estilos con roles usan esta paleta.' : 'Si falta algún color, el estilo usa el de Alen (azul y negro).'}</span>
+        <span className="sub">{completo ? 'Listo: los estilos con roles usan esta paleta.' : 'Si falta algún color, se usa el del ejemplo del estilo.'}</span>
         {sugerido && <button className="btn-ghost chico" onClick={() => onTema({ ...sugerido, ...Object.fromEntries(Object.entries(t).filter(([, v]) => v)) })}><Wand2 size={14} /> Completar desde la paleta</button>}
       </div>
     </section>

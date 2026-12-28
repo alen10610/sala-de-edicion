@@ -3,6 +3,7 @@ import { Plus, Trash2, Pencil, Check, X, ArrowRight, Inbox } from 'lucide-react'
 import { biblioteca, formatoTiempo } from '../../api.js';
 import { SelectorAlcance } from '../biblioteca/comunes.jsx';
 import '../marcas/marcas.css';
+import ModoDesarrollador, { useDesarrollador } from './ModoDesarrollador.jsx';
 import './reglas.css';
 
 // Reglas que valen para todas las ediciones (o para todo un tipo de trabajo).
@@ -11,18 +12,20 @@ const ALCANCES = [['general', 'Todo'], ['clientes', 'Clientes'], ['reels', 'Reel
 const NOMBRE_ALCANCE = Object.fromEntries(ALCANCES);
 const TEMAS = [['audio', 'Voz y audio'], ['imagen', 'Imagen y color'], ['textos', 'Textos y subtítulos'], ['animacion', 'Animación y ritmo'], ['contenido', 'Contenido y guion'], ['entrega', 'Revisión y entrega']];
 const NOMBRE_TEMA = Object.fromEntries(TEMAS);
+// Un tema desconocido va a «Otras»: ninguna regla queda escondida.
+const temaDe = (r) => (r.tema === 'texto' ? 'textos' : NOMBRE_TEMA[r.tema] ? r.tema : '');
 const hoy = () => new Date().toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric', year: 'numeric' });
 
-function FilaRegla({ r, onCambio }) {
+function FilaRegla({ r, onCambio, bloqueada }) {
   const [editando, setEditando] = useState(false);
   const [texto, setTexto] = useState(r.texto);
   const [alcance, setAlcance] = useState(r.alcance.tipo);
-  const [tema, setTema] = useState(r.tema || '');
+  const [tema, setTema] = useState(temaDe(r));
   const guardar = async () => { onCambio(await biblioteca.actualizarRegla(r.id, { texto, alcance: { tipo: alcance }, tema })); setEditando(false); };
   const alternar = async () => onCambio(await biblioteca.actualizarRegla(r.id, { activa: !r.activa }));
-  const borrar = async () => { if (confirm('¿Borrar esta regla? No se puede deshacer desde la app.')) onCambio(await biblioteca.borrarRegla(r.id)); };
+  const borrar = async () => { if (confirm('¿Borrar esta regla? Se puede recuperar desde Versiones → Reglas.')) onCambio(await biblioteca.borrarRegla(r.id)); };
 
-  if (editando) {
+  if (editando && !bloqueada) {
     return (
       <div className="fila-regla editando">
         <textarea rows={3} value={texto} onChange={(e) => setTexto(e.target.value)} />
@@ -38,21 +41,21 @@ function FilaRegla({ r, onCambio }) {
   }
   return (
     <div className={`fila-regla ${r.activa ? '' : 'apagada'}`}>
-      <label className="interruptor-panel" title={r.activa ? 'Activa' : 'Apagada'}>
-        <input type="checkbox" checked={r.activa} onChange={alternar} /><span />
+      <label className="interruptor-panel" title={bloqueada ? 'Bloqueada: activá el modo desarrollador para cambiarla' : r.activa ? 'Activa' : 'Apagada'}>
+        <input type="checkbox" disabled={bloqueada} aria-label={r.texto} checked={r.activa} onChange={alternar} /><span />
       </label>
       <span className="fila-texto">
         <span className="regla-texto">{r.texto}</span>
         <span className="fila-sub">{NOMBRE_ALCANCE[r.alcance.tipo]}{r.origen ? ` · ${r.origen}` : ''}</span>
       </span>
-      <button className="quitar-chico" onClick={() => setEditando(true)} aria-label="Editar regla"><Pencil size={14} /></button>
-      <button className="quitar-chico" onClick={borrar} aria-label="Borrar regla"><Trash2 size={14} /></button>
+      {!bloqueada && <button className="quitar-chico" onClick={() => setEditando(true)} aria-label="Editar regla"><Pencil size={14} /></button>}
+      {!bloqueada && <button className="quitar-chico" onClick={borrar} aria-label="Borrar regla"><Trash2 size={14} /></button>}
     </div>
   );
 }
 
 // Comentario de una revisión marcado "que sea regla": se acepta (eligiendo a qué aplica) o se descarta.
-function Propuesta({ p, marcas, estilos, onListo }) {
+function Propuesta({ p, marcas, estilos, onListo, bloqueada }) {
   const [texto, setTexto] = useState(p.texto);
   const [alcance, setAlcance] = useState({ tipo: 'general' });
   const [aviso, setAviso] = useState('');
@@ -70,7 +73,7 @@ function Propuesta({ p, marcas, estilos, onListo }) {
         <span className="espacio" />
         {aviso && <span className="aviso">{aviso}</span>}
         <button className="btn-ghost chico" onClick={descartar}>Descartar</button>
-        <button className="btn chico" onClick={aceptar}><Check size={15} /> Aceptar como regla</button>
+        <button className="btn chico" disabled={bloqueada} title={bloqueada ? 'Activá el modo desarrollador para sumarla' : undefined} onClick={aceptar}><Check size={15} /> Aceptar como regla</button>
       </div>
     </div>
   );
@@ -87,6 +90,7 @@ export default function Reglas() {
   const [tema, setTema] = useState('');
   const [origen, setOrigen] = useState('');
   const [aviso, setAviso] = useState('');
+  const [desarrollador, setDesarrollador] = useDesarrollador();
 
   const cargar = () => { biblioteca.reglas().then(setDatos); biblioteca.propuestas().then(setPropuestas); };
   useEffect(() => { cargar(); biblioteca.marcas().then(setMarcas); biblioteca.estilos().then(setEstilos); }, []);
@@ -101,7 +105,7 @@ export default function Reglas() {
       setTexto(''); setOrigen('');
     } catch (e) { setAviso(e.message); }
   };
-  const grupos = [...TEMAS, ['', 'Otras']].map(([k, v]) => ({ k, v, reglas: visibles.filter((r) => (r.tema || '') === k) })).filter((g) => g.reglas.length);
+  const grupos = [...TEMAS, ['', 'Otras']].map(([k, v]) => ({ k, v, reglas: visibles.filter((r) => temaDe(r) === k) })).filter((g) => g.reglas.length);
   const cuenta = (tipo) => datos.reglas.filter((r) => r.activa && r.alcance.tipo === tipo && r.alcance.ref);
   const porRef = (tipo, id) => cuenta(tipo).filter((r) => r.alcance.ref === id).length;
   const marcasConReglas = marcas.filter((m) => porRef('marca', m.id));
@@ -109,15 +113,16 @@ export default function Reglas() {
 
   return (
     <div className="reglas-panel entrada">
+      <ModoDesarrollador activo={desarrollador} onCambio={setDesarrollador} />
       {propuestas.length > 0 && (
         <section className="card bloque-marca">
           <h3><Inbox size={17} /> Propuestas desde tus comentarios <span className="contador-chico">{propuestas.length}</span></h3>
           <p className="sub">Comentarios de revisiones marcados como “que sea regla”. Elegí a qué aplican: todo, un tipo, una marca o un estilo.</p>
-          {propuestas.map((p) => <Propuesta key={p.id} p={p} marcas={marcas} estilos={estilos} onListo={cargar} />)}
+          {propuestas.map((p) => <Propuesta key={p.id} p={p} marcas={marcas} estilos={estilos} onListo={cargar} bloqueada={!desarrollador} />)}
         </section>
       )}
 
-      <section className="card bloque-marca">
+      {desarrollador && <section className="card bloque-marca">
         <h3>Nueva regla general</h3>
         <p className="sub">Para cosas que valen en toda edición: tonos de voz, volúmenes, errores a evitar. Si es de un cliente, cargala en su marca; si es de un estilo, en el estilo.</p>
         <textarea rows={3} placeholder="Ej.: La música nunca entra antes del segundo 2." value={texto} onChange={(e) => setTexto(e.target.value)} />
@@ -132,7 +137,7 @@ export default function Reglas() {
           {aviso && <span className="aviso">{aviso}</span>}
           <button className="btn chico" disabled={!texto.trim()} onClick={crear}><Plus size={15} /> Agregar regla</button>
         </div>
-      </section>
+      </section>}
 
       <div className="filtros-reglas">
         <nav className="segmentos">
@@ -147,7 +152,7 @@ export default function Reglas() {
       {grupos.map((g) => (
         <section key={g.k} className="card bloque-marca">
           <h3>{g.v} <span className="contador-chico">{g.reglas.filter((r) => r.activa).length}</span></h3>
-          <div>{g.reglas.map((r) => <FilaRegla key={r.id + r.texto + r.activa + (r.tema || '') + r.alcance.tipo} r={r} onCambio={setDatos} />)}</div>
+          <div>{g.reglas.map((r) => <FilaRegla key={r.id + r.texto + r.activa + (r.tema || '') + r.alcance.tipo} r={r} onCambio={setDatos} bloqueada={!desarrollador} />)}</div>
         </section>
       ))}
       {!grupos.length && <p className="sub">No hay reglas para este tipo.</p>}

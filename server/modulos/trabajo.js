@@ -12,6 +12,7 @@ import { spawn } from 'node:child_process';
 import { alAgregar, guardarCola, leerCola } from './cola.js';
 import { carpetasConfig, leerConfig } from './proyectos.js';
 import { INSTRUCCION, anotar, leerMarca, pausar, recordar, resumir } from './avance.js';
+import { seguir as seguirGasto } from './uso.js';
 import { DATOS, PUBLICA, PUERTO, RAIZ_SALA, enDatos } from './ajustes.js';
 
 const RUTA = enDatos('trabajo.json');
@@ -87,6 +88,7 @@ function correr(p) {
   const hijo = spawn(q(claude), args.map(q), { cwd: carpetasConfig().trabajo || os.homedir(), env, windowsHide: true, shell: porShell });
   const yo = { id: p.id, hijo, parado: false };
   actual = yo;
+  const gasto = seguirGasto({ id: p.id, nombre: nombreDe(p) });
   let resto = '', errores = '', final = null, cerrado = false, frenadas = [];
   hijo.stdin.on('error', () => {});
   hijo.stdin.end(instruccion(p, retoma));
@@ -98,6 +100,7 @@ function correr(p) {
     resto = lineas.pop();
     for (const l of lineas) {
       let e; try { e = JSON.parse(l); } catch { continue; }
+      gasto.evento(e);
       if (e.session_id && t.sesion !== e.session_id) { t.sesion = e.session_id; guardar(); }
       if (e.type === 'assistant' && !e.parent_tool_use_id) {
         const texto = (e.message?.content || []).filter((c) => c.type === 'text').map((c) => c.text.trim()).filter(Boolean).pop();
@@ -117,6 +120,7 @@ function correr(p) {
     cerrado = true;
     actual = null;
     pausar(t);
+    gasto.cerrar();
     const pedido = leerCola().find((x) => x.id === p.id);
     const texto = [final?.is_error ? final.result || final.subtype : '', (final?.errors || []).join(' '), final ? '' : errores, errorArranque || ''].join(' ');
     if (t.estado === 'fila') { /* contestaron las preguntas antes de que terminara: ya está en la fila */ }

@@ -23,6 +23,7 @@ import * as variantes from './modulos/variantes.js';
 import * as arranque from './modulos/arranque.js';
 import * as equipo from './modulos/equipo.js';
 import * as trabajo from './modulos/trabajo.js';
+import * as uso from './modulos/uso.js';
 import * as versiones from './modulos/versiones.js';
 import * as conexiones from './modulos/conexiones.js';
 
@@ -200,6 +201,7 @@ app.post('/api/cola/:id/respuestas', responder((req) => preguntas.responder(req.
 app.get('/api/cola-procesar', responder(() => trabajo.estado()));
 app.post('/api/cola-procesar', responder((req) => trabajo.procesar(req.body?.pedido)));
 app.post('/api/cola-detener', responder(() => trabajo.detener()));
+app.get('/api/uso', conEquipo((_, req) => uso.uso(trabajo.ejecutableClaude(), req.query.ya === '1')));
 app.put('/api/cola-ajustes', responder((req) => trabajo.ajustar(req.body)));
 
 // ---------- Desde guion (etapa 4) ----------

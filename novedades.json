@@ -66,5 +66,13 @@
   {
     "id": "2026-12-barra-avance",
     "texto": "Barra de progreso en cada video que se está editando, con el porcentaje y un estimado de cuánto falta."
+  },
+  {
+    "id": "2026-12-numero-3d-sin-circulo",
+    "texto": "Estilo «Números 3D detrás»: ya no aparece el círculo que seguía la cara."
+  },
+  {
+    "id": "2026-12-uso-claude",
+    "texto": "Uso de Claude: cuánto llevás usado de las 5 horas y de la semana, y cuánto gastó la Sala en cada trabajo."
   }
 ]

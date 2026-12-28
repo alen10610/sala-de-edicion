@@ -5,13 +5,13 @@
 // 3. Placa de chat en 3D (pantalla inclinada en perspectiva que gira lento, globos que crecen escribiéndose).
 // 4. Sobre la cámara: fila de avatares con anillo brillante, tarjetas de comentarios con barra roja/verde, chips blancos
 //    de vidrio, proceso en pasos con íconos unidos por línea punteada.
-// 5. Titular grande detrás de la cabeza. 6. Anillo de foco alrededor de la cara (SIN tocar el color de la imagen).
+// 5. Titular grande detrás de la cabeza. Nada alrededor de la cara.
 // 7. Pantalla partida: la persona arriba en tarjeta redondeada, grilla de capturas abajo, pastilla en la costura.
 // 8. Silueta blanca de apertura. 9. Sonido. 10. Ritmo: algo nuevo cada 2-4 s.
 import React from "react";
 import { AbsoluteFill, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio, Video } from "@remotion/media";
-import { ReelBase, ap, clamp, duracionBase, usarCara, type AnuncioBase, type Grupo, type Palabra, usarEfecto } from "./base";
+import { ReelBase, ap, clamp, duracionBase, type AnuncioBase, type Grupo, type Palabra, usarEfecto } from "./base";
 import { C, CARA, CARA_Y, CARPETA, MENTON, P_MUESTRA, W, aclarar, oscurecer, tamanoQueEntra } from "./comun";
 import { SvgIcono, type Icono } from "./iconos";
 import { Numero3D } from "./numero3d";
@@ -148,23 +148,6 @@ const TitularDetras: React.FC<{ tema: Tema; t: string; chico?: string }> = ({ te
   );
 };
 
-/** Anillo de foco alrededor de la cara: SIGUE la cara (no toca el color de la imagen: solo un círculo con halo que respira). */
-const AnilloFoco: React.FC<{ tema: Tema; cx?: number; cy: number; r?: number }> = ({ tema, cx: cx0 = 540, cy: cy0, r: r0 = 280 }) => {
-  const f = useCurrentFrame();
-  // sigue la cara (seguimiento de la base): centro y tamaño del anillo según la cara del cuadro actual
-  const cara = usarCara();
-  const cx = cara ? cara.x : cx0, cy = cara ? cara.y + cara.h * 0.05 : cy0, r = cara ? Math.max(cara.w, cara.h) * 0.62 : r0;
-  const k = ap(f, 0, 14);
-  const rr = r * (1.3 - 0.3 * k) + Math.sin(f / 10) * 4;
-  return (
-    <AbsoluteFill>
-      <div style={{ position: "absolute", left: cx - rr, top: cy - rr, width: rr * 2, height: rr * 2, borderRadius: 999, border: `4px solid ${aclarar(tema.principal, 0.4)}`, opacity: k,
-        boxShadow: `0 0 40px ${tema.principal}, inset 0 0 40px ${tema.principal}88` }} />
-      <div style={{ position: "absolute", left: cx - rr - 26, top: cy - rr - 26, width: (rr + 26) * 2, height: (rr + 26) * 2, borderRadius: 999, border: `2px dashed ${tema.principal}88`, opacity: k * 0.8, transform: `rotate(${f * 0.6}deg)` }} />
-    </AbsoluteFill>
-  );
-};
-
 /** Placa de chat en 3D: pantalla oscura inclinada en perspectiva, gira lento; globos que crecen mientras se escriben. */
 const Chat3D: React.FC<{ tema: Tema; dur: number; contacto: string; mensajes: { t: string; en: number; mio?: boolean }[] }> = ({ tema, dur, contacto, mensajes }) => {
   const f = useCurrentFrame();
@@ -228,7 +211,6 @@ export const muestraO = (tema: Tema): AnuncioBase => ({
     { donde: "encima", desde: W("Uno, a"), hasta: W("Otro, a la"), C: ({ rel }) => <Chips tema={tema} chips={[{ t: "Familias", en: 10 }, { t: "Plazos", en: rel(W("frena")) }]} y={295} /> },
     { donde: "pantalla", desde: W("Otro, a la"), hasta: W("Otro, al"), C: () => { const d = P_MUESTRA[W("Otro, a la")].s - 0.08; return <Partida tema={tema} desdeFrame={Math.round(d * 30)} fotos={FOTOS} palabras={palabrasEntre(P_MUESTRA, W("Otro, a la"), W("Otro, al"), d)} />; } },
     { donde: "detras", desde: W("Otro, al"), hasta: W("A eso"), tapa: false, C: ({ dur }) => <Numero3D t="3º" color={tema.principal} dur={dur} sonido={GOLPE} /> },
-    { donde: "encima", desde: W("arquitecto"), hasta: W("A eso"), C: () => <AnilloFoco tema={tema} cy={CARA_Y + 20} /> },
     { donde: "detras", desde: W("A eso"), hasta: W("No probamos"), C: () => <TitularDetras tema={tema} chico="A eso le decimos" t="Segmentación" /> },
     { donde: "encima", desde: W("A eso"), hasta: W("No probamos"), tapa: true, C: ({ rel }) => <Proceso tema={tema} pasos={[{ i: "personas", t: "Público", en: 4 }, { i: "rayo", t: "Problema", en: 14 }, { i: "play", t: "Anuncio", en: rel(W("creativa.")) }]} y={1060} /> },
   ],

@@ -35,3 +35,25 @@
 .conexion-codigo { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 8px; }
 .conexion-codigo label { display: flex; flex-direction: column; gap: 6px; }
 .conexion-codigo input { min-width: 260px; padding: 9px 12px; border: 1px solid var(--borde); border-radius: 12px; background: var(--pozo); color: var(--texto); font: inherit; }
+
+/* Uso de Claude: resumen en el riel y detalle en Conexiones */
+.uso-resumen { display: flex; flex-direction: column; gap: 7px; width: 100%; padding: 12px; margin-bottom: 8px; border: 0; border-radius: 12px; background: none; color: var(--texto-suave); font: inherit; font-size: 12.5px; text-align: left; cursor: pointer; }
+.uso-resumen:hover { background: var(--velo-1); }
+.uso-nombre { display: flex; align-items: center; gap: 7px; color: var(--texto-2); }
+.uso-linea { display: grid; grid-template-columns: 50px 1fr 38px; align-items: center; gap: 8px; }
+.uso-linea b { font-weight: 500; text-align: right; color: var(--texto-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.uso-riel { height: 5px; border-radius: 999px; background: var(--velo-4); overflow: hidden; }
+.uso-riel > div { height: 100%; border-radius: inherit; background: var(--acento); }
+.uso-riel > .alto { background: var(--alerta); }
+.uso-riel > .lleno { background: var(--mal); }
+.uso-ventanas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.uso-ventana { display: flex; flex-direction: column; gap: 10px; padding: 18px; }
+.uso-ventana h3, .uso-subtitulo { margin: 0; font-size: 14px; font-weight: 500; }
+.conexiones .uso-grande { font-size: 26px; line-height: 1.2; color: var(--texto); font-variant-numeric: tabular-nums; }
+.uso-grande span { font-size: 13px; color: var(--texto-suave); }
+.uso-sala { display: flex; flex-direction: column; gap: 3px; padding-top: 12px; border-top: 1px solid var(--borde); font-size: 14px; }
+.uso-sala strong { font-weight: 500; }
+.uso-trabajos { list-style: none; margin: 6px 0 0; padding: 0; font-size: 13.5px; }
+.uso-trabajos li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 9px 0; border-top: 1px solid var(--borde); color: var(--texto-2); }
+.uso-trabajos li span:last-child { color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+.uso-trabajos li:first-child { border-top: 0; }

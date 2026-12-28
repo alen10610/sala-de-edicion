@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Check, CircleAlert, ExternalLink, Plug, RefreshCw } from 'lucide-react';
 import { conexiones } from '../../api.js';
 import { useClaude } from './useClaude.js';
+import Uso from './Uso.jsx';
 import './conexiones.css';
 
 const CONECTORES = 'https://claude.ai/settings/connectors';
@@ -74,6 +75,8 @@ export default function Conexiones() {
         </div>
         {claude && claude.instalado && !claude.conectado && <button className="btn" onClick={conectar}><Plug size={16} /> {esperando ? 'Volver a intentar' : 'Conectar Claude'}</button>}
       </section>
+
+      <Uso />
 
       <section className="card">
         <div className="conexion-titulo">

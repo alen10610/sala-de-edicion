@@ -65,6 +65,7 @@ export const api = {
   estadoProcesar: () => pedir('/api/cola-procesar'),
   procesarCola: (pedido) => pedir('/api/cola-procesar', { method: 'POST', body: { pedido } }),
   detenerCola: () => pedir('/api/cola-detener', { method: 'POST' }),
+  uso: (ya) => pedir(`/api/uso${ya ? '?ya=1' : ''}`),
   ajustarCola: (ajustes) => pedir('/api/cola-ajustes', { method: 'PUT', body: ajustes }),
 };
 

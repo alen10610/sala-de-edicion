@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Clapperboard, MonitorPlay, Palette, Layers, ScrollText, Sparkles, Users, History, Plug, WandSparkles } from 'lucide-react';
+import { Clapperboard, MonitorPlay, Palette, Layers, ScrollText, Users, History, Plug, WandSparkles } from 'lucide-react';
 import { api, editar } from '../api.js';
 import ColaEditor from './cola/ColaEditor.jsx';
 import { BarraAvance, useTrabajo } from './cola/Trabajo.jsx';
 import BotonTema from '../BotonTema.jsx';
 import Avisos from './conexiones/Avisos.jsx';
+import { UsoRiel } from './conexiones/Uso.jsx';
 import { useNovedades } from './versiones/Novedades.jsx';
 
 export const SECCIONES = [
@@ -13,7 +14,6 @@ export const SECCIONES = [
   { id: 'marcas', texto: 'Marcas', icono: Palette, ayuda: 'Brand book y reglas de cada cliente' },
   { id: 'estilos', texto: 'Estilos', icono: Layers, ayuda: 'Catálogo de estilos de edición' },
   { id: 'creador', texto: 'Creador de estilos', icono: WandSparkles, ayuda: 'Creá tus propios estilos' },
-  { id: 'motion', texto: 'Motion', icono: Sparkles, ayuda: 'Recursos de motion para cada guion' },
   { id: 'reglas', texto: 'Reglas', icono: ScrollText, ayuda: 'Reglas generales de la app' },
   { id: 'conexiones', texto: 'Conexiones', icono: Plug, ayuda: 'Tu Claude y tus herramientas' },
   { id: 'versiones', texto: 'Versiones', icono: History, ayuda: 'Guardar, volver atrás o a la versión original' },
@@ -91,6 +91,7 @@ export default function Navegacion({ vista, onVista }) {
           ))}
         </nav>
         <Avisos nueva={nueva} onConexiones={() => onVista('conexiones')} />
+        <UsoRiel onAbrir={() => onVista('conexiones')} />
         <button className="riel-pie" onClick={() => setColaAbierta(true)} title="Ver la cola, contestar preguntas del editor y seguir el avance">
           <span className={`punto ${pendientes || enProceso || preguntas ? 'vivo' : ''}`} />
           <div>

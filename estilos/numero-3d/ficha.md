@@ -28,7 +28,7 @@ La única excepción es la fuente de los números 3D: hay que convertirla a mall
    - **chips blancos de vidrio** con texto del color de la marca, y una insignia del número con contorno neón;
    - **proceso en pasos:** íconos en círculos del color de la marca unidos por una línea punteada que se dibuja, con rótulo debajo.
 5. **Titular grande detrás de la cabeza:** blanco con degradé hacia el color de la marca y una línea chica arriba. Siempre entra en una sola línea.
-6. **Anillo de foco alrededor de la cara:** círculo con halo que respira y un anillo punteado que gira. **No se toca el color de la imagen:** el original la pasa a blanco y negro, y eso no se copia.
+6. **Nada alrededor de la cara:** sin círculos, anillos ni marcos que la rodeen o la sigan. No se toca el color de la imagen.
 7. **Pantalla partida:**
    - arriba, la persona en una tarjeta redondeada (la cámara real);
    - abajo, una grilla de capturas difuminadas;

@@ -141,7 +141,7 @@
 .camino-icono { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: var(--acento); background: color-mix(in srgb, var(--acento) 14%, transparent); }
 .camino-texto { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.5; color: var(--texto-2); }
 .camino-texto strong { font-size: 1.15rem; font-weight: 500; letter-spacing: -0.02em; color: var(--texto); }
-.presenta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.presenta { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px; margin-bottom: 8px; }
 .presenta button { padding: 9px 6px; font: inherit; font-size: 12.5px; line-height: 1.25; color: var(--texto-2); cursor: pointer; border-radius: 14px !important; }
 .presenta button.elegida { color: var(--texto); border-color: color-mix(in srgb, var(--acento) 70%, transparent); background: color-mix(in srgb, var(--acento) 9%, var(--pozo)); }
 .paso-video { overflow-y: auto; }

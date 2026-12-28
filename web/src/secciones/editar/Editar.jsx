@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FileText, Upload, Check, Sparkles, Send, Trash2, Inbox, Video } from 'lucide-react';
 import { biblioteca, editar, motion as apiMotion, urlLogo, urlMiniaturaEstilo } from '../../api.js';
 import { VistaMotion } from '../motion/Motion.jsx';
-import { ElegirCamino, ElegirVideos, PasoVideo, PRESENTA } from './Camino.jsx';
+import { ComoSeHace, ElegirCamino, ElegirVideos, PasoVideo, PRESENTA } from './Camino.jsx';
 import PasoRecursos from './PasoRecursos.jsx';
 import PasoMotion from './PasoMotion.jsx';
 import Indicaciones, { useIndicaciones } from './Indicaciones.jsx';
@@ -38,7 +38,7 @@ export function Paso({ n, titulo, hecho, children, extra }) {
 }
 
 // ---------- 1. Guion ----------
-function PasoGuion({ guiones, elegido, onElegir, onCreado, onBorrar, presenta, onPresenta }) {
+function PasoGuion({ guiones, elegido, onElegir, onCreado, onBorrar, comoSeHace }) {
   const sinAsignar = guiones.filter((g) => g.estado === 'sin-asignar');
   const [titulo, setTitulo] = useBorrador('tituloGuion', '');
   const [texto, setTexto] = useBorrador('textoGuion', '');
@@ -68,10 +68,7 @@ function PasoGuion({ guiones, elegido, onElegir, onCreado, onBorrar, presenta, o
         <button className={modo === 'bandeja' ? 'activo' : ''} onClick={() => setModo('bandeja')}>Guardados · {sinAsignar.length}</button>
       </div>
     }>
-      <div className="presenta" role="group" aria-label="Quién lo cuenta">
-        {PRESENTA.map(([k, t, d]) => <button key={k} className={`pozo ${presenta === k ? 'elegida' : ''}`} aria-pressed={presenta === k} title={d} onClick={() => onPresenta(k)}>{t}</button>)}
-      </div>
-      <p className="ayuda-estilo">{PRESENTA.find(([k]) => k === presenta)[2]}</p>
+      {comoSeHace}
       {modo === 'bandeja' && (
         <div className="lista-paso">
           {!sinAsignar.length && (
@@ -364,6 +361,7 @@ export default function Editar({ onVerTablero }) {
   };
 
   if (!guiones) return <div className="cargando">Cargando…</div>;
+  const comoSeHace = <ComoSeHace valor={esVideo ? 'video' : presenta} onElegir={(k) => { if (k === 'video') setCamino('video'); else { setCamino('guion'); setPresenta(k); } }} />;
   const enCurso = guiones.filter((g) => g.estado !== 'sin-asignar');
 
   return (
@@ -393,7 +391,7 @@ export default function Editar({ onVerTablero }) {
 
       {camino && <>
       <div className="pasos">
-        {esVideo ? <PasoVideo video={video} onVideo={setVideo} /> : <PasoGuion presenta={presenta} onPresenta={setPresenta} guiones={guiones} elegido={guion} onElegir={(id) => { setGuion(id); setMotion([]); }} onCreado={(g) => { setGuiones((l) => [g, ...l]); setGuion(g.id); }} onBorrar={borrar} />}
+        {esVideo ? <PasoVideo video={video} onVideo={setVideo} comoSeHace={comoSeHace} /> : <PasoGuion comoSeHace={comoSeHace} guiones={guiones} elegido={guion} onElegir={(id) => { setGuion(id); setMotion([]); }} onCreado={(g) => { setGuiones((l) => [g, ...l]); setGuion(g.id); }} onBorrar={borrar} />}
         <PasoEstilo estilos={estilos} elegido={estilo} onElegir={setEstilo} recursosMotion={recursosMotion} estilosMotion={estilosMotion} onEstilosMotion={setEstilosMotion} />
         <PasoMarca marcas={marcas} reglas={reglas} elegido={marca} onElegir={(id) => { if (id !== marca) setRecursos({}); setMarca(id); }} />
       </div>

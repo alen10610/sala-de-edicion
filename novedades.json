@@ -50,5 +50,9 @@
   {
     "id": "2026-12-dos-caminos",
     "texto": "Editar tiene dos caminos claros: escribir el guion (con avatar o motion graphics) o subir tu video filmado, que se transcribe y se subtitula solo."
+  },
+  {
+    "id": "2026-12-mi-video-grabado",
+    "texto": "En Editar, «Mi video grabado» está al lado de Avatar y Motion graphics: cargás el crudo y sale transcripto, subtitulado y editado."
   }
 ]

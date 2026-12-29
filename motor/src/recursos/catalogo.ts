@@ -43,7 +43,7 @@ export const BARRAS_3D: Recurso<Barras3DProps> = {
   componente: Barras3D,
   ejemplo: {
     marca: MARCAS.neon,
-    calidad: "alta", // versión elegida por Alen (03/12); usar siempre envuelta en <Terminacion>
+    calidad: "alta", // usar siempre envuelta en <Terminacion>
     valores: [0.22, 0.3, 0.38, 0.47, 0.55, 0.63, 0.72, 0.84, 0.95, 1.0, 0.92, 0.98],
     acciones: [
       { tipo: "crecer", t: 0.1, dur: 1.0 },

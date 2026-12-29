@@ -1,11 +1,11 @@
-// ESTILO «Cámara con motions intercalados» (09/12/2026, pedido de Alen): junta TODOS los motions aprobados de la referencia
+// ESTILO «Cámara con motions intercalados»: junta TODOS los motions aprobados de la referencia
 // (Sala → Motion) en un solo estilo, sin cambiarlos. Regla del estilo: los motions se INTERCALAN con
 //   · el avatar de IA (HeyGen, sincronizado con la voz),
 //   · la grabación real de la persona (hablando sincronizada, o tomas de ella sin hablar),
 //   · stock (de la empresa, generado con IA o de bancos),
 //   · o una combinación (tarjeta de vidrio con la toma sobre la placa, o pantalla dividida avatar + stock).
 // Nunca van dos tramos seguidos de la misma fuente (revisarIntercalado() lo controla) y los motions y el stock duran
-// al menos 2,5 s. Colores y letra salen de la marca (pedido.tema → marcaDeTema); con Inter y la paleta de Alen los
+// al menos 2,5 s. Colores y letra salen de la marca (pedido.tema → marcaDeTema); con Inter y la paleta azul de ejemplo los
 // motions se ven exactamente como en sus pruebas.
 // Motions incluidos: titular cinético, anillo contador, ventana de instalación, notificaciones reales, muro de
 // tarjetas en perspectiva, barras 3D (calidad alta), partículas que forman una figura y el marco que pasa a la cámara.

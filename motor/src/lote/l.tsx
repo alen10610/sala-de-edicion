@@ -1,4 +1,4 @@
-// Estilo L «Titular detrás» v2 (base: Pruebas IA/Estilo 10; mejoras pedidas por Alen el 08/12):
+// Estilo L «Titular detrás» v2:
 // 1. TITULAR que se escribe letra por letra (cada letra salta al entrar), con textura de marcador (bordes irregulares
 //    que «hierven»), DETRÁS de la cabeza. Primero la línea chica, después la palabra grande. Sale borrado por bloques
 //    blancos sobre guías finas de diseño. Tecleo por letra.

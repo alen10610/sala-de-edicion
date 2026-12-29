@@ -1,4 +1,4 @@
-"""Revisión automática de un video terminado, antes de entregarlo (pedido de Alen, 08/12).
+"""Revisión automática de un video terminado, antes de entregarlo.
 Uso: .venv/Scripts/python.exe scripts/revisar_video.py <video.mp4> [--voz voz.wav --fondo fondo.wav] [--salida carpeta]
 
 IMAGEN (un cuadro cada 0,5 s; caras con YuNet, textos con RapidOCR):
@@ -16,7 +16,7 @@ import argparse, json, pathlib, re, subprocess, sys
 import cv2, numpy as np
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
-ZONA = dict(arriba=270, abajo=1250, derecha=960, botones_desde=1000)  # zona segura de anuncios (Alen, 12/12)
+ZONA = dict(arriba=270, abajo=1250, derecha=960, botones_desde=1000)  # zona segura de anuncios (regla general)
 
 ap_ = argparse.ArgumentParser()
 ap_.add_argument("video"); ap_.add_argument("--voz"); ap_.add_argument("--fondo"); ap_.add_argument("--salida")

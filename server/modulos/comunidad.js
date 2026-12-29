@@ -2,7 +2,7 @@
 //
 // - Solo viaja lo que escribe, la versión de la Sala y un número al azar de esta instalación
 //   (sirve para limitar abusos). Nada de marcas, guiones, videos ni datos de la PC.
-// - Llegan a un buzón aparte (servicios/sala-comentarios). Leerlo pide una clave que solo tiene la Sala de Alen,
+// - Llegan a un buzón aparte (servicios/sala-comentarios). Leerlo pide una clave que solo tiene la Sala principal,
 //   en su datos/comunidad.json: nunca va al repositorio.
 // - Los mensajes enviados quedan también en datos/comunidad.json, para que la persona los vea.
 import fs from 'node:fs';

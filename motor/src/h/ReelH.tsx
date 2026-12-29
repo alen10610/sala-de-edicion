@@ -34,7 +34,7 @@ export type AnuncioH = {
   subY: number; // borde superior del subtítulo (pecho, debajo del mentón)
   cierreSeg: number;
   pastilla?: boolean; // subtítulos en minúscula con pastilla oscura (variante del anuncio de las 5 lecciones)
-  // SIN persona (pedido de Alen, 10/12): en vez de base.mp4, una secuencia de tomas (stock de la marca, IA o banco) que
+  // SIN persona: en vez de base.mp4, una secuencia de tomas (stock de la marca, IA o banco) que
   // cambian en cada índice de palabra, con el mismo zoom suave y continuo; la voz va aparte en `voz`.
   tomas?: { desde: number; src: string; foto?: boolean; desdeSeg?: number; posicion?: string }[];
   voz?: string;

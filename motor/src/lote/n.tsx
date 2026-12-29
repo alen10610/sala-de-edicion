@@ -1,4 +1,4 @@
-// Estilo N «Historia» v2 (base: Pruebas IA/Estilo 12; mejoras pedidas por Alen el 08/12). SIN persona: relato con voz.
+// Estilo N «Historia» v2. SIN persona: relato con voz.
 // 1. Escenas ARMADAS EN CAPAS (dioramas): recortes sin fondo sobre la cuadrícula negra, con profundidad (cada capa se
 //    mueve a su ritmo: fondo lento, frente rápido).
 // 2. Transición «zoom a través» entre escenas (entradaPlaca: "atraves" en la base).
@@ -157,7 +157,7 @@ export const ManoCelular: React.FC<{ tema: Tema; dur: number; anuncios: string[]
   const cada = Math.max(20, Math.floor(dur / anuncios.length));
   const i = Math.min(anuncios.length - 1, Math.floor(f / cada));
   // pantalla medida sobre mano.png (654x900): centro (192, 306), ~217 x 613, girada -14,4°; la mano se dibuja a 1.4x.
-  // Regla de mockups (Alen, 08/12): la imagen va recortada con la máscara exacta de la pantalla y con el mismo ángulo.
+  // Regla de mockups (general): la imagen va recortada con la máscara exacta de la pantalla y con el mismo ángulo.
   const E = 1.4, ox = 220, oy = 300;
   return (
     <Negro>
@@ -279,4 +279,4 @@ export const muestraN = (tema: Tema, logo?: string, nombre = "Tu marca"): Anunci
   ],
 });
 export const durN = duracionBase(muestraN({} as Tema));
-export const MuestraN: React.FC<{ tema: Tema }> = ({ tema }) => <ReelBase a={tema.principal === "#549EFF" ? muestraN(tema, `${N}logo.png`, "Alen Antoniazzi") : muestraN(tema, undefined, "Ave")} />;
+export const MuestraN: React.FC<{ tema: Tema }> = ({ tema }) => <ReelBase a={muestraN(tema)} />;

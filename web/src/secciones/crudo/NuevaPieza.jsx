@@ -122,7 +122,7 @@ export default function NuevaPieza({ proyecto, onCerrar }) {
               <option value="proponer">Que Claude proponga el estilo</option>
               <option value="nuevo">Estilo nuevo (lo describo en pedidos extra)</option>
               {familias.map((f) => (
-                <optgroup key={f} label={f === 'clientes' ? 'Clientes (SIMS)' : 'Marca personal (reels)'}>
+                <optgroup key={f} label={f === 'clientes' ? 'Clientes' : 'Marca personal (reels)'}>
                   {estilos.filter((e) => e.familia === f).map((e) => <option key={e.id} value={e.id}>{nombreEstilo(e)}</option>)}
                 </optgroup>
               ))}

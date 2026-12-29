@@ -257,7 +257,7 @@ export default function NuevaGuion({ proyecto, onCerrar }) {
       {conSet && <option value="set">Igual que el set</option>}
       {!conSet && <option value="proponer">Que Claude proponga</option>}
       {familias.map((f) => (
-        <optgroup key={f} label={f === 'clientes' ? 'Clientes (SIMS)' : 'Marca personal (reels)'}>
+        <optgroup key={f} label={f === 'clientes' ? 'Clientes' : 'Marca personal (reels)'}>
           {estilos.filter((e) => e.familia === f).map((e) => <option key={e.id} value={e.id}>{nombreEstilo(e)}</option>)}
         </optgroup>
       ))}

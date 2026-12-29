@@ -18,7 +18,7 @@ Es un relato de negocios: la historia de McDonald's.
    - textura de papel (grano);
    - viñeta;
    - **una luz del color de la marca** que entra desde un costado (en el original, el único color fuerte de cada imagen).
-   - Solo sobre las imágenes de apoyo: **nunca sobre la cámara de Alen**.
+   - Solo sobre las imágenes de apoyo: **nunca sobre la cámara de la persona**.
 3. **Movimiento de cámara en cada imagen:** acercamiento (1,04 → 1,16), leve giro y desplazamiento lateral, alternando el sentido.
 4. **Textos sobre las imágenes**, una de dos opciones:
    - **Bloque de neón en dos pesos:** palabras chicas finas (60 px) y palabras clave grandes (128 px), del color principal con brillo. Aparecen palabra por palabra cuando se dicen, encendiéndose como un tubo de neón. Mientras está, no va subtítulo.
@@ -27,7 +27,7 @@ Es un relato de negocios: la historia de McDonald's.
 6. **Dato de neón al costado del cuerpo** cuando se nombra un número o un año («1956»), con su zumbido.
 7. **Transiciones:**
    - **entre dos imágenes:** destello del color de la marca que se abre sobre la imagen que sale (~0,4 s) y whoosh;
-   - **al volver a cámara:** la transición favorita de Alen, la persona recortada que sube y después aparece su fondo (`vueltaPersona`).
+   - **al volver a cámara:** la transición «vuelta a la persona»: la persona recortada que sube y después aparece su fondo (`vueltaPersona`).
 8. **Cierre:** degradé del color de la marca con líneas diagonales que se deslizan, y el logo que aparece con glitch de separación de color (~0,6 s). Debajo, «▶ Ver el video».
 9. **Sonido** (mezclado con `mezcla_sfx.py`, ~-22 dB y medios recortados):
    - subida al entrar cada imagen;
@@ -45,12 +45,12 @@ Es un relato de negocios: la historia de McDonald's.
 ## Código
 - Estilo: `motor/src/lote/k.tsx`, sobre la base común `src/lote/base.tsx`.
 - Imágenes de la muestra: `public/anuncios/k/` (pareja, mujer, obra, presupuestos y arquitecto, generadas con IA).
-- Muestras: `MuestraK-Alen` (con el logo de Alen) y `MuestraK-Ave`.
+- Muestra: `MuestraK`.
 
 ## Receta de recursos (regla «Recursos visuales por guion», 09/12/2026)
 La línea del estilo no cambia. Los recursos visuales salen del guion de cada pieza y del rubro de la marca, nunca de la muestra del estilo. Proceso completo en `motor/CLAUDE.md`, sección «Recursos visuales por guion».
 - Ya funciona así: una imagen IA por frase con escenas concretas de lo que se dice, pasada por `scripts/imagen_impresa.py`. Los objetos de neón y las cifras salen del guion.
 - Prompt base: «fotografía documental de [escena de la frase], encuadre vertical, luz natural con contraste, sin texto». La luz del color de la marca la pone el código.
 
-## Zona segura de anuncios (14/12/2026, aprobado por Alen)
+## Zona segura de anuncios
 Todo el texto entre y=270 e y=1250 (regla general): el bloque de neón y los rótulos de nombre quedan entre y 270 y 1250.

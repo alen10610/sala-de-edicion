@@ -33,7 +33,7 @@ La única letra fija es la «a mano» de la pizarra (Gochi Hand), porque imita u
   6. CTA con flechas.
   - Variante: «5 lecciones», con un número de lección por bloque.
 
-## Cambios respecto de los originales (reglas de Alen)
+## Cambios respecto de los originales (reglas generales)
 - **Zooms:** en los originales hay cortes de encuadre (toma cenital de la mesa, cambio de plano). Con avatar va un solo plano con zoom suave y continuo.
 - **Texto una sola vez:** sobre la palabra gigante, la pizarra, el árbol y la placa degradé no va subtítulo.
 - **Sin color sobre la cámara:** en los originales hay lavados de color naranja sobre la persona. Acá el destello solo aparece en la entrada y la salida de las placas, nunca como filtro del video.
@@ -42,7 +42,7 @@ La única letra fija es la «a mano» de la pizarra (Gochi Hand), porque imita u
 ## Código
 - Piezas: `motor/src/h/piezas.tsx`.
 - Motor: `src/h/ReelH.tsx`. Las escenas usan índices de palabra con `buscadorH`, y `en` marca cuándo aparece cada ítem.
-- Muestras: composiciones `MuestraH-Alen` y `MuestraH-Ave` (`src/h/muestra.tsx`), con los primeros 24 s de «Cinco anuncios».
+- Muestra: `MuestraH` (`src/h/muestra.tsx`), con los primeros 24 s de «Cinco anuncios».
 
 ## Receta de recursos (regla «Recursos visuales por guion», 09/12/2026)
 La línea del estilo no cambia. Los recursos visuales salen del guion de cada pieza y del rubro de la marca, nunca de la muestra del estilo. Proceso completo en `motor/CLAUDE.md`, sección «Recursos visuales por guion».

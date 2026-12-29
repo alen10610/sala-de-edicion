@@ -1,10 +1,10 @@
-// Muestra del estilo «Cámara con motions intercalados» (09/12/2026): caso de un cliente del VSL de SIMS (avatar de Alen, 100,9 a 152,6 s).
-// Intercala avatar, tomas reales de Alen (sin hablar), stock de SIMS (IA y CRM), dos combinaciones y los 8 motions.
+// Muestra del estilo «Cámara con motions intercalados». Es un ejemplo de datos: las tomas no vienen en el paquete.
+// Intercala avatar, tomas reales de la persona (sin hablar), stock (IA y capturas), dos combinaciones y los 8 motions.
 import P from "./muestra.palabras.json";
 import type { AnuncioP } from "./ReelP";
 import { TEMAS, type Tema } from "../g/tema";
 
-const IMG = (n: string) => `vsl-sims/img/${n}`;
+const IMG = (n: string) => `ejemplo-p/img/${n}`;
 const MURO = [
   "ia - casa blanca al anochecer con ventanales.jpg", "ia - casa de barrio con ventana de esquina.jpg", "ia - casa de ladrillo con balcon y corrediza.jpg",
   "ia - living vacio con pared de ventanas.jpg", "ia - taller de aberturas con marcos terminados.jpg", "ref - casa con ventanales frente a pileta.jpg",
@@ -14,9 +14,9 @@ const MURO = [
 
 export const muestraP = (tema?: Partial<Tema>): AnuncioP => ({
   palabras: P,
-  avatar: "vsl-sims/avatar_v2b/toma completa.mp4",
+  avatar: "ejemplo-p/avatar_v2b/toma completa.mp4",
   avatarDesde: 100.88,
-  tema: tema ?? TEMAS.alen,
+  tema: tema ?? TEMAS.azul,
   clave: [13, 14, 27, 32, 48, 70, 84, 95, 127, 136, 160, 165, 166],
   tramos: [
     { desde: 0, fuente: "avatar" },
@@ -32,14 +32,14 @@ export const muestraP = (tema?: Partial<Tema>): AnuncioP => ({
       formar: 54, chorrear: [59, 66], error: 63, deshacer: 67,
       instalando: { titulo: "Agente de IA", estado: "Cobrando chats…", estadoFinal: "Cobra hasta los que no sirven", entrar: 59, progreso: [60, 65], listo: 66, error: true } } },
     { desde: 68, fuente: "avatar", entrada: "marco" },
-    { desde: 85, fuente: "combo", src: "vsl-sims/crm/crm - ficha de contacto.mp4", combo: { forma: "dividido" } },
+    { desde: 85, fuente: "combo", src: "ejemplo-p/crm/crm - ficha de contacto.mp4", combo: { forma: "dividido" } },
     { desde: 96, fuente: "motion", motion: { tipo: "muro", titular: [[{ texto: "Todo", i: 96 }, { texto: "el", i: 97 }, { texto: "*pedido*", i: 98 }]],
       imagenes: MURO, revelar: 111, alejarHasta: 115, destacadas: [
         { img: IMG("ia - casa de ladrillo con balcon y corrediza.jpg"), etiqueta: "Qué obra es", i: 96, col: -1 },
         { img: IMG("ia - living vacio con pared de ventanas.jpg"), etiqueta: "Las medidas", i: 102, col: 1 },
         { img: IMG("ref - esquina con ventanales negros living.jpg"), etiqueta: "La foto", i: 109, col: 0 },
       ] } },
-    { desde: 116, fuente: "combo", src: "vsl-sims/crm/crm - inicio para hacer hoy.mp4",
+    { desde: 116, fuente: "combo", src: "ejemplo-p/crm/crm - inicio para hacer hoy.mp4",
       combo: { forma: "tarjeta", titular: [[{ texto: "Ordenado", i: 121 }, { texto: "al", i: 122 }, { texto: "*CRM*", i: 123 }]] } },
     { desde: 124, fuente: "avatar" },
     { desde: 138, fuente: "persona", src: "estilo-p/persona/caminando.mp4", desdeSeg: 2 },

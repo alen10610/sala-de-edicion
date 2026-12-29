@@ -1,5 +1,5 @@
-// Preguntas del editor: mientras edita un pedido, Claude puede dejarle preguntas a Alen en la cola.
-// El pedido queda "esperando-respuesta"; Alen contesta desde la Sala (opciones, texto o nota de voz)
+// Preguntas del editor: mientras edita un pedido, Claude puede dejarle preguntas a la persona en la cola.
+// El pedido queda "esperando-respuesta"; la persona contesta desde la Sala (opciones, texto o nota de voz)
 // y el pedido vuelve a "pendiente" con las respuestas, para que el editor siga desde ahí.
 // El trabajo de Claude (de fondo) está en trabajo.js.
 import crypto from 'node:crypto';
@@ -34,7 +34,7 @@ export function preguntar(id, { preguntas } = {}) {
   return pedido;
 }
 
-// Alen contesta: { respuestas: { <idPregunta>: { texto, audio? } } }. Hace falta responder todas las abiertas.
+// La persona contesta: { respuestas: { <idPregunta>: { texto, audio? } } }. Hace falta responder todas las abiertas.
 export function responder(id, { respuestas } = {}) {
   const cola = leerCola();
   const pedido = buscarPedido(cola, id);

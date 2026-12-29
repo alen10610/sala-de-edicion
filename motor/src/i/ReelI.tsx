@@ -1,4 +1,4 @@
-// Estilo I «Elegante» (base: Pruebas IA/Estilo 14.mp4, 08/12/2026). Se adapta a la marca (tema de src/g/tema.ts).
+// Estilo I «Elegante». Se adapta a la marca (tema de src/g/tema.ts).
 // - Frases «al pecho»: debajo del micrófono (subY + 120). Blancas con sombra doble para leerse sobre ropa clara.
 // - Cámara a pantalla completa con un acercamiento lento y continuo (de 1,00 a 1,06 en todo el video).
 // - Tipografía cinética: cada frase aparece palabra por palabra (de gris desenfocado a blanco nítido) al lado de la
@@ -12,7 +12,7 @@ import { fuente, pesoTitulo, type Tema } from "../g/tema";
 
 export type Palabra = { w: string; s: number; e: number };
 export type PlacaI = { desde: number; hasta: number; texto: string; clara?: boolean; minSeg?: number }; // índices de palabra
-/** Duración mínima de cada placa de color (pedido de Alen, 08/12: de 2 a 3 s; en 1 s queda mal). */
+/** Duración mínima de cada placa de color (de 2 a 3 s; en 1 s queda mal). */
 export const PLACA_MIN_SEG = 2.5;
 export type AnuncioI = {
   carpeta: string;

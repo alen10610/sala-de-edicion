@@ -50,7 +50,7 @@ La única excepción es la fuente de los números 3D: hay que convertirla a mall
 - Estilo: `motor/src/lote/o.tsx`.
 - Números 3D: `src/lote/numero3d.tsx` (con `public/anuncios/o/fuente3d.json`).
 - Base común: `src/lote/base.tsx`.
-- Muestras: `MuestraO-Alen` y `MuestraO-Ave`.
+- Muestra: `MuestraO`.
 
 ## Receta de recursos (regla «Recursos visuales por guion», 09/12/2026)
 La línea del estilo no cambia. Los recursos visuales salen del guion de cada pieza y del rubro de la marca, nunca de la muestra del estilo. Proceso completo en `motor/CLAUDE.md`, sección «Recursos visuales por guion».
@@ -58,5 +58,5 @@ La línea del estilo no cambia. Los recursos visuales salen del guion de cada pi
 - **Contactos, comentarios y chips:** con nombres, frases y fotos acordes al rubro de la marca (fotos IA de personas del rubro). Nada de los textos de la muestra.
 - **Íconos del proceso:** los del paso que se nombra; si falta uno, se dibuja en `src/lote/iconos.tsx`.
 
-## Zona segura de anuncios (14/12/2026, aprobado por Alen)
+## Zona segura de anuncios
 Todo el texto entre y=270 e y=1250 (regla general): la persona baja 40 px (`bajar: 40`): subtítulo más chico, avatares y chips arriba a los costados de la cabeza, comentarios y proceso suben.

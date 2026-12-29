@@ -1,4 +1,4 @@
-// Estilo K «Documental neón» v2 (base: Pruebas IA/Estilo 9; mejoras pedidas por Alen el 08/12):
+// Estilo K «Documental neón» v2:
 // 1. Imágenes de apoyo DEL TEMA (generadas con IA por guion, sin texto) con tratamiento «impreso»: blanco y negro con
 //    contraste, trama de puntos (semitono), textura de papel y una luz del color de la marca que entra de un costado.
 //    Movimiento de cámara: acercamiento + leve giro + desplazamiento (nunca un zoom plano).
@@ -7,7 +7,7 @@
 // 3. Subtítulo sobre la cámara en dos registros: clave en MAYÚSCULA condensada y negrita, resto normal; dato de neón al
 //    costado del cuerpo cuando hay un número.
 // 4. Transiciones: entre imágenes, destello del color de la marca SOBRE la imagen que sale; al volver a cámara, la
-//    transición favorita de Alen (la persona recortada sube y después aparece su fondo). Nunca color sobre la cámara.
+//    transición «vuelta a la persona» (la persona recortada sube y después aparece su fondo). Nunca color sobre la cámara.
 // 5. Cierre: logo de la marca que aparece con glitch (separación de color) sobre el degradé con líneas.
 // 6. Sonido: subida al entrar cada imagen, zumbido de tubo de neón en los rótulos, golpe suave en el cierre.
 // 7. Ritmo del original: una imagen cada 3-8 s, de 2,5 a 4 s cada una (mínimo 2,5 s).
@@ -148,7 +148,7 @@ const Cierre: React.FC<{ tema: Tema; logo?: string; nombre: string; t: string }>
   );
 };
 
-// logo y nombre de la marca (Sala → Marcas): en la muestra, el logo de Alen solo con su tema
+// logo y nombre de la marca (Sala → Marcas): sin logo, sale solo el nombre
 export const muestraK = (tema: Tema, logo?: string, nombre = "Tu marca"): AnuncioBase => ({
   carpeta: CARPETA, palabras: P_MUESTRA, tema, caraY: CARA_Y, cierreSeg: 2.6, maxPalabras: 3, vueltaPersona: true, sfx: { swoosh: false }, cara: CARA,
   Sub: subK(["medida.", "problema", "distinto", "obra.", "comparar.", "entrega.", "segmentación", "creativa.", "ciegas."]),
@@ -181,4 +181,4 @@ export const muestraK = (tema: Tema, logo?: string, nombre = "Tu marca"): Anunci
   ],
 });
 export const durK = duracionBase(muestraK({} as Tema));
-export const MuestraK: React.FC<{ tema: Tema }> = ({ tema }) => <ReelBase a={tema.principal === "#549EFF" ? muestraK(tema, `${K}logo.png`, "Alen Antoniazzi") : muestraK(tema, undefined, "Ave")} />;
+export const MuestraK: React.FC<{ tema: Tema }> = ({ tema }) => <ReelBase a={muestraK(tema)} />;

@@ -265,7 +265,7 @@ export function archivoMarca(id, cual) {
 // ---------- Estilos ----------
 // Estilos propios de esta instalación (datos/estilos.json) + paquete de estilos que viene con el programa
 // (estilos/catalogo.json, rutas relativas a esa carpeta; se actualiza con el programa).
-// Los del paquete son fijos: siempre se muestra el original (la Sala de Alen no tiene paquete, así que ahí no hay bloqueo).
+// Los del paquete son fijos: siempre se muestra el original (la Sala principal no tiene paquete, así que ahí no hay bloqueo).
 const PAQUETE = path.join(RAIZ_SALA, 'estilos');
 const propiosEstilos = () => leerJson(path.join(DATOS, 'estilos.json'), []);
 const absoluta = (r) => (r && !path.isAbsolute(r) ? path.join(PAQUETE, r).replace(/\\/g, '/') : r);

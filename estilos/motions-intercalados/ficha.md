@@ -10,9 +10,9 @@
 - `claro` → segundo color del degradé de las palabras clave;
 - `fuenteTitulo` → letra de todos los motions y del subtítulo.
 
-Con Inter y la paleta de Alen, los motions se ven exactamente como en sus pruebas.
+Con Inter y la paleta azul de ejemplo, los motions se ven como en la muestra.
 
-## Regla del estilo (Alen, 09/12)
+## Regla del estilo
 Los motions se **intercalan** entre:
 1. **el avatar de IA** (HeyGen, sincronizado con la voz);
 2. **la grabación real de la persona**: hablando sincronizada con la voz, o tomas de ella sin hablar (caminando, en el campo, en su trabajo);
@@ -69,7 +69,7 @@ Motor: `motor/src/p/ReelP.tsx`. Una pieza es un `AnuncioP`, todo en datos:
 
 En los motions, todos los tiempos se dan como **índice de palabra** (`i`) y el motor los pasa a segundos.
 
-- `EstiloP`: marca de Alen, azul, Inter;
+- `EstiloP`: la muestra, en azul y con Inter.
 
 
 ## Receta de recursos (regla «Recursos visuales por guion», 09/12/2026)

@@ -4,7 +4,7 @@
 // - capas DETRÁS de la persona (texto u objetos que la persona tapa): se dibujan entre la cámara y el recorte de la
 //   persona (`persona.webm`, WebM con alfa hecho con scripts/recortar_persona.py);
 // - capas ENCIMA (sobre la cámara) y capas PANTALLA (placas a pantalla completa);
-// - las placas a pantalla completa duran como mínimo MIN_PLACA s (regla de Alen: un fondo de color de 1 s queda mal)
+// - las placas a pantalla completa duran como mínimo MIN_PLACA s (un fondo de color de 1 s queda mal)
 //   y entran y salen con fundido + desenfoque + escala suaves (nada de cortes secos ni destellos de 2 frames);
 // - subtítulos con el componente de cada estilo, ocultos mientras haya una capa que «tapa» (texto una sola vez).
 import React from "react";
@@ -19,7 +19,7 @@ export const FRENA = Easing.bezier(0.16, 1, 0.3, 1);
 export const MIN_PLACA = 2.5;
 /** Zona segura de Instagram (Reels): arriba tapa la cabecera, abajo el texto/usuario y a la derecha (desde y=1000) los
  *  botones. Ningún texto ni botón importante fuera de esta zona (regla del 08/12). */
-export const ZONA = { arriba: 270, abajo: 1250, derecha: 960 }; // zona segura de anuncios (regla general de Alen, 12/12)
+export const ZONA = { arriba: 270, abajo: 1250, derecha: 960 }; // zona segura de anuncios (regla general)
 export type Cara = { t: number; x: number; y: number; w: number; h: number; boca: number; menton: number };
 /** Cara de la persona en coordenadas de PANTALLA (ya con el zoom de la cámara aplicado), en el cuadro actual. */
 const CaraCtx = React.createContext<Cara | null>(null);
@@ -47,9 +47,9 @@ export type AnuncioBase = {
   maxPalabras?: number; // palabras por subtítulo (por defecto 3)
   cierreSeg: number;
   sinCamara?: boolean; // estilos sin persona (solo la voz)
-  // Vuelta a la persona (Alen, 08/12, segundo 13 de «estilo 8-2»): al terminar una placa y volver a cámara, primero SUBE
+  // Vuelta a la persona: al terminar una placa y volver a cámara, primero SUBE
   // la persona recortada (sin fondo) desde abajo sobre la placa y recién después la placa se desvanece y se completa el
-  // fondo real. SOLO para volver a la persona: nunca con objetos (a Alen le quedó mal). Necesita persona.webm.
+  // fondo real. SOLO para volver a la persona: nunca con objetos (queda mal). Necesita persona.webm.
   vueltaPersona?: boolean;
   aperturaSilueta?: boolean; // el video arranca con la persona como silueta blanca que se revela (~0,5 s); necesita persona.webm
   entradaPlaca?: "suave" | "zoom" | "atraves"; // zoom: acercamiento + desenfoque de movimiento (~0,4 s);
@@ -139,7 +139,7 @@ export const ReelBase: React.FC<{ a: AnuncioBase }> = ({ a }) => {
     const sig = capas.find((o, j) => j > i && o.donde === "pantalla");
     if (sig && sig.d - c.h < 0.1) c.encadena = true;
   });
-  // La vuelta a la persona es la favorita de Alen, pero sin abusar (08/12): solo en la MITAD de las vueltas a cámara
+  // La vuelta a la persona va sin abusar: solo en la MITAD de las vueltas a cámara
   // (la 1.ª, la 3.ª, la 5.ª…); en las demás, el fundido suave de siempre.
   const vueltas = capas.filter((c) => !!a.vueltaPersona && !a.sinCamara && c.donde === "pantalla" && !c.encadena && c.hasta >= 0);
   const conVuelta = (c: (typeof capas)[number]) => vueltas.indexOf(c) >= 0 && vueltas.indexOf(c) % 2 === 0;
@@ -160,7 +160,7 @@ export const ReelBase: React.FC<{ a: AnuncioBase }> = ({ a }) => {
   // música que baja ~8 dB mientras se habla y sube en las pausas (rampas de ~0,25 s)
   const tramos: [number, number][] = [];
   P.forEach((p) => { const u = tramos[tramos.length - 1]; if (u && p.s - u[1] < 0.5) u[1] = p.e; else tramos.push([p.s, p.e]); });
-  // Alen (08/12): el audio estaba mejor ANTES de la pulida → sin bajadas automáticas de música ni de efectos.
+  // Audio: sin bajadas automáticas de música ni de efectos.
   const AUDIO_PULIDO = false;
   const duck = (tt: number) => {
     if (!AUDIO_PULIDO) return 1;

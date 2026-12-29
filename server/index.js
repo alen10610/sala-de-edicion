@@ -203,7 +203,7 @@ app.post('/api/cola/:id/respuestas', responder((req) => preguntas.responder(req.
 app.get('/api/cola-procesar', responder(() => trabajo.estado()));
 app.post('/api/cola-procesar', responder((req) => trabajo.procesar(req.body?.pedido)));
 app.post('/api/cola-detener', responder(() => trabajo.detener()));
-// Comunidad: la Sala pública manda comentarios; la de Alen los lee.
+// Comunidad: la Sala pública manda comentarios; la Sala principal los lee.
 app.get('/api/comunidad', conEquipo(() => comunidad.estado()));
 app.post('/api/comunidad', conEquipo((b) => comunidad.enviar(b)));
 app.get('/api/comunidad/buzon', conEquipo(() => comunidad.buzon()));

@@ -7,7 +7,7 @@ import '../crudo/crudo.css';
 const nombre = (r) => r.split('/').pop();
 const esImagen = (r) => /\.(png|jpe?g|webp)$/i.test(r);
 
-// Videos (o placas) de ejemplo del estilo: los mira Alen para comparar y el editor para copiar el ritmo.
+// Videos (o placas) de ejemplo del estilo: los mira la persona para comparar y el editor para copiar el ritmo.
 export default function Muestras({ estilo, onCambio }) {
   const [actual, setActual] = useState(0);
   const [agregando, setAgregando] = useState(false);

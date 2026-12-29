@@ -127,7 +127,7 @@ function ElegirEquipo({ estado, hacer, ocupado }) {
       <form onSubmit={crear}>
         <h2>{estado.equipos.length ? 'O crear otro equipo' : '3. Crear el equipo'}</h2>
         <p className="arranque-nota">Si te invitaron, no hace falta: el equipo aparece arriba después de entrar.</p>
-        <label>Nombre del equipo<input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Digitalia" required /></label>
+        <label>Nombre del equipo<input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="El nombre de tu agencia" required /></label>
         <label>Tu nombre (así te ven los demás)<input value={miNombre} onChange={(e) => setMiNombre(e.target.value)} required /></label>
         <button className="boton-guardar" type="submit" disabled={ocupado}>Crear equipo</button>
       </form>

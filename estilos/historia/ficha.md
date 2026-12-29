@@ -52,7 +52,7 @@
 - Recortes: `public/anuncios/n/obj/`.
 - Fondo aéreo: `public/anuncios/n/barrio.jpg`.
 - Retratos: reutiliza las imágenes del K (`public/anuncios/k/*_gris.jpg`).
-- Muestras: `MuestraN-Alen` (con el logo de Alen) y `MuestraN-Ave`.
+- Muestra: `MuestraN`.
 
 ## Receta de recursos (regla «Recursos visuales por guion», 09/12/2026)
 La línea del estilo no cambia. Los recursos visuales salen del guion de cada pieza y del rubro de la marca, nunca de la muestra del estilo. Proceso completo en `motor/CLAUDE.md`, sección «Recursos visuales por guion».
@@ -66,5 +66,5 @@ La línea del estilo no cambia. Los recursos visuales salen del guion de cada pi
 - **Cierre digital:** el objeto 3D del rubro de la marca.
 - Las nubes se generan sobre negro (sin recortar).
 
-## Zona segura de anuncios (14/12/2026, aprobado por Alen)
+## Zona segura de anuncios
 Todo el texto entre y=270 e y=1250 (regla general): el subtítulo sube a y≈1180.

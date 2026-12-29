@@ -28,7 +28,7 @@ export default function NuevoProyecto({ espacio, onCerrar }) {
       </div>
       <div className="nueva-grilla">
         <section className="ficha">
-          <label>Nombre<input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Ej.: Videos a cámara – Alen" /></label>
+          <label>Nombre<input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Ej.: Videos a cámara" /></label>
           <label>Marca
             <select value={marca} onChange={(e) => setMarca(e.target.value)}>
               <option value="">Sin marca (se elige después en la receta)</option>

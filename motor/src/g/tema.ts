@@ -1,4 +1,4 @@
-// Estilo G «Placas premium» (base: anuncios de Ave · Servicio HIFU, tanda 2, 04/12/2026).
+// Estilo G «Placas premium».
 // El estilo NO trae colores ni letras propios: usa ROLES que llena la marca elegida en la Sala
 // (Marcas → Brand book → "Colores y letras para los estilos"). Mismo estilo, otra marca = otra paleta.
 import { loadFont as barlow } from "@remotion/google-fonts/Barlow";
@@ -34,10 +34,10 @@ import { loadFont as merriweather } from "@remotion/google-fonts/Merriweather";
 export type Tema = {
   fondo: string; // lo más oscuro de la placa principal (bordes)
   brillo: string; // el centro iluminado de la placa principal
-  principal: string; // color de los números y promesas (dorado en Ave, azul en Alen)
+  principal: string; // color de los números y promesas (p. ej. dorado o azul)
   claro: string; // versión clara del principal (degradé del texto, partículas)
-  texto: string; // texto sobre la placa neutra (crema en Ave)
-  neutro: string; // fondo de la placa de pausa (gris en Ave)
+  texto: string; // texto sobre la placa neutra
+  neutro: string; // fondo de la placa de pausa
   fuenteTitulo: string; // placas principales
   fuenteTexto: string; // placa neutra (frases, objeciones)
   fuenteSubtitulo: string; // subtítulos sobre la cámara
@@ -97,14 +97,14 @@ export const fuente = (nombre: string): string => {
 
 /** Temas de ejemplo. En los pedidos de la Sala el tema viene de la marca (pedido.tema). */
 export const TEMAS: Record<string, Tema> = {
-  // Ave · Servicio HIFU: negro y marrón con dorado, gris con crema (lo de los anuncios originales)
-  ave: { fondo: "#0B0805", brillo: "#3B2A12", principal: "#D7B46A", claro: "#F4E2B0", texto: "#F1E6D2", neutro: "#7B7B7B", fuenteTitulo: "Marcellus", fuenteTexto: "Cormorant Garamond", fuenteSubtitulo: "Libre Baskerville" },
-  // Alen Antoniazzi: negro y azul (#549EFF), gris azulado; Inter como en sus reels
-  alen: { fondo: "#04060B", brillo: "#0E2A57", principal: "#549EFF", claro: "#BFDCFF", texto: "#EAF2FF", neutro: "#2B3240", fuenteTitulo: "Inter", fuenteTexto: "Inter", fuenteSubtitulo: "Inter" },
+  // Negro y marrón con dorado, gris con crema
+  dorado: { fondo: "#0B0805", brillo: "#3B2A12", principal: "#D7B46A", claro: "#F4E2B0", texto: "#F1E6D2", neutro: "#7B7B7B", fuenteTitulo: "Marcellus", fuenteTexto: "Cormorant Garamond", fuenteSubtitulo: "Libre Baskerville" },
+  // Negro y azul, gris azulado; Inter. Es el que completa lo que la marca no define
+  azul: { fondo: "#04060B", brillo: "#0E2A57", principal: "#549EFF", claro: "#BFDCFF", texto: "#EAF2FF", neutro: "#2B3240", fuenteTitulo: "Inter", fuenteTexto: "Inter", fuenteSubtitulo: "Inter" },
 };
 
-/** Completa un tema parcial (lo que trae la marca) con el de Alen. */
-export const completarTema = (t?: Partial<Tema>): Tema => ({ ...TEMAS.alen, ...(t || {}) });
+/** Completa un tema parcial (lo que trae la marca) con el azul de ejemplo. */
+export const completarTema = (t?: Partial<Tema>): Tema => ({ ...TEMAS.azul, ...(t || {}) });
 
 /** Peso para títulos: las serif de un solo peso (Marcellus, Cormorant) van en 400; las demás en 700. */
 export const pesoTitulo = (nombre: string) => (["Marcellus", "Cormorant Garamond", "Bebas Neue", "Anton", "Archivo Black", "DM Serif Display"].includes(nombre) ? 400 : 700);

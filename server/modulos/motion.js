@@ -1,5 +1,5 @@
 // Motion: catálogo de recursos de motion (gráficos 3D, transiciones, textos) que se eligen para cada guion.
-// El catálogo vive en EDICION CLOUDE/recursos/catalogo.json (lo mantiene Claude al construir cada recurso);
+// El catálogo vive en <carpeta de reels>/recursos/catalogo.json (lo mantiene Claude al construir cada recurso);
 // la app lo lee y solo cambia el estado y las notas. Antes de sobrescribir, guarda una copia en datos/respaldos.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,10 +8,10 @@ import { buscarProyecto } from './proyectos.js';
 import { DATOS } from './ajustes.js';
 export const ESTADOS_MOTION = ['aprobado', 'en-prueba', 'descartado', 'por-construir', 'idea'];
 
-// La carpeta de EDICION CLOUDE sale del proyecto de reels de la marca personal (datos/config.json).
+// La carpeta sale del proyecto de reels de la marca personal (datos/config.json).
 const carpetaEdicion = () => {
   const p = buscarProyecto('reels-alen');
-  if (!p?.carpeta) throw new Error('No encuentro la carpeta de EDICION CLOUDE (proyecto reels-alen en config.json)');
+  if (!p?.carpeta) throw new Error('No encuentro la carpeta del catálogo de motion');
   return p.carpeta;
 };
 const rutaCatalogo = () => path.join(carpetaEdicion(), 'recursos', 'catalogo.json');

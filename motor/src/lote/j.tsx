@@ -1,4 +1,4 @@
-// Estilo J «Pasos neón» v2 (base: Pruebas IA/estilo 8 y 8-2; mejoras pedidas por Alen el 08/12):
+// Estilo J «Pasos neón» v2:
 // - APERTURA: objetos 3D bien terminados (PNG recortados) DETRÁS de la persona, entrando desde los costados, flotando,
 //   con sombra y halo del color de la marca; arco de luz en la esquina. Es regla del estilo.
 // - Iconografía: baldosas de ícono con borde neón e insignia numerada, flechas curvas y chispitas dibujadas a mano.

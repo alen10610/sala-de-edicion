@@ -107,7 +107,7 @@ export function crearPedidoDesdeGuion(proyectoId, datos) {
     estilo: datos.estilo || 'proponer',
     voz: datos.voz || 'proponer',
     avatar: datos.avatar || 'ninguno',
-    // Avatar elegido pegando su link de HeyGen (reemplaza a la selección de la grilla) + aclaración de Alen.
+    // Avatar elegido pegando su link de HeyGen (reemplaza a la selección de la grilla) + aclaración de la persona.
     ...(texto(datos.avatarLink) ? { avatar: 'link', avatarLink: texto(datos.avatarLink) } : {}),
     ...(texto(datos.avatarNota) ? { avatarNota: texto(datos.avatarNota) } : {}),
     escribirGuiones,
@@ -118,7 +118,7 @@ export function crearPedidoDesdeGuion(proyectoId, datos) {
   });
 }
 
-// Favoritos públicos de HeyGen: Alen pega el link o el ID del look desde la app.
+// Favoritos públicos de HeyGen: la persona pega el link o el ID del look desde la app.
 export function agregarAvatarFavorito({ enlace, nombre }) {
   const ids = String(enlace || '').match(/[0-9a-f]{32}/gi);
   if (!ids) throw new Error('No encontré un ID de avatar en lo que pegaste (tiene 32 letras y números)');

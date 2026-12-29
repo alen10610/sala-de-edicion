@@ -4,7 +4,7 @@
 
 **Se adapta a la marca** (roles de `pedido.tema`). El verde lima del original pasa a ser `principal`. Las pastillas y las insignias llevan el texto en el color principal muy oscurecido.
 
-## Reglas del estilo (pedidas por Alen)
+## Reglas del estilo
 1. **Apertura con objetos 3D DETRÁS de la persona.** Son objetos bien terminados (PNG recortados) que:
    - entran desde los costados con desenfoque;
    - flotan con un vaivén lento;
@@ -21,7 +21,7 @@
    - primero SUBE la persona recortada, sin fondo, desde abajo y por encima de la placa (~0,5 s);
    - después la placa se desvanece y se completa su fondo real (~0,4 s).
 
-   **Solo para volver a la persona: nunca con objetos** (se probó con la diana y el celular y a Alen le quedó mal). Está en la base común (`vueltaPersona: true` en el anuncio, usa `persona.webm`), así que la puede usar cualquier estilo con persona.
+   **Solo para volver a la persona: nunca con objetos** (se probó con la diana y el celular y quedó mal). Está en la base común (`vueltaPersona: true` en el anuncio, usa `persona.webm`), así que la puede usar cualquier estilo con persona.
 4. **Placas de al menos 2,5 s.** Si van seguidas, la siguiente entra encima de la anterior sin pasar por negro.
 
 ## Cómo es
@@ -52,7 +52,7 @@
 - Estilo: `motor/src/lote/j.tsx`.
 - Base común: `src/lote/base.tsx`.
 - Íconos y objetos: `src/lote/iconos.tsx`.
-- Muestras: `MuestraJ-Alen` y `MuestraJ-Ave`.
+- Muestra: `MuestraJ`.
 
 ## Receta de recursos (regla «Recursos visuales por guion», 09/12/2026)
 La línea del estilo no cambia. Los recursos visuales salen del guion de cada pieza y del rubro de la marca, nunca de la muestra del estilo. Proceso completo en `motor/CLAUDE.md`, sección «Recursos visuales por guion».
@@ -60,5 +60,5 @@ La línea del estilo no cambia. Los recursos visuales salen del guion de cada pi
 - **Baldosas de ícono:** el ícono de cada paso según lo que se dice. Si no está en `src/lote/iconos.tsx`, se dibuja uno nuevo ahí (mismo trazo).
 - **Celular y fotos del paso:** material de la marca (anuncios, capturas, fotos de obra); si falta, IA del tema.
 
-## Zona segura de anuncios (14/12/2026, aprobado por Alen)
+## Zona segura de anuncios
 Todo el texto entre y=270 e y=1250 (regla general): la persona baja 120 px (`bajar: 120`): título y puntos 1-2-3 arriba de la cabeza; pastillas y «Ver el video» en y≈1150.

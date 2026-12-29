@@ -19,8 +19,8 @@ export const MARCAS: Record<string, Marca> = {
     fondo: "#0A0A12", superficie: "#161622", principal: "#54A9EF", secundario: "#7C61F6", acento: "#EE9355",
     error: "#E0569B", texto: "#FFFFFF", tipografia: "Inter",
   },
-  alen: {
-    id: "alen", nombre: "Alen Antoniazzi",
+  azul: {
+    id: "azul", nombre: "Azul (ejemplo)",
     fondo: "#0B0D12", superficie: "#171B24", principal: "#549EFF", secundario: "#7FB8FF", acento: "#FFFFFF",
     error: "#FF5A5A", texto: "#FFFFFF", tipografia: "Inter",
   },

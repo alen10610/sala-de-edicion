@@ -1,4 +1,4 @@
-// Estilo M «Motion editorial» (base: Pruebas IA/Estilo 11). SIN persona: solo la voz y motion graphics que cambian
+// Estilo M «Motion editorial». SIN persona: solo la voz y motion graphics que cambian
 // cada 2,5-5 s, alternando escenas oscuras (objetos con luz de costado) y claras (interfaces limpias de app):
 // pila de tarjetas en 3D, nota que se escribe sola, lista que se arma, muro de palabras repetidas con la clave
 // resaltada, frase final con destellos del color de la marca. Cada escena dura al menos 2,5 s.

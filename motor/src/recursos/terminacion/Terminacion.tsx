@@ -8,7 +8,7 @@ import { CameraMotionBlur } from "@remotion/motion-blur";
 //  3. corrimiento de color leve (aberración cromática)
 //  4. grano fino animado
 //  5. viñeta
-// SOLO para gráficos. Nunca envolver la imagen de cámara de Alen (regla: sin corrección de color).
+// SOLO para gráficos. Nunca envolver la imagen de cámara (regla: sin corrección de color).
 // En la app es el interruptor "calidad final": todo se configura con datos y se puede apagar por partes.
 
 export type TerminacionProps = {

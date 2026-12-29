@@ -31,7 +31,7 @@ const Trazo: React.FC<{ d: string; k: number; color: string; ancho?: number }> =
   <path d={d} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - k} fill="none" stroke={color} strokeWidth={ancho} strokeLinecap="round" strokeLinejoin="round" />
 );
 
-/** Flecha curva dibujada a mano que SIEMPRE apunta a algo (regla de Alen, 08/12, todas las ediciones): se define por
+/** Flecha curva dibujada a mano que SIEMPRE apunta a algo (regla general): se define por
  *  dónde nace (`desde`) y a qué señala (`hacia`, el borde del objetivo); la punta queda orientada hacia el objetivo.
  *  `curva` = cuánto se arquea (px, positivo o negativo). Nunca usar flechas sueltas que no señalen nada. */
 export const FlechaMano: React.FC<{ desde: [number, number]; hacia: [number, number]; curva?: number; color?: string; en?: number; ancho?: number }> = ({ desde, hacia, curva = 60, color = "#fff", en = 0, ancho = 6 }) => {

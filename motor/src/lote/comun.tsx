@@ -42,7 +42,7 @@ export const Cuadricula: React.FC<{ color: string; linea?: string; paso?: number
   <AbsoluteFill style={{ background: color, backgroundImage: `linear-gradient(${linea} 1.5px, transparent 1.5px), linear-gradient(90deg, ${linea} 1.5px, transparent 1.5px)`, backgroundSize: `${paso}px ${paso}px` }}>{children}</AbsoluteFill>
 );
 
-/** Grano de película sutil (para imágenes de apoyo, nunca sobre la cámara de Alen). */
+/** Grano de película sutil (para imágenes de apoyo, nunca sobre la cámara de la persona). */
 export const Grano: React.FC<{ fuerza?: number }> = ({ fuerza = 0.12 }) => {
   const f = useCurrentFrame();
   const sem = Math.floor(f / 2);
@@ -74,7 +74,7 @@ export const Chispas: React.FC<{ color: string; n?: number }> = ({ color, n = 40
 };
 
 /** Tamaño de letra para que `texto` entre en UNA línea dentro de `ancho` px (nunca más grande que `base`).
- *  Regla de Alen (08/12, todas las ediciones): ningún titular puede partirse dejando una letra o palabra colgada
+ *  Regla general (todas las ediciones): ningún titular puede partirse dejando una letra o palabra colgada
  *  abajo. Usar siempre junto con `whiteSpace: "nowrap"`. `escalaX` = compresión horizontal aplicada (p. ej. .82). */
 export const tamanoQueEntra = (texto: string, ancho: number, familia: string, peso: number, base: number, escalaX = 1, espaciado = 0) => {
   try {

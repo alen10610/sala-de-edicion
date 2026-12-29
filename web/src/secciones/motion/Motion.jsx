@@ -4,7 +4,7 @@ import { motion as apiMotion, urlVistaMotion } from '../../api.js';
 import '../marcas/marcas.css';
 import './motion.css';
 
-// Catálogo de recursos de motion (EDICION CLOUDE/recursos/catalogo.json): ver cada uno, su muestra y marcar su estado.
+// Catálogo de recursos de motion (<carpeta de reels>/recursos/catalogo.json): ver cada uno, su muestra y marcar su estado.
 export const ESTADOS = {
   aprobado: ['Aprobado', 'verde'],
   'en-prueba': ['En prueba', 'azul'],

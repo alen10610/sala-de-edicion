@@ -7,7 +7,7 @@ import { FUENTES, mezclar } from './catalogo.js';
 const ROLES = [
   ['fondo', 'Fondo', 'Lo más oscuro de las placas (bordes)'],
   ['brillo', 'Luz del fondo', 'El centro iluminado de la placa principal'],
-  ['principal', 'Principal', 'Números y promesas (el dorado de Ave)'],
+  ['principal', 'Principal', 'Números y promesas'],
   ['claro', 'Principal claro', 'Brillo del texto y partículas'],
   ['neutro', 'Placa de pausa', 'Fondo de las frases y objeciones (el gris)'],
   ['texto', 'Texto de pausa', 'Letra sobre la placa de pausa (el crema)'],

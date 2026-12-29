@@ -1,4 +1,4 @@
-﻿"""Prepara efectos y música para que no tapen la voz (regla de mezcla de Alen).
+﻿"""Prepara efectos y música para que no tapen la voz (regla general de mezcla).
 Uso: mezcla_sfx.py <archivo_o_carpeta> <carpeta_salida> [pico_sfx_dB] [lufs_musica]
 - Recorta medios (EQ: -8 dB en 1 kHz y -6 dB en 2,5 kHz, donde vive la voz).
 - Efectos (.wav): normalizados a pico `pico_sfx_dB` (por defecto -20 dBFS).

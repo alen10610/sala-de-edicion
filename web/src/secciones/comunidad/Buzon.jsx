@@ -1,4 +1,4 @@
-// Comunidad en la Sala de Alen: los comentarios que llegan desde la Sala pública.
+// Comunidad en la Sala principal: los comentarios que llegan desde la Sala pública.
 import React, { useEffect, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { comunidad } from '../../api.js';

@@ -1,4 +1,4 @@
-// Estilo O «Número 3D» v2 (base: Pruebas IA/Estilo 13; mejoras pedidas por Alen el 08/12):
+// Estilo O «Número 3D» v2:
 // 1. Números 3D REALES (Three.js, ver numero3d.tsx) DETRÁS de la persona: bisel, brillo, reflejos; entran desde la cámara.
 // 2. Subtítulo palabra por palabra: la clave grande en negrita del color de la marca, el resto chico; tachadura roja
 //    tipo marcador sobre la palabra que se corrige.

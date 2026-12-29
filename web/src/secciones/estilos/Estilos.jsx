@@ -9,7 +9,7 @@ import Duplicar from './Duplicar.jsx';
 import '../marcas/marcas.css';
 import './estilos.css';
 
-export const FAMILIAS = { propios: 'Mis estilos', clientes: 'Clientes (SIMS)', reels: 'Marca personal', carruseles: 'Carruseles', instructivos: 'Instructivos', 'otros-clientes': 'Otros clientes' };
+export const FAMILIAS = { propios: 'Mis estilos', clientes: 'Clientes', reels: 'Marca personal', carruseles: 'Carruseles', instructivos: 'Instructivos', 'otros-clientes': 'Otros clientes' };
 export const FORMATOS = { vertical: 'Vertical 9:16', horizontal: 'Horizontal 16:9', carrusel: 'Carrusel', cuadrado: 'Cuadrado 1:1' };
 export const codigoEstilo = (e) => (e.familia === 'clientes' ? `${e.id} · ` : '');
 
@@ -181,8 +181,8 @@ function Ficha({ estilo, onCambio }) {
           : (
             <p className="sub">
               {estilo.parametros
-                ? 'Este estilo no tiene ficha aparte: sus pasos están en EDICION CLOUDE/CLAUDE.md y sus medidas en la pestaña Configuración.'
-                : 'Este estilo no tiene ficha aparte: sus pasos están en EDICION CLOUDE/CLAUDE.md (sección Carruseles).'}
+                ? 'Este estilo no tiene ficha aparte: mirá sus medidas en la pestaña Configuración.'
+                : 'Este estilo no tiene ficha aparte: pedile los detalles a tu Claude.'}
             </p>
           )}
       </section>

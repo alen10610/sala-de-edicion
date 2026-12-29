@@ -2,7 +2,7 @@
 
 
 
-**SIN persona:** solo la voz (de un avatar o de Alen) y motion graphics.
+**SIN persona:** solo la voz (de un avatar o grabada) y motion graphics.
 
 **Se adapta a la marca:** acentos en `principal`, letras de la marca.
 
@@ -20,12 +20,12 @@ Alterna escenas **oscuras** (objetos con luz de costado y grano) con escenas **c
 - **Mínimo 2,5 s por escena.** Las escenas seguidas se funden entre sí sin pasar por negro.
 
 ## Código
-`src/lote/m.tsx` (`sinCamara: true`: usa solo el audio de `base.mp4`). Muestras `MuestraM-Alen` y `MuestraM-Ave`.
+`src/lote/m.tsx` (`sinCamara: true`: usa solo el audio de `base.mp4`). Muestra: `MuestraM`.
 
 ## Receta de recursos (regla «Recursos visuales por guion», 09/12/2026)
 La línea del estilo no cambia. Los recursos visuales salen del guion de cada pieza y del rubro de la marca, nunca de la muestra del estilo. Proceso completo en `motor/CLAUDE.md`, sección «Recursos visuales por guion».
 - **Escenas oscuras con objetos:** el objeto del tema de cada frase. Prompt base: «objeto [X] sobre fondo negro, luz dura de costado, sombra marcada, sin texto».
 - **Escenas claras de interfaz:** pantallas con los datos y palabras del guion (no los de la muestra).
 
-## Zona segura de anuncios (14/12/2026, aprobado por Alen)
+## Zona segura de anuncios
 Todo el texto entre y=270 e y=1250 (regla general): el título «5 anuncios» sube a y≈1080–1230.

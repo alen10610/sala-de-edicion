@@ -1,5 +1,5 @@
 // Fragmentos de las mentorías de la semana: lee los .md que arma la tarea de los viernes
-// (trabajo/fragmentos *.md del proyecto de reels) y crea pedidos con los que Alen elige.
+// (trabajo/fragmentos *.md del proyecto de reels) y crea pedidos con los que la persona elige.
 import fs from 'node:fs';
 import path from 'node:path';
 import { buscarProyecto, leerConfig } from './proyectos.js';

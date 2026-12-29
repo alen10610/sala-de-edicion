@@ -30,7 +30,7 @@ Tutorial de portadas para reels.
 8. **Subtítulo:** UNA palabra en mayúsculas, translúcida (80 %), en el pecho.
 9. **Transiciones:**
    - **entrada a las placas:** acercamiento (1,3 → 1) con desenfoque de movimiento en ~0,4 s (`entradaPlaca: "zoom"`), con whoosh;
-   - **vuelta a la persona:** la favorita de Alen (`vueltaPersona`).
+   - **vuelta a la persona:** la persona recortada sube y después aparece su fondo (`vueltaPersona`).
 10. **Ritmo:** titulares de 3 a 6 s, placas de 2,6 a 6 s (mínimo 2,5 s) y pantalla partida larga (hasta 11 s en el original).
 
 ## Lo que no se copia del original
@@ -39,12 +39,12 @@ Tutorial de portadas para reels.
 ## Código
 - Estilo: `motor/src/lote/l.tsx`, sobre la base común `src/lote/base.tsx`.
 - Sonidos: `public/anuncios/l/sfx/` (tecleo, clic, whoosh y neón, mezclados por debajo de la voz).
-- Muestras: `MuestraL-Alen` y `MuestraL-Ave`.
+- Muestra: `MuestraL`.
 
 ## Receta de recursos (regla «Recursos visuales por guion», 09/12/2026)
 La línea del estilo no cambia. Los recursos visuales salen del guion de cada pieza y del rubro de la marca, nunca de la muestra del estilo. Proceso completo en `motor/CLAUDE.md`, sección «Recursos visuales por guion».
 - **Abanico de miniaturas y anuncio que se nombra:** material real de la marca (portadas, anuncios, capturas). Si falta, IA del tema con el formato de una miniatura real, en español legible.
 - **Elementos detrás de la cabeza:** del tema de la frase, recortados (`scripts/recortar_objeto.py`).
 
-## Zona segura de anuncios (14/12/2026, aprobado por Alen)
+## Zona segura de anuncios
 Todo el texto entre y=270 e y=1250 (regla general): la persona baja 80 px (`bajar: 80`): el titular de atrás arranca en y≈290 y los rótulos de las tarjetas suben.

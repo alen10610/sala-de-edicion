@@ -21,7 +21,7 @@ import { DATOS, enDatos } from './ajustes.js';
 // Proyecto de Supabase del equipo. La clave publicable es pública por diseño: los permisos los ponen
 // las políticas de las tablas sala_* (solo miembros del equipo). Cada equipo usa su propio proyecto
 // (se conecta en Sala → Equipo y queda en config.json → equipo.url / equipo.clave); este valor es el
-// del equipo de Alen y la versión comunidad lo deja vacío.
+// del equipo principal y la versión comunidad lo deja vacío.
 export const SUPABASE_POR_DEFECTO = {
   url: '',
   clave: '',

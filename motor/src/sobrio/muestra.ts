@@ -1,20 +1,20 @@
-// Muestra del estilo «Sobrio premium» con un video de Alen (avatar de la VSL de SIMS, toma v2).
+// Muestra del estilo «Sobrio premium». Es un ejemplo de datos: los videos no vienen en el paquete.
 // Tramo: segmentación creativa + filtro (122,3–150,3 s) y CRM + seguimiento (159,6–173,8 s).
-// Recursos anotados en public/anuncios/sobrio-alen/recursos/recursos.json.
-import palabras from "../../public/anuncios/sobrio-alen/palabras.json";
+// Recursos anotados en public/anuncios/sobrio/recursos/recursos.json.
+import palabras from "../../public/anuncios/sobrio/palabras.json";
 import { TEMAS } from "../g/tema";
 import type { AnuncioSobrio } from "./ReelSobrio";
 
-const R = (f: string) => `anuncios/sobrio-alen/recursos/${f}`;
+const R = (f: string) => `anuncios/sobrio/recursos/${f}`;
 
 export const MUESTRA_SOBRIO: AnuncioSobrio = {
   palabras,
-  vocero: "vsl-sims/avatar_v2/toma completa.mp4",
+  vocero: "anuncios/sobrio/vocero.mp4",
   tramos: [
-    { desde: 122.25, hasta: 150.3, base: "anuncios/sobrio-alen/vocero_a.mp4", persona: "anuncios/sobrio-alen/persona_a.webm" },
-    { desde: 159.62, hasta: 173.85, base: "anuncios/sobrio-alen/vocero_b.mp4", persona: "anuncios/sobrio-alen/persona_b.webm" },
+    { desde: 122.25, hasta: 150.3, base: "anuncios/sobrio/vocero_a.mp4", persona: "anuncios/sobrio/persona_a.webm" },
+    { desde: 159.62, hasta: 173.85, base: "anuncios/sobrio/vocero_b.mp4", persona: "anuncios/sobrio/persona_b.webm" },
   ],
-  tema: TEMAS.alen,
+  tema: TEMAS.azul,
   cara: { x: 615, y: 750 },
   correcciones: { 545: "Meta", 622: "sabés", 632: "Hacés" },
   clave: [454, 455, 456, 470, 471, 477, 478, 479, 491, 494, 503, 504, 511, 512, 513, 514, 521, 522, 533, 534, 535, 550, 551, 552, 601, 602, 603, 607, 608, 609, 616, 617, 618, 629, 630, 631, 638, 639, 640],
@@ -38,6 +38,6 @@ export const MUESTRA_SOBRIO: AnuncioSobrio = {
     { tipo: "tarjetas", items: [{ w: 615, src: R("secuencias.mp4") }], hasta: 618 },
     { tipo: "arriba", w: 632, hasta: 640, src: R("whatsapp.mp4"), desde: 3 },
   ],
-  musica: "anuncios/sobrio-alen/musica_eq.wav",
-  sfx: { obturador: "anuncios/sobrio-alen/sfx/obturador_eq.wav", glitch: "anuncios/sobrio-alen/sfx/glitch_eq.wav", swoosh: "anuncios/sobrio-alen/sfx/swoosh_eq.wav" },
+  musica: "anuncios/sobrio/musica_eq.wav",
+  sfx: { obturador: "anuncios/sobrio/sfx/obturador_eq.wav", glitch: "anuncios/sobrio/sfx/glitch_eq.wav", swoosh: "anuncios/sobrio/sfx/swoosh_eq.wav" },
 };

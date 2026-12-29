@@ -1,4 +1,4 @@
-// Bandeja de guiones (los carga Alen o el agente guionista, Shakespeare) y pedidos de edición
+// Bandeja de guiones (los carga la persona o un agente guionista) y pedidos de edición
 // (guion + estilo + marca → pedido en la cola para el agente editor). La app no escribe guiones.
 import fs from 'node:fs';
 import path from 'node:path';

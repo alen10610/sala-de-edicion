@@ -35,7 +35,7 @@ export type AnuncioSobrio = {
 };
 
 const FPS = 30;
-// Zona segura de anuncios (regla general de Alen, 12/12): todo el texto entre y=270 y y=1250 (14 % arriba y 35 % abajo libres).
+// Zona segura de anuncios (regla general): todo el texto entre y=270 y y=1250 (14 % arriba y 35 % abajo libres).
 export const ZONA_ANUNCIOS = { arriba: 270, abajo: 1250 };
 const SUB_ABAJO = 1235; // borde de abajo del subtítulo y de la lista (dentro de la zona segura, debajo del mentón)
 const suave = Easing.bezier(0.45, 0, 0.25, 1);

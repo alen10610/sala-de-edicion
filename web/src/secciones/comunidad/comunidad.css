@@ -21,7 +21,7 @@
 .comunidad-enviados li { padding: 14px 0; border-top: 1px solid var(--borde); }
 .comunidad-enviados p { margin: 5px 0 0; font-size: 14px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-/* Buzón (Sala de Alen) */
+/* Buzón (Sala principal) */
 .buzon-filtros { display: flex; flex-wrap: wrap; gap: 10px; }
 .buzon-filtros button { display: inline-flex; align-items: center; gap: 6px; }
 .buzon-filtros button[aria-pressed='true'] { border-color: var(--acento); background: var(--acento-suave); }

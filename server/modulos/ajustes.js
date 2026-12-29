@@ -1,5 +1,5 @@
 // Dónde viven los datos de esta instalación de la Sala.
-// Por defecto, la carpeta datos/ del repositorio (la Sala de Alen).
+// Por defecto, la carpeta datos/ del repositorio.
 // Otra instalación (colaborador, comunidad, prueba) puede usar otra carpeta con la variable SALA_DATOS.
 import fs from 'node:fs';
 import path from 'node:path';

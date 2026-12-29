@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Clapperboard, MonitorPlay, Palette, Layers, ScrollText, Users, History, Plug, WandSparkles, MessagesSquare } from 'lucide-react';
+import { Clapperboard, MonitorPlay, Palette, Layers, ScrollText, History, Plug, WandSparkles, MessagesSquare } from 'lucide-react';
 import { api, comunidad, editar } from '../api.js';
 import ColaEditor from './cola/ColaEditor.jsx';
 import { BarraAvance, useTrabajo } from './cola/Trabajo.jsx';
@@ -17,7 +17,6 @@ export const SECCIONES = [
   { id: 'reglas', texto: 'Reglas', icono: ScrollText, ayuda: 'Reglas generales de la app' },
   { id: 'conexiones', texto: 'Conexiones', icono: Plug, ayuda: 'Tu Claude y tus herramientas' },
   { id: 'versiones', texto: 'Versiones', icono: History, ayuda: 'Guardar, volver atrás o a la versión original' },
-  { id: 'equipo', texto: 'Equipo', icono: Users, ayuda: 'Trabajar con otras personas sobre los mismos clientes' },
   { id: 'comunidad', texto: 'Comunidad', icono: MessagesSquare, ayuda: 'Mandá tus ideas y comentarios' },
 ];
 

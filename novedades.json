@@ -82,5 +82,9 @@
   {
     "id": "2026-12-duplicar-estilos",
     "texto": "Los estilos originales quedan protegidos: ahora los duplicás con un botón y cambiás tu copia. Si ya habías modificado alguno, tu versión quedó guardada como «(tu versión)»."
+  },
+  {
+    "id": "2026-12-una-persona",
+    "texto": "La Sala queda más simple: sacamos la sección Equipo. Si querés usarla con más gente, escribinos desde Comunidad y vemos una solución para tu caso."
   }
 ]

@@ -29,3 +29,4 @@
 .comunidad .buzon-comentario { gap: 12px; }
 .buzon-comentario > p { margin: 0; font-size: 15px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 .buzon-comentario > small { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.comunidad-equipo { margin: 0; color: var(--texto-2); font-size: 14px; line-height: 1.55; }

@@ -275,7 +275,7 @@ const estilosPaquete = () => leerJson(path.join(PAQUETE, 'catalogo.json'), []).m
 const registroEstilos = () => {
   const paquete = estilosPaquete();
   const ids = new Set(paquete.map((e) => e.id));
-  if (propiosEstilos().some((e) => ids.has(e.id))) separarTocados(); // p. ej. llegó de otra Sala del equipo
+  if (propiosEstilos().some((e) => ids.has(e.id))) separarTocados(); // p. ej. un estilo cambiado a mano
   return [...propiosEstilos().filter((e) => !ids.has(e.id)), ...paquete];
 };
 const guardarEstilos = (lista) => {

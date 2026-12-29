@@ -6,6 +6,6 @@ Trae **11 estilos de edición** listos (Placas con partículas, Pizarra dibujada
 
 - **Instalar (Windows):** descargá el ZIP, extraelo y hacé doble clic en `Instalar Sala de Edicion.bat`. Paso a paso: [docs/instalacion.md](docs/instalacion.md)
 - **Conectar voz, avatar e imágenes:** [docs/conectores.md](docs/conectores.md)
-- **Trabajar con colaboradores sobre los mismos clientes:** [docs/equipo.md](docs/equipo.md)
+- **Usarla con tu equipo:** la Sala está pensada para una persona en su PC. Si querés sumar a más gente, escribinos desde la sección Comunidad y vemos una solución para tu caso.
 
 Funciona en tu PC, con tu cuenta de Claude y tus cuentas de ElevenLabs, HeyGen, Magnific o Higgsfield. Tus marcas, guiones y videos quedan solo en tu computadora.

@@ -39,6 +39,7 @@ export default function Comunidad() {
 
   return (
     <div className="comunidad">
+      <p className="comunidad-equipo">¿Querés usar la Sala con tu equipo? Escribinos por acá y dejá tu contacto: vemos una solución para tu caso.</p>
       <form className="card" onSubmit={enviar}>
         <fieldset className="comunidad-tipos" disabled={enviando}>
           <legend>¿Qué nos querés contar?</legend>

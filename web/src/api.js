@@ -21,6 +21,13 @@ export const conexiones = {
   herramientas: (forzar) => pedir(`/api/conexiones/herramientas${forzar ? '?forzar=1' : ''}`),
 };
 
+export const comunidad = {
+  estado: () => pedir('/api/comunidad'),
+  enviar: (datos) => pedir('/api/comunidad', { method: 'POST', body: datos }),
+  buzon: () => pedir('/api/comunidad/buzon'),
+  marcar: (id, estado) => pedir('/api/comunidad/buzon', { method: 'POST', body: { id, estado } }),
+};
+
 export const versiones = {
   novedades: () => pedir('/api/actualizacion'),
   estado: () => pedir('/api/versiones'),
@@ -85,6 +92,7 @@ export const biblioteca = {
   guardarFichaEstilo: (id, texto) => pedir(`/api/estilos/${id}/ficha`, json('PUT', { texto })),
   guardarParametros: (id, clave, valor) => pedir(`/api/estilos/${id}/parametros/${clave}`, json('PUT', { valor })),
   actualizarEstilo: (id, cambios) => pedir(`/api/estilos/${id}`, json('PUT', cambios)),
+  duplicarEstilo: (id, nombre) => pedir(`/api/estilos/${id}/duplicar`, json('POST', { nombre })),
   pedirCambioEstilo: (id, cambios) => pedir(`/api/estilos/${id}/cambios`, json('POST', { cambios })),
   pedirEstiloNuevo: (datos) => pedir('/api/estilos-nuevo', json('POST', datos)),
   herramientas: () => pedir('/api/herramientas'),

@@ -26,8 +26,9 @@ import * as trabajo from './modulos/trabajo.js';
 import * as uso from './modulos/uso.js';
 import * as versiones from './modulos/versiones.js';
 import * as conexiones from './modulos/conexiones.js';
+import * as comunidad from './modulos/comunidad.js';
 
-import { PUERTO } from './modulos/ajustes.js';
+import { PUBLICA, PUERTO } from './modulos/ajustes.js';
 biblioteca.migrarRecetasAMarcas(); // una sola vez: la receta de cada proyecto pasa a las preferencias de su marca
 const app = express();
 app.use(express.json({ limit: '20mb' })); // los guiones en .docx llegan en base64
@@ -42,7 +43,7 @@ const conProyecto = (fn) => (req, res) => {
   }
 };
 
-app.get('/api/config', (req, res) => res.json({ ...leerConfig(), carpetas: carpetasConfig(), estados: ESTADOS, primerArranque: !arranque.listo() }));
+app.get('/api/config', (req, res) => res.json({ ...leerConfig(), carpetas: carpetasConfig(), estados: ESTADOS, primerArranque: !arranque.listo(), publica: PUBLICA }));
 // Primer arranque de una instalación nueva (programas de la PC y carpeta de trabajo).
 app.get('/api/arranque', async (req, res) => res.json(await arranque.estado()));
 app.post('/api/arranque', (req, res) => { try { res.json(arranque.completar(req.body || {})); } catch (e) { res.status(400).json({ error: e.message }); } });
@@ -131,6 +132,7 @@ app.put('/api/marcas/:id/preferencias', responder((req) => biblioteca.guardarPre
 app.post('/api/marcas/:id/brandbook', responder((req) => biblioteca.pedirBrandBook(req.params.id, req.body)));
 app.get('/api/estilos', responder(() => biblioteca.listarEstilos()));
 app.post('/api/estilos', responder((req) => biblioteca.registrarEstilo(req.body)));
+app.post('/api/estilos/:id/duplicar', responder((req) => biblioteca.duplicarEstilo(req.params.id, req.body.nombre)));
 app.post('/api/estilos/:id/cambios', responder((req) => biblioteca.pedirCambioEstilo(req.params.id, req.body.cambios)));
 app.post('/api/estilos-nuevo', responder((req) => biblioteca.pedirEstiloNuevo(req.body)));
 // Cambiar de versión reinicia la Sala: no mientras Claude trabaja.
@@ -201,6 +203,11 @@ app.post('/api/cola/:id/respuestas', responder((req) => preguntas.responder(req.
 app.get('/api/cola-procesar', responder(() => trabajo.estado()));
 app.post('/api/cola-procesar', responder((req) => trabajo.procesar(req.body?.pedido)));
 app.post('/api/cola-detener', responder(() => trabajo.detener()));
+// Comunidad: la Sala pública manda comentarios; la de Alen los lee.
+app.get('/api/comunidad', conEquipo(() => comunidad.estado()));
+app.post('/api/comunidad', conEquipo((b) => comunidad.enviar(b)));
+app.get('/api/comunidad/buzon', conEquipo(() => comunidad.buzon()));
+app.post('/api/comunidad/buzon', conEquipo((b) => comunidad.marcar(b)));
 app.get('/api/uso', conEquipo((_, req) => uso.uso(trabajo.ejecutableClaude(), req.query.ya === '1')));
 app.put('/api/cola-ajustes', responder((req) => trabajo.ajustar(req.body)));
 
@@ -270,4 +277,5 @@ const DIST = path.resolve(import.meta.dirname, '../dist');
 app.use(express.static(DIST));
 app.get('*', (req, res) => res.sendFile(path.join(DIST, 'index.html')));
 
+try { biblioteca.separarTocados(); } catch (e) { console.error('No se pudieron separar los estilos modificados:', e.message); }
 app.listen(PUERTO, '127.0.0.1', () => { console.log(`Sala de Edición → http://localhost:${PUERTO}`); equipo.iniciar(); trabajo.iniciar(); conexiones.refrescarSkills(); versiones.vigilar(); });

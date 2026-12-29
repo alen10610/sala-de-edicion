@@ -35,6 +35,7 @@ export default function Muestras({ estilo, onCambio }) {
             ? <img src={urlMuestraEstilo(estilo.id, actual)} alt={`Muestra de ${estilo.nombre}`} />
             : <video key={ruta} src={urlMuestraEstilo(estilo.id, actual)} controls />)
           : <p className="sub">Este estilo todavía no tiene muestras.</p>}
+        {estilo.base && ruta && ruta.includes('/estilos-muestras/') && actual === 0 && <p className="sub">Hasta que pidas un cambio, la muestra es la del estilo que duplicaste.</p>}
       </section>
       <section className="card bloque-marca">
         <h3>Muestras <span className="contador-chico">{rutas.length}</span></h3>
@@ -44,10 +45,10 @@ export default function Muestras({ estilo, onCambio }) {
               <span className="fila-titulo">{nombre(r)}</span>
               <span className="fila-sub">{r.split('/').slice(-2, -1)[0]}</span>
             </button>
-            <button className="quitar-chico" onClick={() => quitar(i)} aria-label="Sacar muestra"><Trash2 size={14} /></button>
+            {!estilo.original && <button className="quitar-chico" onClick={() => quitar(i)} aria-label="Sacar muestra"><Trash2 size={14} /></button>}
           </div>
         ))}
-        {!agregando && <button className="btn-ghost chico agregar-muestra" onClick={() => setAgregando(true)}><Plus size={15} /> Agregar muestra</button>}
+        {!agregando && !estilo.original && <button className="btn-ghost chico agregar-muestra" onClick={() => setAgregando(true)}><Plus size={15} /> Agregar muestra</button>}
         {agregando && (
           <>
             <ExploradorArchivos modo="archivos" tipos={['video', 'imagen']} seleccion={nuevas} onChange={setNuevas} inicio={rutas[0] ? rutas[0].split('/').slice(0, -1).join('/') : undefined} />

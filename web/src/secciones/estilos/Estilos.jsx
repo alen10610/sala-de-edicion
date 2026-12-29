@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, FileText, SlidersHorizontal, Wrench, ScrollText, Film, Save, Search, Plus } from 'lucide-react';
+import { ArrowLeft, FileText, SlidersHorizontal, Wrench, ScrollText, Film, Save, Search, Plus, Lock } from 'lucide-react';
 import { biblioteca, urlMiniaturaEstilo } from '../../api.js';
 import Configuracion from './Configuracion.jsx';
 import Herramientas from './Herramientas.jsx';
 import ReglasEstilo from './ReglasEstilo.jsx';
 import Muestras from './Muestras.jsx';
+import Duplicar from './Duplicar.jsx';
 import '../marcas/marcas.css';
 import './estilos.css';
 
@@ -70,6 +71,8 @@ export default function Estilos({ onCrear }) {
           )}
         </header>
 
+        <Duplicar key={`dup-${estilo.id}`} estilo={estilo} onListo={(copia) => { setEstilos((es) => [copia, ...es]); biblioteca.reglas().then((d) => setReglas(d.reglas)); setElegido(copia.id); setPestana('ficha'); }} />
+
         <nav className="segmentos pestanas-marca">
           {pestanas.map(([id, texto, Icono]) => (
             <button key={id} className={activa === id ? 'activo' : ''} onClick={() => setPestana(id)}><Icono size={14} strokeWidth={1.9} /> {texto}</button>
@@ -107,7 +110,7 @@ export default function Estilos({ onCrear }) {
           <button key={e.id} className="card tarjeta-estilo-panel entrada" style={{ '--retraso': `${Math.min(i, 12) * 30}ms` }} onClick={() => { setElegido(e.id); setPestana('ficha'); }}>
             <span className={`marco-miniatura ${e.formato}`}><img src={urlMiniaturaEstilo(e.id)} alt="" loading="lazy" /></span>
             <span className="tarjeta-estilo-cuerpo">
-              <span className="tile-codigo">{e.familia === 'clientes' ? e.id : FAMILIAS[e.familia]} · {FORMATOS[e.formato]}</span>
+              <span className="tile-codigo">{e.original && <Lock size={11} aria-label="Original" />}{e.familia === 'clientes' ? e.id : FAMILIAS[e.familia]} · {FORMATOS[e.formato]}</span>
               <strong>{e.nombre}</strong>
               <span className="sub">{e.resumen}</span>
               <span className="tarjeta-estilo-herramientas">
@@ -130,6 +133,7 @@ function Ficha({ estilo, onCambio }) {
   const [formato, setFormato] = useState(estilo.formato);
   const [ficha, setFicha] = useState(estilo.ficha ?? '');
   const [aviso, setAviso] = useState({});
+  const fijo = estilo.original;
   const datosCambiados = nombre !== estilo.nombre || resumen !== estilo.resumen || formato !== estilo.formato;
 
   const guardarDatos = async () => {
@@ -147,18 +151,18 @@ function Ficha({ estilo, onCambio }) {
       <section className="card bloque-marca">
         <h3>Datos del estilo</h3>
         <div className="dos-campos">
-          <label>Nombre<input type="text" value={nombre} onChange={(e) => setNombre(e.target.value)} /></label>
+          <label>Nombre<input type="text" value={nombre} readOnly={fijo} onChange={(e) => setNombre(e.target.value)} /></label>
           <label>Formato
-            <select value={formato} onChange={(e) => setFormato(e.target.value)}>
+            <select value={formato} disabled={fijo} onChange={(e) => setFormato(e.target.value)}>
               {Object.entries(FORMATOS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
           </label>
         </div>
-        <label>Resumen (lo que se ve en el catálogo y en Editar)<textarea rows={2} value={resumen} onChange={(e) => setResumen(e.target.value)} /></label>
-        <div className="pie-bloque">
+        <label>Resumen (lo que se ve en el catálogo y en Editar)<textarea rows={2} value={resumen} readOnly={fijo} onChange={(e) => setResumen(e.target.value)} /></label>
+        {!fijo && <div className="pie-bloque">
           <Aviso k="datos" />
           <button className="btn chico" disabled={!datosCambiados || !nombre.trim()} onClick={guardarDatos}><Save size={15} /> Guardar datos</button>
-        </div>
+        </div>}
       </section>
 
       <section className="card bloque-marca">
@@ -166,12 +170,12 @@ function Ficha({ estilo, onCambio }) {
         {estilo.ficha != null
           ? (
             <>
-              <p className="sub">Es la misma que lee el editor: cómo se arma, medidas, ritmo, qué evitar. Vive en <code>{estilo.rutaFicha}</code> (antes de guardar se hace una copia).</p>
-              <textarea className="texto-codigo alta" value={ficha} onChange={(e) => setFicha(e.target.value)} />
-              <div className="pie-bloque">
+              <p className="sub">Es la misma que lee el editor: cómo se arma, medidas, ritmo, qué evitar. {!fijo && <>Vive en <code>{estilo.rutaFicha}</code> (antes de guardar se hace una copia).</>}</p>
+              <textarea className="texto-codigo alta" value={ficha} readOnly={fijo} onChange={(e) => setFicha(e.target.value)} />
+              {!fijo && <div className="pie-bloque">
                 <Aviso k="ficha" />
                 <button className="btn chico" disabled={ficha === estilo.ficha} onClick={guardarFicha}><Save size={15} /> Guardar ficha</button>
-              </div>
+              </div>}
             </>
           )
           : (

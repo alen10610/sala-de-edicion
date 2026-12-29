@@ -68,8 +68,9 @@ Leé `GET /api/reglas` (las generales mandan). Las principales:
 Desde la cola: pedido `tipo: "estilo"` con `cambios` (qué cambiar, en palabras de la persona) y `estilo.id`.
 
 1. Guardá un punto (`POST /api/versiones/guardar` con `{ "nombre": "Antes de cambiar <estilo>" }`).
-2. Si es del paquete, copiá su motor a `motor/src/mios/<id>/` y trabajá sobre esa copia. Si ya es propio, editalo ahí.
-3. Cambiá solo lo que pidió la persona, actualizá la ficha y renderizá la muestra de nuevo (paso 5).
-4. Registralo con el mismo `id` (`POST /api/estilos`): la Sala pasa a usar la versión propia.
+2. Si el estilo es un original de la Sala (`original: true` en `GET /api/estilos`), no se toca: duplicalo con `POST /api/estilos/<id>/duplicar` `{ "nombre" }` y seguí con el `id` de la copia. Los pedidos de la cola ya vienen sobre una copia.
+3. Si la copia tiene `base` y todavía no tiene carpeta en `motor/src/mios/<id>/`, copiá ahí el motor de `base` (la sección «Código» de la ficha dice cuál es), registrá su muestra en `motor/src/mios/index.tsx` y trabajá sobre esos archivos. Si el cambio es solo de la ficha, no hace falta. Si ya tiene su carpeta, editalo ahí.
+4. Cambiá solo lo que pidió la persona, actualizá la ficha (también «Código» si copiaste el motor) y renderizá la muestra de nuevo (paso 5).
+5. Registralo con el `id` de la copia (`POST /api/estilos`). Si usás el de un original, la Sala lo rechaza.
 
 Nunca edites los archivos originales del paquete ni el programa: las actualizaciones los reemplazan.

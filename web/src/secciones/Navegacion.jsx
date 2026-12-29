@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Clapperboard, MonitorPlay, Palette, Layers, ScrollText, Users, History, Plug, WandSparkles } from 'lucide-react';
-import { api, editar } from '../api.js';
+import { Clapperboard, MonitorPlay, Palette, Layers, ScrollText, Users, History, Plug, WandSparkles, MessagesSquare } from 'lucide-react';
+import { api, comunidad, editar } from '../api.js';
 import ColaEditor from './cola/ColaEditor.jsx';
 import { BarraAvance, useTrabajo } from './cola/Trabajo.jsx';
 import BotonTema from '../BotonTema.jsx';
@@ -18,6 +18,7 @@ export const SECCIONES = [
   { id: 'conexiones', texto: 'Conexiones', icono: Plug, ayuda: 'Tu Claude y tus herramientas' },
   { id: 'versiones', texto: 'Versiones', icono: History, ayuda: 'Guardar, volver atrás o a la versión original' },
   { id: 'equipo', texto: 'Equipo', icono: Users, ayuda: 'Trabajar con otras personas sobre los mismos clientes' },
+  { id: 'comunidad', texto: 'Comunidad', icono: MessagesSquare, ayuda: 'Mandá tus ideas y comentarios' },
 ];
 
 // Marca del panel Digitalia: curva luminosa con un punto de luz que la recorre.
@@ -44,12 +45,13 @@ export function MarcaAnimada() {
   );
 }
 
-export default function Navegacion({ vista, onVista }) {
+export default function Navegacion({ vista, onVista, publica }) {
   const [pendientes, setPendientes] = useState(0);
   const [enProceso, setEnProceso] = useState(0);
   const [guionesNuevos, setGuionesNuevos] = useState(0);
   const [preguntas, setPreguntas] = useState(0);
   const [colaAbierta, setColaAbierta] = useState(false);
+  const [comentarios, setComentarios] = useState(0);
   const nueva = useNovedades();
   const { trabajo } = useTrabajo();
   const enCurso = trabajo.pedidos.find((p) => p.id === trabajo.trabajando);
@@ -69,6 +71,16 @@ export default function Navegacion({ vista, onVista }) {
     return () => clearInterval(t);
   }, []);
 
+  // Comentarios nuevos de la comunidad: solo en la Sala que los recibe
+  useEffect(() => {
+    if (publica) return undefined;
+    const contar = () => comunidad.buzon().then((b) => setComentarios(b.comentarios.filter((c) => c.estado === 'nuevo').length)).catch(() => {});
+    contar();
+    const t = setInterval(contar, 10 * 60_000);
+    window.addEventListener('buzon', contar);
+    return () => { clearInterval(t); window.removeEventListener('buzon', contar); };
+  }, [publica]);
+
   return (
     <aside className="riel">
       <div className="card">
@@ -86,6 +98,7 @@ export default function Navegacion({ vista, onVista }) {
               <Icono size={18} strokeWidth={1.75} />
               {texto}
               {id === 'editar' && guionesNuevos > 0 && <span className="insignia" title="Guiones en la bandeja sin asignar">{guionesNuevos}</span>}
+              {id === 'comunidad' && comentarios > 0 && <span className="insignia" title="Comentarios nuevos">{comentarios}</span>}
               {id === 'versiones' && nueva && <span className="punto-novedad" role="img" aria-label="Hay una actualización" />}
             </button>
           ))}

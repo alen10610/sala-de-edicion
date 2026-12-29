@@ -21,6 +21,8 @@ export default function ReglasEstilo({ estilo, reglas, onReglas }) {
   const alternar = async (r) => onReglas((await biblioteca.actualizarRegla(r.id, { activa: !r.activa })).reglas);
   const borrar = async (r) => { if (confirm('¿Borrar esta regla del estilo?')) onReglas((await biblioteca.borrarRegla(r.id)).reglas); };
 
+  if (estilo.original) return <div className="pestana-estilo"><section className="card bloque-marca"><h3>Reglas del estilo</h3><p className="sub">Las de este estilo están en su ficha. Para sumar reglas propias, duplicalo y agregalas en tu copia.</p></section></div>;
+
   return (
     <div className="pestana-estilo">
       <section className="card bloque-marca">

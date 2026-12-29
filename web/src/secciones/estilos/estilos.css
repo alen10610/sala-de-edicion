@@ -70,3 +70,14 @@ div.campo-config { flex-direction: row; align-items: center; justify-content: sp
 }
 
 /* Creador de estilos */
+
+/* Estilo original: no se modifica, se duplica */
+.duplicar-estilo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 16px 24px; }
+.duplicar-estilo.es-original { border-color: color-mix(in srgb, var(--acento) 45%, transparent); }
+.duplicar-estilo > svg { flex: none; color: var(--acento); }
+.duplicar-estilo > p { flex: 1 1 300px; margin: 0; font-size: 14px; line-height: 1.5; color: var(--texto-2); }
+.duplicar-estilo > p.aviso { flex-basis: 100%; color: var(--mal); }
+.duplicar-estilo button { display: inline-flex; align-items: center; gap: 6px; }
+.duplicar-estilo form { flex: 1 1 100%; display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.duplicar-estilo label { flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--texto-suave); }
+.tile-codigo svg { margin-right: 5px; vertical-align: -1px; }

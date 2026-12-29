@@ -265,7 +265,7 @@ export function archivoMarca(id, cual) {
 // ---------- Estilos ----------
 // Estilos propios de esta instalación (datos/estilos.json) + paquete de estilos que viene con el programa
 // (estilos/catalogo.json, rutas relativas a esa carpeta; se actualiza con el programa).
-// Si un estilo del paquete se edita en la app, pasa a datos/estilos.json y desde ahí manda el propio.
+// Los del paquete son fijos: siempre se muestra el original (la Sala de Alen no tiene paquete, así que ahí no hay bloqueo).
 const PAQUETE = path.join(RAIZ_SALA, 'estilos');
 const propiosEstilos = () => leerJson(path.join(DATOS, 'estilos.json'), []);
 const absoluta = (r) => (r && !path.isAbsolute(r) ? path.join(PAQUETE, r).replace(/\\/g, '/') : r);
@@ -273,26 +273,106 @@ const estilosPaquete = () => leerJson(path.join(PAQUETE, 'catalogo.json'), []).m
   ...e, paquete: true, ficha: absoluta(e.ficha), miniatura: absoluta(e.miniatura), muestras: (e.muestras || []).map(absoluta),
 }));
 const registroEstilos = () => {
-  const propios = propiosEstilos();
-  const ids = new Set(propios.map((e) => e.id));
-  return [...propios, ...estilosPaquete().filter((e) => !ids.has(e.id))];
+  const paquete = estilosPaquete();
+  const ids = new Set(paquete.map((e) => e.id));
+  if (propiosEstilos().some((e) => ids.has(e.id))) separarTocados(); // p. ej. llegó de otra Sala del equipo
+  return [...propiosEstilos().filter((e) => !ids.has(e.id)), ...paquete];
 };
 const guardarEstilos = (lista) => {
   respaldar(path.join(DATOS, 'estilos.json'));
   escribirJson(path.join(DATOS, 'estilos.json'), lista.filter((e) => !e.paquete).map(({ paquete, ...e }) => e));
 };
-// Antes de editar un estilo del paquete se copia a los propios (la ficha va a datos/estilos-fichas/).
-function hacerPropio(lista, e) {
-  if (!e.paquete) return e;
-  delete e.paquete;
+// Los estilos del paquete no se modifican: para cambiar uno se duplica y se trabaja sobre la copia.
+function exigirPropio(e) {
+  if (e.paquete) throw new Error(`«${e.nombre}» es un estilo original de la Sala y no se modifica. Duplicalo y cambiá tu copia.`);
+}
+
+// Copia los datos, la ficha y, si es del paquete, la muestra (así la copia no depende del original).
+// base: de qué estilo sale; su motor se usa hasta que un cambio necesite tocar el código.
+function armarCopia(e, id, nombre) {
+  const { paquete, ...datos } = e;
+  const copia = { ...datos, id, nombre, familia: 'propios', base: e.id };
   if (e.ficha && fs.existsSync(e.ficha)) {
     const dir = path.join(DATOS, 'estilos-fichas');
     fs.mkdirSync(dir, { recursive: true });
-    const copia = path.join(dir, `${e.id}.md`).replace(/\\/g, '/');
-    fs.copyFileSync(e.ficha, copia);
-    e.ficha = copia;
+    copia.ficha = path.join(dir, `${id}.md`).replace(/\\/g, '/');
+    fs.copyFileSync(e.ficha, copia.ficha);
   }
-  return e;
+  const delPaquete = (r) => r && path.resolve(r).startsWith(PAQUETE + path.sep) && fs.existsSync(r);
+  const traer = (r) => {
+    if (!delPaquete(r)) return r;
+    const dir = path.join(DATOS, 'estilos-muestras', id);
+    fs.mkdirSync(dir, { recursive: true });
+    const destino = path.join(dir, path.basename(r)).replace(/\\/g, '/');
+    fs.copyFileSync(r, destino);
+    return destino;
+  };
+  copia.miniatura = traer(e.miniatura);
+  copia.muestras = (e.muestras || []).map(traer);
+  return copia;
+}
+const idLibre = (base, usados) => { let id = base, n = 2; while (usados.has(id)) id = `${base}-${n++}`; return id; };
+
+export function duplicarEstilo(id, nombre) {
+  const lista = registroEstilos();
+  const e = lista.find((x) => x.id === id);
+  if (!e) throw new Error('Estilo no encontrado');
+  if (e.parametros) throw new Error('Este estilo no se puede duplicar: comparte sus medidas con otros.');
+  nombre = String(nombre || '').trim() || `${e.nombre} (copia)`;
+  if (!slug(nombre)) throw new Error('Ponele un nombre a tu copia');
+  if (lista.some((x) => x.nombre.toLowerCase() === nombre.toLowerCase())) throw new Error('Ya hay un estilo con ese nombre. Elegí otro.');
+  const copia = armarCopia(e, idLibre(slug(nombre), new Set(lista.map((x) => x.id))), nombre);
+  const datos = leerReglas();
+  const suyas = datos.reglas.filter((r) => r.alcance.tipo === 'estilo' && r.alcance.ref === id);
+  if (suyas.length) {
+    datos.reglas.push(...suyas.map((r) => ({ ...r, id: crypto.randomUUID().slice(0, 8), alcance: { tipo: 'estilo', ref: copia.id } })));
+    escribirJson(RUTA_REGLAS, datos);
+  }
+  guardarEstilos([copia, ...lista]);
+  return listarEstilos().find((x) => x.id === copia.id);
+}
+
+// Hasta el 28/12/2026, editar un estilo del paquete lo reemplazaba. Esas versiones pasan a ser copias:
+// vuelve el original, y las marcas y los pedidos abiertos siguen usando lo que la persona había cambiado.
+export function separarTocados() {
+  const paquete = new Map(estilosPaquete().map((e) => [e.id, e]));
+  if (!paquete.size) return;
+  const propios = propiosEstilos();
+  const reglas = leerReglas();
+  const cola = leerCola();
+  const abierto = (p) => p.estado !== 'hecho';
+  const tocados = new Set([
+    ...propios.map((e) => e.id),
+    ...reglas.reglas.filter((r) => r.alcance.tipo === 'estilo').map((r) => r.alcance.ref),
+    ...cola.filter((p) => abierto(p) && p.tipo === 'estilo' && p.cambios).map((p) => p.estilo?.id),
+  ].filter((id) => paquete.has(id)));
+  if (!tocados.size) return;
+
+  const usados = new Set([...paquete.keys(), ...propios.map((e) => e.id)]);
+  const nuevo = {};
+  const copias = [...tocados].map((id) => {
+    const suyo = propios.find((e) => e.id === id);
+    const original = paquete.get(id);
+    nuevo[id] = idLibre(`${id}-mio`, usados);
+    usados.add(nuevo[id]);
+    const nombre = !suyo || suyo.nombre === original.nombre ? `${original.nombre} (tu versión)` : suyo.nombre;
+    return armarCopia(suyo || original, nuevo[id], nombre);
+  });
+  const cambiar = (id) => nuevo[id] || id;
+  const rutaMarcas = path.join(DATOS, 'marcas.json');
+  const marcas = leerJson(rutaMarcas, []);
+  for (const m of marcas) if (m.preferencias?.estilos) m.preferencias.estilos = m.preferencias.estilos.map(cambiar);
+  for (const r of reglas.reglas) if (r.alcance.tipo === 'estilo') r.alcance.ref = cambiar(r.alcance.ref);
+  for (const p of cola.filter(abierto)) {
+    if (typeof p.estilo === 'string') p.estilo = cambiar(p.estilo);
+    else if (p.tipo === 'estilo' && nuevo[p.estilo?.id]) p.estilo = { ...p.estilo, id: nuevo[p.estilo.id], nombre: copias.find((c) => c.id === nuevo[p.estilo.id]).nombre };
+  }
+  for (const f of ['marcas.json', 'reglas.json', 'cola.json']) respaldar(path.join(DATOS, f));
+  // Los estilos van al final: si algo se corta antes, la próxima vez se vuelve a intentar
+  if (Array.isArray(marcas) && marcas.length) escribirJson(rutaMarcas, marcas);
+  escribirJson(RUTA_REGLAS, reglas);
+  guardarCola(cola);
+  guardarEstilos([...copias, ...propios.filter((e) => !nuevo[e.id])]);
 }
 
 // Herramientas que puede usar un estilo. El agente editor las elige según lo que diga el estilo.
@@ -321,6 +401,7 @@ export function listarEstilos() {
     const salida = {
       id: e.id, nombre: e.nombre, familia: e.familia, formato: e.formato || FORMATO_FAMILIA[e.familia] || 'vertical', resumen: e.resumen,
       herramientas: e.herramientas || [], muestras: e.muestras.length, rutasMuestras: e.muestras,
+      original: !!e.paquete, duplicable: !e.parametros, ...(e.base ? { base: e.base } : {}),
       muestraImagen: /\.(png|jpe?g|webp)$/i.test(e.muestras[0] || ''),
     };
     if (e.ficha) { salida.ficha = fs.existsSync(e.ficha) ? fs.readFileSync(e.ficha, 'utf8') : ''; salida.rutaFicha = e.ficha; }
@@ -353,10 +434,11 @@ export function pedirEstiloNuevo({ nombre, descripcion, referencias, formato, ad
   });
 }
 
-// Cambio pedido desde el Creador sobre un estilo que ya existe (propio o del paquete).
+// Cambio pedido desde el Creador sobre un estilo propio (los del paquete se duplican antes).
 export function pedirCambioEstilo(id, cambios) {
   const e = registroEstilos().find((x) => x.id === id);
   if (!e) throw new Error('Estilo no encontrado');
+  exigirPropio(e);
   cambios = String(cambios || '').trim();
   if (!cambios) throw new Error('Contá qué cambiarías');
   return agregarPedido({ tipo: 'estilo', origen: 'estilos', nombre: `Cambio en «${e.nombre}»`, estilo: { id, nombre: e.nombre }, cambios });
@@ -368,7 +450,7 @@ export function registrarEstilo({ id, nombre, resumen, formato, ficha, muestras,
   if (!id || !String(nombre || '').trim()) throw new Error('Faltan id y nombre');
   const lista = registroEstilos();
   let e = lista.find((x) => x.id === id);
-  if (e) hacerPropio(lista, e);
+  if (e) exigirPropio(e);
   else { e = { id, familia: 'propios', muestras: [] }; lista.unshift(e); }
   e.nombre = String(nombre).trim();
   if (resumen !== undefined) e.resumen = String(resumen).trim();
@@ -396,7 +478,7 @@ export function actualizarEstilo(id, cambios) {
   const lista = registroEstilos();
   const e = lista.find((x) => x.id === id);
   if (!e) throw new Error('Estilo no encontrado');
-  hacerPropio(lista, e);
+  exigirPropio(e);
   if (cambios.nombre !== undefined) { if (!String(cambios.nombre).trim()) throw new Error('El estilo necesita un nombre'); e.nombre = String(cambios.nombre).trim(); }
   if (cambios.resumen !== undefined) e.resumen = String(cambios.resumen).trim();
   if (cambios.formato !== undefined) { if (!FORMATOS.includes(cambios.formato)) throw new Error('Formato inválido'); e.formato = cambios.formato; }
@@ -418,7 +500,7 @@ export function guardarFichaEstilo(id, texto) {
   const lista = registroEstilos();
   const e = lista.find((x) => x.id === id);
   if (!e?.ficha) throw new Error('Este estilo no tiene ficha editable');
-  if (e.paquete) { hacerPropio(lista, e); guardarEstilos(lista); }
+  exigirPropio(e);
   respaldar(e.ficha);
   fs.writeFileSync(e.ficha, texto, 'utf8');
   return listarEstilos().find((x) => x.id === id);
@@ -428,6 +510,7 @@ export function guardarFichaEstilo(id, texto) {
 export function guardarParametrosEstilo(id, clave, valor) {
   const e = registroEstilos().find((x) => x.id === id);
   if (!e?.parametros || !e.parametros.claves.includes(clave)) throw new Error('Parámetro no editable');
+  exigirPropio(e);
   const todo = leerJson(e.parametros.archivo, {});
   respaldar(e.parametros.archivo);
   todo[clave] = valor;
@@ -453,6 +536,7 @@ const validarTema = (t) => { if (t && !TEMAS_REGLA.includes(t)) throw new Error(
 function validarAlcance(alcance) {
   if (!alcance || !ALCANCES.includes(alcance.tipo)) throw new Error('Alcance inválido');
   if ((alcance.tipo === 'marca' || alcance.tipo === 'estilo') && !alcance.ref) throw new Error('Elegí a qué marca o estilo aplica');
+  if (alcance.tipo === 'estilo') { const e = registroEstilos().find((x) => x.id === alcance.ref); if (e) exigirPropio(e); }
   return alcance.tipo === 'marca' || alcance.tipo === 'estilo' ? { tipo: alcance.tipo, ref: alcance.ref } : { tipo: alcance.tipo };
 }
 

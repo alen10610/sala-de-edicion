@@ -95,6 +95,11 @@ export default function Tutorial({ onCrear, onMios, onConexiones }) {
       </Paso>
 
       <section className="card tutorial-paso">
+        <h2>También podés partir de uno que ya existe</h2>
+        <p>Si un estilo te gusta pero le cambiarías algo, entrá a Estilos, abrilo y tocá <strong>Duplicar estilo</strong>. Agregale, sacale o cambiale lo que quieras a tu copia: el de partida queda igual.</p>
+      </section>
+
+      <section className="card tutorial-paso">
         <h2>Si algo no sale bien</h2>
         <dl className="tutorial-problemas">{PROBLEMAS.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
         <h3>¿Preferís conversarlo?</h3>

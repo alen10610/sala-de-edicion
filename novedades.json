@@ -74,5 +74,13 @@
   {
     "id": "2026-12-uso-claude",
     "texto": "Uso de Claude: cuánto llevás usado de las 5 horas y de la semana, y cuánto gastó la Sala en cada trabajo."
+  },
+  {
+    "id": "2026-12-comunidad",
+    "texto": "Nueva sección «Comunidad»: mandá tus ideas, lo que te gustó, lo que no y las fallas que encuentres. Le llega directo a quien creó la Sala."
+  },
+  {
+    "id": "2026-12-duplicar-estilos",
+    "texto": "Los estilos originales quedan protegidos: ahora los duplicás con un botón y cambiás tu copia. Si ya habías modificado alguno, tu versión quedó guardada como «(tu versión)»."
   }
 ]

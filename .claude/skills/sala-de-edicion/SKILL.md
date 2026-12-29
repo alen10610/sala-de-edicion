@@ -12,4 +12,4 @@ La Sala está instalada en `{SALA}` y corre en http://localhost:4321. Si no resp
    - **Editar los videos pendientes** («procesá la cola»): sección «Cola» de ese archivo.
    - **Crear o modificar un estilo:** skill `crear-estilo`.
    - **«Actualizá avatares y voces»:** sección «Catálogos de avatares y voces».
-3. **En la Sala solo se modifican los estilos** (`motor/src/mios/`), las piezas de cada video (`motor/src/piezas/`, `motor/public/`) y los datos de la persona (`datos/`). No cambies el programa (`server/`, `web/`, instaladores, estilos del paquete), tampoco con comandos: las actualizaciones lo reemplazan. Si piden otro cambio en la app, explicá esto y ofrecé resolverlo con un estilo propio.
+3. **En la Sala solo se modifican los estilos propios** (`motor/src/mios/`; los originales se duplican antes, ver `crear-estilo`), las piezas de cada video (`motor/src/piezas/`, `motor/public/`) y los datos de la persona (`datos/`). No cambies el programa (`server/`, `web/`, instaladores, estilos del paquete), tampoco con comandos: las actualizaciones lo reemplazan. Si piden otro cambio en la app, explicá esto y ofrecé resolverlo con un estilo propio.

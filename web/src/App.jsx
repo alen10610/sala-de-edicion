@@ -11,16 +11,20 @@ import Motion from './secciones/motion/Motion.jsx';
 import Equipo from './secciones/equipo/Equipo.jsx';
 import Versiones from './secciones/versiones/Versiones.jsx';
 import Conexiones from './secciones/conexiones/Conexiones.jsx';
+import Comunidad from './secciones/comunidad/Comunidad.jsx';
+import Buzon from './secciones/comunidad/Buzon.jsx';
 import { fijarCarpetas } from './carpetas.js';
 import PrimerArranque from './secciones/arranque/PrimerArranque.jsx';
 import './secciones/biblioteca/biblioteca.css';
 
-const VISTAS = ['editar', 'revisar', 'marcas', 'estilos', 'creador', 'motion', 'reglas', 'conexiones', 'versiones', 'equipo'];
+const VISTAS = ['editar', 'revisar', 'marcas', 'estilos', 'creador', 'motion', 'reglas', 'conexiones', 'versiones', 'equipo', 'comunidad'];
 const TITULOS = {
   marcas: ['Marcas', 'Onboarding de cada cliente: brand book, archivos, reglas propias y preferencias.'],
   estilos: ['Estilos', 'Todos los estilos de edición en un solo lugar: entrá a uno para ver y cambiar su ficha, configuración, herramientas, reglas y muestras.'],
   creador: ['Creador de estilos', 'Creá tus propios estilos de edición con tu Claude, paso a paso y sin salir de la Sala.'],
   motion: ['Motion', 'Recursos de motion para elegir en cada guion: gráficos 3D, transiciones y textos animados, con su muestra y su estado.'],
+  comunidad: ['Comunidad', 'Contanos qué te gustaría sumar, qué te gustó y qué no. Cada comentario le llega directo a quien creó la Sala.'],
+  buzon: ['Comunidad', 'Lo que te escriben desde la Sala pública: ideas, lo que les gustó, lo que no y las fallas.'],
   reglas: ['Reglas', 'Lo que vale en toda edición: voz, volúmenes, imagen, textos y errores a evitar. Las de cada marca y cada estilo mandan sobre estas.'],
 };
 
@@ -30,6 +34,8 @@ export default function App() {
   const parametros = new URLSearchParams(location.search);
   const [vista, setVista] = useState(() => (VISTAS.includes(parametros.get('vista')) ? parametros.get('vista') : 'editar'));
   const [proyectoId, setProyectoId] = useState(() => parametros.get('proyecto'));
+
+  const titulo = TITULOS[vista === 'comunidad' && !config?.publica ? 'buzon' : vista];
 
   const cargarConfig = () => api.config().then((c) => { fijarCarpetas(c.carpetas); setConfig(c); }).catch((e) => setError(e.message));
   useEffect(() => { cargarConfig(); }, []);
@@ -51,13 +57,13 @@ export default function App() {
 
   return (
     <div className="app-panel">
-      <Navegacion vista={vista} onVista={setVista} />
+      <Navegacion vista={vista} onVista={setVista} publica={config.publica} />
       <main className="contenido">
         {vista === 'editar' && <Editar onVerTablero={(id) => { if (id) setProyectoId(id); setVista('revisar'); }} />}
         {vista === 'revisar' && <Revisar config={config} proyectoId={proyectoId} onProyecto={setProyectoId} onConfig={cargarConfig} />}
-        {TITULOS[vista] && (
+        {titulo && (
           <div className="pagina-titulo entrada">
-            <div><h1>{TITULOS[vista][0]}</h1><p>{TITULOS[vista][1]}</p></div>
+            <div><h1>{titulo[0]}</h1><p>{titulo[1]}</p></div>
           </div>
         )}
         {vista === 'marcas' && <Marcas config={config} />}
@@ -68,6 +74,7 @@ export default function App() {
         {vista === 'equipo' && <Equipo />}
         {vista === 'versiones' && <Versiones />}
         {vista === 'conexiones' && <Conexiones />}
+        {vista === 'comunidad' && (config.publica ? <Comunidad /> : <Buzon onCambio={() => window.dispatchEvent(new Event('buzon'))} />)}
       </main>
     </div>
   );

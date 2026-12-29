@@ -61,7 +61,7 @@ El paquete no trae música ni efectos (los originales tienen licencias que no se
 
 Cuando hay estilos nuevos o mejoras, en el menú de la Sala aparece **Hay una actualización**. Tocalo, mirá qué trae y elegí **Descargar e instalar**: la Sala se reinicia sola. Tus marcas, videos, guiones y los estilos que creaste o modificaste no cambian.
 
-Con tu Claude podés crear y modificar **estilos**; el resto de la Sala llega igual para todos con las actualizaciones. En **Versiones** podés guardar un punto antes de cambiar un estilo y volver atrás.
+Los estilos que vienen con la Sala no se modifican: abrí uno en **Estilos**, tocá **Duplicar estilo** y cambiá tu copia. También podés crear los tuyos desde cero. El resto de la Sala llega igual para todos con las actualizaciones. En **Versiones** podés guardar un punto antes de cambiar un estilo y volver atrás.
 
 ## Instalación manual
 

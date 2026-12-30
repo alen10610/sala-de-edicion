@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Clapperboard, MonitorPlay, Palette, Layers, ScrollText, History, Plug, WandSparkles, MessagesSquare } from 'lucide-react';
+import { Clapperboard, MonitorPlay, Palette, Layers, ScrollText, History, Plug, WandSparkles, MessagesSquare, PlayCircle } from 'lucide-react';
 import { api, comunidad, editar } from '../api.js';
 import ColaEditor from './cola/ColaEditor.jsx';
 import { BarraAvance, useTrabajo } from './cola/Trabajo.jsx';
@@ -17,6 +17,7 @@ export const SECCIONES = [
   { id: 'reglas', texto: 'Reglas', icono: ScrollText, ayuda: 'Reglas generales de la app' },
   { id: 'conexiones', texto: 'Conexiones', icono: Plug, ayuda: 'Tu Claude y tus herramientas' },
   { id: 'versiones', texto: 'Versiones', icono: History, ayuda: 'Guardar, volver atrás o a la versión original' },
+  { id: 'tutorial', texto: 'Cómo se usa', icono: PlayCircle, ayuda: 'Tutorial en video', soloPublica: true },
   { id: 'comunidad', texto: 'Comunidad', icono: MessagesSquare, ayuda: 'Mandá tus ideas y comentarios' },
 ];
 
@@ -92,7 +93,7 @@ export default function Navegacion({ vista, onVista, publica }) {
           <BotonTema />
         </div>
         <nav aria-label="Secciones">
-          {SECCIONES.map(({ id, texto, icono: Icono }) => (
+          {SECCIONES.filter((s) => publica || !s.soloPublica).map(({ id, texto, icono: Icono }) => (
             <button key={id} aria-current={vista === id ? 'page' : undefined} onClick={() => onVista(id)}>
               <Icono size={18} strokeWidth={1.75} />
               {texto}

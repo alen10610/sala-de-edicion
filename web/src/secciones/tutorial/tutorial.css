@@ -1,0 +1,10 @@
+.tutorial { max-width: 1120px; }
+.tutorial video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; border: 1px solid var(--borde); background: #f4f3f1; }
+.tutorial p { margin: 14px 0 0; color: var(--mal); font-size: 14px; }
+.tutorial-invitacion { display: flex; align-items: center; gap: 16px; padding: 16px 20px; margin-bottom: 20px; }
+.tutorial-invitacion > svg { flex: none; color: var(--acento); }
+.tutorial-invitacion > div { flex: 1; min-width: 0; }
+.tutorial-invitacion p { margin: 3px 0 0; color: var(--texto-suave); font-size: 14px; }
+.tutorial-cerrar { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 10px; background: none; color: var(--texto-suave); cursor: pointer; }
+.tutorial-cerrar:hover { color: var(--texto); background: var(--pozo); }
+@media (max-width: 640px) { .tutorial-invitacion { flex-wrap: wrap; } }

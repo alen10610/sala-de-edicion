@@ -12,11 +12,12 @@ import Versiones from './secciones/versiones/Versiones.jsx';
 import Conexiones from './secciones/conexiones/Conexiones.jsx';
 import Comunidad from './secciones/comunidad/Comunidad.jsx';
 import Buzon from './secciones/comunidad/Buzon.jsx';
+import Tutorial, { InvitacionTutorial } from './secciones/tutorial/Tutorial.jsx';
 import { fijarCarpetas } from './carpetas.js';
 import PrimerArranque from './secciones/arranque/PrimerArranque.jsx';
 import './secciones/biblioteca/biblioteca.css';
 
-const VISTAS = ['editar', 'revisar', 'marcas', 'estilos', 'creador', 'motion', 'reglas', 'conexiones', 'versiones', 'comunidad'];
+const VISTAS = ['editar', 'revisar', 'marcas', 'estilos', 'creador', 'motion', 'reglas', 'conexiones', 'versiones', 'comunidad', 'tutorial'];
 const TITULOS = {
   marcas: ['Marcas', 'Onboarding de cada cliente: brand book, archivos, reglas propias y preferencias.'],
   estilos: ['Estilos', 'Todos los estilos de edición en un solo lugar: entrá a uno para ver y cambiar su ficha, configuración, herramientas, reglas y muestras.'],
@@ -24,6 +25,7 @@ const TITULOS = {
   motion: ['Motion', 'Recursos de motion para elegir en cada guion: gráficos 3D, transiciones y textos animados, con su muestra y su estado.'],
   comunidad: ['Comunidad', 'Contanos qué te gustaría sumar, qué te gustó y qué no. Cada comentario le llega directo a quien creó la Sala.'],
   buzon: ['Comunidad', 'Lo que te escriben desde la Sala pública: ideas, lo que les gustó, lo que no y las fallas.'],
+  tutorial: ['Cómo se usa', 'Todas las partes de la Sala, desde conectar tu Claude hasta aprobar el primer video.'],
   reglas: ['Reglas', 'Lo que vale en toda edición: voz, volúmenes, imagen, textos y errores a evitar. Las de cada marca y cada estilo mandan sobre estas.'],
 };
 
@@ -58,6 +60,7 @@ export default function App() {
     <div className="app-panel">
       <Navegacion vista={vista} onVista={setVista} publica={config.publica} />
       <main className="contenido">
+        {vista === 'editar' && config.publica && <InvitacionTutorial onVer={() => setVista('tutorial')} />}
         {vista === 'editar' && <Editar onVerTablero={(id) => { if (id) setProyectoId(id); setVista('revisar'); }} />}
         {vista === 'revisar' && <Revisar config={config} proyectoId={proyectoId} onProyecto={setProyectoId} onConfig={cargarConfig} />}
         {titulo && (
@@ -71,6 +74,7 @@ export default function App() {
         {vista === 'motion' && <Motion />}
         {vista === 'reglas' && <Reglas />}
         {vista === 'versiones' && <Versiones />}
+        {vista === 'tutorial' && <Tutorial />}
         {vista === 'conexiones' && <Conexiones />}
         {vista === 'comunidad' && (config.publica ? <Comunidad /> : <Buzon onCambio={() => window.dispatchEvent(new Event('buzon'))} />)}
       </main>
